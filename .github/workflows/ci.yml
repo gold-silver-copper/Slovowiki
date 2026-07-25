@@ -168,3 +168,47 @@ jobs:
             reports/regressions.csv \
             reports/improvements.csv \
             reports/errors-sample.csv
+      # Diagnostic report freshness. Every step above regenerates-and-diffs a
+      # HAND-LISTED set of paths, so a committed report nobody remembered to
+      # add to a list was never checked: 13 of the 25 files in reports/ were
+      # named nowhere in this workflow, and six of them were measurably stale
+      # on master (audit-misses.csv, stage-attribution.md, oracle-ladder.md,
+      # cluster-selection.md, rep-selection.md, evidence-growth.md,
+      # multiword-aspect.md — GUARD-REGISTRY §9 recorded only two of them).
+      #
+      # These generators are diagnostic-only: none gates accuracy, they just
+      # have to describe the code that is actually committed. All ten are
+      # cheap (~50s total) and verified byte-deterministic across repeat runs.
+      #
+      # The final diff is a SWEEP, not a list — a newly added report is
+      # covered the day it is committed rather than the day someone
+      # remembers this file. It runs last, so every upstream generator has
+      # already run and failed with its own specific message; this is the
+      # catch-all backstop. Two documented exclusions, both deliberate:
+      #   - search-performance.md: written by `make search-perf` (a Node
+      #     harness needing a prior export), embeds Node-measured median
+      #     timings and a `git rev-parse --short HEAD` label. It can never
+      #     pass a byte diff — refreshed manually per docs/PIPELINE.md.
+      #   - translation-probe.md: a REPORTED metric, never a gate (V13
+      #     item 3). Gating it here would silently overturn that decision,
+      #     so drift is surfaced as a warning instead.
+      - name: Diagnostic report freshness guard
+        run: |
+          set -euo pipefail
+          cargo run --release -- audit
+          cargo run --release -- oracle
+          cargo run --release -- select-eval
+          cargo run --release -- rep-eval
+          cargo run --release -- evidence-eval
+          cargo run --release -- multiword-eval
+          cargo run --release -- proto-eval
+          cargo run --release -- derive-eval
+          cargo run --release -- checktext-eval
+          # translation-probe and inflect-eval already ran in their own steps
+          # above and wrote their reports; the sweep below covers both.
+          if ! git diff --quiet -- reports/translation-probe.md; then
+            echo "::warning::reports/translation-probe.md moved — refresh it; the probe is reported, never gated"
+            git checkout -- reports/translation-probe.md
+          fi
+          git diff --exit-code -- reports/ ':!reports/search-performance.md' \
+            || { echo "::error::a committed report disagrees with a fresh run — re-run the generator named in docs/PIPELINE.md and commit the result"; exit 1; }

@@ -4,11 +4,11 @@ Each row makes ONE pipeline stage perfect (by reading the official answer) while
 
 | Stage oracle | exact top-1 | Δ exact | norm top-1 | Δ norm |
 |---|---:|---:|---:|---:|
-| baseline (production) | 41.71% | — | 49.64% | — |
-| oracle-cluster | 46.18% | +4.47pp | 56.31% | +6.67pp |
-| oracle-representative | 43.91% | +2.20pp | 52.98% | +3.34pp |
-| oracle-proto-link | 44.34% | +2.63pp | 53.18% | +3.54pp |
-| oracle-all | 51.07% | +9.36pp | 63.81% | +14.17pp |
+| baseline (production) | 42.02% | — | 49.64% | — |
+| oracle-cluster | 46.50% | +4.48pp | 56.31% | +6.67pp |
+| oracle-representative | 44.23% | +2.20pp | 52.98% | +3.34pp |
+| oracle-proto-link | 44.75% | +2.72pp | 53.18% | +3.55pp |
+| oracle-all | 51.48% | +9.45pp | 63.82% | +14.18pp |
 
 - **oracle-cluster** — force the vote to the cluster whose consonant key matches the official lemma; representative + repairs then run on the right cluster.
 - **oracle-representative** — pick the winning group's member whose folded form is closest to the official lemma.

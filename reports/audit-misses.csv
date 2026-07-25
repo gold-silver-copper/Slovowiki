@@ -107,11 +107,11 @@ boulder,noun,balvan,valun,15,wrong-cluster,8-merge-rank,diff-root-editorial
 banjo,noun,bandžo,bendžo,2,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 bankrupt (insolvent person),noun,bankrot,bankrut,8,right-cluster-wrong-form,7-endings,ending-residual
 bar (tavern),noun,bar,bȯr,1,right-cluster-wrong-form,8-merge-rank,same-root-surface
-drum,noun,baraban,bųben,4,wrong-cluster,8-merge-rank,diff-root-editorial
+drum,noun,baraban,bųbėn,4,wrong-cluster,8-merge-rank,diff-root-editorial
 hut,noun,barak,baraka,12,right-cluster-wrong-form,7-endings,ending-residual
 Baroque,noun,baroko,barok,1,right-cluster-wrong-form,7-endings,ending-residual
 baron,noun,baron,baran,1,right-cluster-wrong-form,8-merge-rank,same-root-surface
-badger,noun,barsuk,jazvec,3,wrong-cluster,8-merge-rank,diff-root-editorial
+badger,noun,barsuk,jazvėc,3,wrong-cluster,8-merge-rank,diff-root-editorial
 "colour, color",noun,barva,květ,6,wrong-cluster,8-merge-rank,diff-root-editorial
 "paint, colour, color",verb,barviti,malovati,9,wrong-cluster,3-cluster/vote,wrong-cluster
 paint,noun,barvivo,farba,6,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -145,7 +145,7 @@ Belarus,noun,Běloruś,belarus,2,right-cluster-wrong-form,1-normalize/representa
 Belarusian,adj,bělorussky,belorusky,1,right-cluster-wrong-form,7-endings,ending-residual
 whiteness,noun,bělosť,bělina,6,wrong-cluster,3-cluster/vote,wrong-cluster
 beryllium,noun,berylij,berilij,2,right-cluster-wrong-form,1-normalize/representative,residual:y/i
-"rage, fury",noun,běsnosť,jarost,16,root-absent,0-root-absent,evidence-gap
+"rage, fury",noun,běsnosť,jarosť,16,root-absent,0-root-absent,evidence-gap
 concrete,adj,betonny,betonnyji,4,right-cluster-wrong-form,7-endings,ending-residual
 painlessly,adv,bezbolěsno,bezbolno,8,wrong-cluster,3-cluster/vote,wrong-cluster
 painless,adj,bezbolěsny,bezbolny,7,wrong-cluster,8-merge-rank,diff-root-editorial
@@ -153,7 +153,7 @@ painless,adj,bezbolěsny,bezbolny,7,wrong-cluster,8-merge-rank,diff-root-editori
 "dishonor, dishonour",noun,bezčesťje,hanba,12,wrong-cluster,3-cluster/vote,wrong-cluster
 "dishonorable, dishonourable, infamous",adj,bezčestny,hanebny,13,root-absent,0-root-absent,evidence-gap
 dishonest,adj,bezčestny,nečestny,13,root-absent,0-root-absent,evidence-gap
-abyss,noun,bezdna,propast,9,wrong-cluster,3-cluster/vote,wrong-cluster
+abyss,noun,bezdna,propasť,9,wrong-cluster,3-cluster/vote,wrong-cluster
 bottomless,adj,bezdȯnny,bezdenny,4,right-cluster-wrong-form,8-merge-rank,same-root-surface
 dry spell,noun,bezdȯžďje,suša,13,wrong-cluster,8-merge-rank,diff-root-editorial
 treeless,adj,bezdrěvny,bazlesny,9,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -214,7 +214,7 @@ fuckwit,noun,bezumnik,šilenec,15,wrong-cluster,8-merge-rank,diff-root-editorial
 effortlessness,noun,bezusiľje,lehkosť,16,root-absent,0-root-absent,evidence-gap
 effortlessly,adv,bezusiľno,legȯk,19,wrong-cluster,3-cluster/vote,wrong-cluster
 effortlessness,noun,bezusiľnosť,lehkosť,16,root-absent,0-root-absent,evidence-gap
-effortless,adj,bezusiľny,legky,19,wrong-cluster,8-merge-rank,diff-root-editorial
+effortless,adj,bezusiľny,lėgky,19,wrong-cluster,8-merge-rank,diff-root-editorial
 unsuccessful,adj,bezuspěšny,neuspěšny,8,wrong-cluster,8-merge-rank,diff-root-editorial
 inconsolable,adj,bezutěšny,bezutešnyji,10,right-cluster-wrong-form,7-endings,ending-residual
 "atheism, lack of faith",noun,bezvěŕje,bezverie,15,right-cluster-wrong-form,7-endings,ending-residual
@@ -333,7 +333,7 @@ majority,noun,boljšesť,bolšinstvo,10,wrong-cluster,3-cluster/vote,wrong-clust
 candy,noun,bonbon,cukerka,6,wrong-cluster,8-merge-rank,diff-root-editorial
 pine,noun,bor,sosna,5,wrong-cluster,8-merge-rank,diff-root-editorial
 brothel,noun,bordelj,bordel,5,right-cluster-wrong-form,7-endings,ending-residual
-borscht,noun,bȯršč,bŕšč,2,right-cluster-wrong-form,8-merge-rank,same-root-surface
+borscht,noun,bȯršč,bršč,2,right-cluster-wrong-form,8-merge-rank,same-root-surface
 heracleum,noun,bȯrščevnik,barščevnik,9,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 Bosnia,noun,Bosnija,bosna,1,right-cluster-wrong-form,7-endings,ending-residual
 Bosnian,adj,bosnijsky,bosansky,3,right-cluster-wrong-form,1-normalize/representative,residual:y/i
@@ -378,7 +378,7 @@ eyebrow,noun,brȯv,bry,4,wrong-cluster,3-cluster/vote,wrong-cluster
 beekeeper (in the forest),noun,brtnik,bortnik,8,right-cluster-wrong-form,1-normalize/representative,residual:length
 pavement (road surface),noun,bruk,mostovaja,15,wrong-cluster,8-merge-rank,diff-root-editorial
 Brussels,noun,Bruselj,brusel,3,right-cluster-wrong-form,7-endings,ending-residual
-"log, beam",noun,bŕvno,brevno,12,right-cluster-wrong-form,6-proto-rule,yers
+"log, beam",noun,bŕvno,brėvno,12,right-cluster-wrong-form,6-proto-rule,yers
 "splash, gush",verb,bryzgati,brizgati,16,right-cluster-wrong-form,8-merge-rank,same-root-surface
 "splash, gush",verb,bryzgnųti,briznuti,16,wrong-cluster,8-merge-rank,diff-root-editorial
 "quick, fast",adj,brzy,ryhly,11,wrong-cluster,8-merge-rank,diff-root-editorial
@@ -428,7 +428,7 @@ aim,verb,cěliti,ciljati,9,right-cluster-wrong-form,1-normalize/representative,r
 "purpose, goal, target, aim, destination",noun,cělj,cel,3,right-cluster-wrong-form,7-endings,ending-residual
 "cell (prison, convent)",noun,ćelja,cela,7,right-cluster-wrong-form,1-normalize/representative,residual:length
 "entirely, wholly, completely, totally",adv,cělkovito,calkam,20,wrong-cluster,3-cluster/vote,wrong-cluster
-"entire, whole, complete, total, comprehensive, overall",adj,cělkovity,obeći,19,wrong-cluster,3-cluster/vote,wrong-cluster
+"entire, whole, complete, total, comprehensive, overall",adj,cělkovity,obėći,19,wrong-cluster,3-cluster/vote,wrong-cluster
 in total,adv,cělo,ahulam,16,root-absent,0-root-absent,evidence-gap
 all-day,adj,cělodenny,celodnevny,9,wrong-cluster,8-merge-rank,diff-root-editorial
 entirety,noun,cělosť,celosnosť,14,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -648,28 +648,28 @@ debut,noun,debjut,debut,2,right-cluster-wrong-form,7-endings,ending-residual
 debutante,noun,debjutant,debutant,1,right-cluster-wrong-form,1-normalize/representative,residual:length
 make one’s debut,verb,debjutovati,debutovati,5,right-cluster-wrong-form,1-normalize/representative,residual:length
 unblock,verb,deblokovati,deblokirati,6,wrong-cluster,3-cluster/vote,wrong-cluster
-december,noun,decembr,grudenj,8,wrong-cluster,8-merge-rank,diff-root-editorial
+december,noun,decembr,grudėnj,8,wrong-cluster,8-merge-rank,diff-root-editorial
 grandfather,noun,dědȯk,děd,6,wrong-cluster,8-merge-rank,diff-root-editorial
 grandfather’s,adj,dědov,dedovy,10,right-cluster-wrong-form,7-endings,adj-hard-y
 define,verb,definiovati,definirati,7,wrong-cluster,3-cluster/vote,wrong-cluster
 hyphenation,noun,defisovańje,prenos,11,root-absent,0-root-absent,evidence-gap
 hyphenated,adj,defisovany,peraneseny,13,root-absent,0-root-absent,evidence-gap
 hyphenate,verb,defisovati,děliti,11,root-absent,0-root-absent,evidence-gap
-tar,noun,degeť,degȯt,4,right-cluster-wrong-form,6-proto-rule,yers
+tar,noun,degeť,degȯť,4,right-cluster-wrong-form,6-proto-rule,yers
 garden angelica,noun,dęgylj,dagil,9,right-cluster-wrong-form,1-normalize/representative,residual:y/i
 happenings,noun,dějańja,sȯbitija,12,wrong-cluster,3-cluster/vote,wrong-cluster
 activity,noun,dějateljnosť,činnosť,10,wrong-cluster,8-merge-rank,diff-root-editorial
 act,verb,dějati,dělati,12,wrong-cluster,3-cluster/vote,wrong-cluster
 decadent,adj,dekadentsky,dekadentny,7,wrong-cluster,3-cluster/vote,wrong-cluster
 decadence,noun,dekadentstvo,dekadencija,4,root-absent,0-root-absent,evidence-gap
-December,noun,dekembr,grudenj,8,root-absent,0-root-absent,evidence-gap
+December,noun,dekembr,grudėnj,8,root-absent,0-root-absent,evidence-gap
 "décolletage, neckline, cleavage",noun,dekolt,dekolte,4,right-cluster-wrong-form,7-endings,ending-residual
 thank,verb,dękovati,dakovati,5,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 "branch, section",noun,děl,oddeleni,14,wrong-cluster,3-cluster/vote,wrong-cluster
 division,noun,dělba,padzel,12,wrong-cluster,8-merge-rank,diff-root-editorial
 dolphin’s,adj,delfińji,delfiny,4,right-cluster-wrong-form,7-endings,ending-residual
 division,noun,děljeńje,dlenje,9,right-cluster-wrong-form,1-normalize/representative,residual:length
-work,noun,dělo,rabota,5,wrong-cluster,3-cluster/vote,wrong-cluster
+work,noun,dělo,råbota,5,wrong-cluster,3-cluster/vote,wrong-cluster
 "act, deed",noun,dělo,čino,8,wrong-cluster,3-cluster/vote,wrong-cluster
 demographic,adj,demografičny,demagrafičny,4,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 daily,adj,denny,dnevny,6,wrong-cluster,8-merge-rank,diff-root-editorial
@@ -720,7 +720,7 @@ wildly,adv,divo,diko,8,wrong-cluster,8-merge-rank,diff-root-editorial
 wildness,noun,divosť,dikosť,7,wrong-cluster,8-merge-rank,diff-root-editorial
 diesel,noun,dizelj,dizel,4,right-cluster-wrong-form,7-endings,ending-residual
 during the day,adv,dnem,denem,14,right-cluster-wrong-form,1-normalize/representative,residual:length
-"today, nowadays",adv,dneś,danes,5,right-cluster-wrong-form,8-merge-rank,same-root-surface
+"today, nowadays",adv,dneś,danėś,5,right-cluster-wrong-form,8-merge-rank,same-root-surface
 currently,adv,dnešnje,nyně,13,wrong-cluster,3-cluster/vote,wrong-cluster
 sitting-room,noun,dnevnica,dnevna soba,13,root-absent,0-root-absent,evidence-gap
 add,verb,dobaviti,dodati,5,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -911,7 +911,7 @@ pluvious,adj,dȯždlivy,doždelivy,10,right-cluster-wrong-form,1-normalize/repre
 umbrella,noun,dȯždnik,čadȯr,12,wrong-cluster,3-cluster/vote,wrong-cluster
 lifelong,adj,dožitny,doživotny,6,root-absent,0-root-absent,evidence-gap
 ladder,noun,drabina,lěstva,13,wrong-cluster,8-merge-rank,diff-root-editorial
-"way, road",noun,dråga,pųt,6,wrong-cluster,8-merge-rank,diff-root-editorial
+"way, road",noun,dråga,pųť,6,wrong-cluster,8-merge-rank,diff-root-editorial
 preciousness,noun,drågocěnnosť,dragocenosť,8,right-cluster-wrong-form,1-normalize/representative,residual:length
 signpost,noun,drågoukazatelj,ukazatelj,12,root-absent,0-root-absent,evidence-gap
 dragon,noun,drakon,zmij,12,wrong-cluster,8-merge-rank,diff-root-editorial
@@ -946,7 +946,7 @@ society,noun,družstvo,društvo,15,wrong-cluster,3-cluster/vote,wrong-cluster
 "dare, venture",verb,dŕzati,derzati sę,17,wrong-cluster,3-cluster/vote,wrong-cluster
 "bold, daring, audacious",adj,dŕzky,směly,15,wrong-cluster,3-cluster/vote,wrong-cluster
 "dare, venture",verb,dŕznųti,drznuti sę,14,wrong-cluster,3-cluster/vote,wrong-cluster
-"boldness, audacity",noun,dŕzosť,smělost,13,wrong-cluster,3-cluster/vote,wrong-cluster
+"boldness, audacity",noun,dŕzosť,smělosť,13,wrong-cluster,3-cluster/vote,wrong-cluster
 handhold,noun,držalo,ručka,18,wrong-cluster,3-cluster/vote,wrong-cluster
 "shudder, shiver, tremble",verb,držati,dryžac,14,wrong-cluster,8-merge-rank,diff-root-editorial
 handle,noun,dŕžka,drška,17,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -962,7 +962,7 @@ Danube,noun,Dunaj,Dunav,2,wrong-cluster,8-merge-rank,diff-root-editorial
 fool,noun,durenj,glupak,14,wrong-cluster,3-cluster/vote,wrong-cluster
 grow stupid,verb,durěti,glupjati,13,wrong-cluster,3-cluster/vote,wrong-cluster
 stupidly,adv,durno,glupo,11,wrong-cluster,3-cluster/vote,wrong-cluster
-stupidity,noun,durnosť,glupost,11,root-absent,0-root-absent,evidence-gap
+stupidity,noun,durnosť,gluposť,11,root-absent,0-root-absent,evidence-gap
 "stupid, silly, foolish",adj,durny,glupy,9,wrong-cluster,8-merge-rank,diff-root-editorial
 major (scale),adj,durovy,mažorny,6,wrong-cluster,8-merge-rank,diff-root-editorial
 suffocating,adj,dušlivy,udušlivyji,12,right-cluster-wrong-form,1-normalize/representative,residual:length
@@ -973,13 +973,13 @@ twentieth,num,dvadesęty,dvadeseti,5,right-cluster-wrong-form,7-endings,ending-r
 twelve,num,dvanadsęť,dvanaest,6,wrong-cluster,3-cluster/vote,wrong-cluster
 twelfth,num,dvanadsęty,dvanaesti,4,wrong-cluster,3-cluster/vote,wrong-cluster
 two hundred,num,dvasto,dvesto,4,right-cluster-wrong-form,1-normalize/representative,residual:substitution
-door,noun,dvėri,dver,5,right-cluster-wrong-form,8-merge-rank,same-root-surface
+door,noun,dvėri,dvėr,5,right-cluster-wrong-form,8-merge-rank,same-root-surface
 doorman,noun,dvėŕnik,švejcar,10,root-absent,0-root-absent,evidence-gap
 two hundred,num,dvěstě,dvesto,4,right-cluster-wrong-form,7-endings,ending-residual
 move,verb,dvigati,pohibovati,13,wrong-cluster,8-merge-rank,diff-root-editorial
 move,verb,dvignųti,dvinuti,15,root-absent,0-root-absent,evidence-gap
 binary,adj,dvojčany,binarny,8,wrong-cluster,3-cluster/vote,wrong-cluster
-twin,noun,dvojčę,blizneco,8,wrong-cluster,8-merge-rank,diff-root-editorial
+twin,noun,dvojčę,bliznėco,8,wrong-cluster,8-merge-rank,diff-root-editorial
 twins,noun,dvojčęta,bliznaci,10,wrong-cluster,3-cluster/vote,wrong-cluster
 "pair, twosome",num,dvoje,dvoj,2,right-cluster-wrong-form,8-merge-rank,same-root-surface
 "double, duplicate",verb,dvojiti,zdvojovati,17,root-absent,0-root-absent,evidence-gap
@@ -1092,7 +1092,7 @@ Freudian,adj,freudovsky,frojdovsky,4,right-cluster-wrong-form,1-normalize/repres
 frustrated,adj,frustrovany,frustrirany,12,wrong-cluster,8-merge-rank,diff-root-editorial
 funicular railway,noun,funikulor,funikuler,5,right-cluster-wrong-form,7-endings,ending-residual
 function,verb,funkcionovati,funkcijanavac,8,wrong-cluster,3-cluster/vote,wrong-cluster
-fur,noun,futro,kŕzno,9,wrong-cluster,3-cluster/vote,wrong-cluster
+fur,noun,futro,krzno,9,wrong-cluster,3-cluster/vote,wrong-cluster
 "underpants, panties, briefs, knickers, drawers",noun,gaće,trusy,16,wrong-cluster,8-merge-rank,diff-root-editorial
 snake,noun,gad,zmija,6,wrong-cluster,3-cluster/vote,wrong-cluster
 tell fortunes,verb,gadati,vråžiti,14,wrong-cluster,8-merge-rank,diff-root-editorial
@@ -1172,7 +1172,7 @@ racetrack,noun,gonišče,trek,15,root-absent,0-root-absent,evidence-gap
 pursuit,noun,gonitva,pahona,19,wrong-cluster,3-cluster/vote,wrong-cluster
 race,noun,gonka,honka,11,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 racer,noun,gonščik,honščyk,8,right-cluster-wrong-form,1-normalize/representative,residual:y/i
-proud,adj,gȯrdy,gŕdy,4,right-cluster-wrong-form,8-merge-rank,same-root-surface
+proud,adj,gȯrdy,grdy,4,right-cluster-wrong-form,8-merge-rank,same-root-surface
 hot,adv,goręće,gorųčo,8,right-cluster-wrong-form,7-endings,ending-residual
 heat,noun,goręćnja,teplo,15,wrong-cluster,3-cluster/vote,wrong-cluster
 fever,noun,goręčka,gorųčka,10,right-cluster-wrong-form,1-normalize/representative,residual:substitution
@@ -1198,7 +1198,7 @@ economy,noun,gospodaŕstvo,ekonomika,9,wrong-cluster,8-merge-rank,diff-root-edit
 "hospitable, welcoming, guestfriendly",adj,gosteprijemny,gostopriemny,8,right-cluster-wrong-form,1-normalize/representative,residual:length
 hospitality,noun,gosteprijemstvo,gostoprimstvo,6,right-cluster-wrong-form,1-normalize/representative,residual:length
 sitting-room,noun,gostiljnja,gostinaja,15,root-absent,0-root-absent,evidence-gap
-inn,noun,gostinec,kŕčma,12,wrong-cluster,8-merge-rank,diff-root-editorial
+inn,noun,gostinec,krčma,12,wrong-cluster,8-merge-rank,diff-root-editorial
 hotel,noun,gostinica,hotel,5,wrong-cluster,8-merge-rank,diff-root-editorial
 hospitality,noun,gostinnosť,gostoprimstvo,8,wrong-cluster,3-cluster/vote,wrong-cluster
 "hospitable, welcoming, guestfriendly",adj,gostinny,gostopriemny,8,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -1241,12 +1241,12 @@ crowd,noun,gromada,tȯlpa,13,wrong-cluster,3-cluster/vote,wrong-cluster
 ermine,noun,gronostaj,grånostaj,3,right-cluster-wrong-form,6-proto-rule,yers
 coin,noun,groš,moneta,10,wrong-cluster,8-merge-rank,diff-root-editorial
 grotesque,adj,groteskovy,groteskny,2,wrong-cluster,8-merge-rank,diff-root-editorial
-danger,noun,groza,obpasnost,7,wrong-cluster,3-cluster/vote,wrong-cluster
+danger,noun,groza,obpasnosť,7,wrong-cluster,3-cluster/vote,wrong-cluster
 threat,noun,groźba,groza,8,wrong-cluster,8-merge-rank,diff-root-editorial
 raisin,noun,grozdinka,rodzynka,11,root-absent,0-root-absent,evidence-gap
 grape,noun,grozďje,vinagrad,6,wrong-cluster,3-cluster/vote,wrong-cluster
 dangerous,adj,grozny,obpasny,7,root-absent,0-root-absent,evidence-gap
-fist,noun,grsť,pęst,14,wrong-cluster,3-cluster/vote,wrong-cluster
+fist,noun,grsť,pęsť,14,wrong-cluster,3-cluster/vote,wrong-cluster
 group,verb,grupovati,grupavac,10,wrong-cluster,3-cluster/vote,wrong-cluster
 troops,noun,grupy,vojsko,7,root-absent,0-root-absent,evidence-gap
 pear,noun,gruša,kruša,6,wrong-cluster,8-merge-rank,diff-root-editorial
@@ -1258,7 +1258,7 @@ sponge,noun,gųbka,gųba,6,wrong-cluster,8-merge-rank,diff-root-editorial
 goose,noun,gųś,gųsak,2,wrong-cluster,8-merge-rank,diff-root-editorial
 gosling,noun,gųsę,gouse,7,right-cluster-wrong-form,1-normalize/representative,residual:length
 caterpillar,noun,gųsenica,vųsěnica,3,wrong-cluster,8-merge-rank,diff-root-editorial
-goose,adj,gųśji,gųsy,4,right-cluster-wrong-form,6-proto-rule,endings
+goose,adj,gųśji,gųśi,4,right-cluster-wrong-form,6-proto-rule,endings
 violinist,noun,gųsljaŕ,skrypač,8,root-absent,0-root-absent,evidence-gap
 violin,noun,gųslje,skrypka,6,wrong-cluster,3-cluster/vote,wrong-cluster
 make dense,verb,gųstiti,zgųščac,9,root-absent,0-root-absent,evidence-gap
@@ -1313,12 +1313,12 @@ horror film,noun,horor-film,film žahav,11,wrong-cluster,3-cluster/vote,wrong-cl
 "flag, banner",noun,horųgva,znamę,14,wrong-cluster,3-cluster/vote,wrong-cluster
 Horyn,noun,Horynj,horyn,1,right-cluster-wrong-form,7-endings,ending-residual
 "protégé, ward",noun,hrånjenec,podopečnyj,10,wrong-cluster,3-cluster/vote,wrong-cluster
-snore,verb,hrapati,hŕkati,5,wrong-cluster,8-merge-rank,diff-root-editorial
+snore,verb,hrapati,hrkati,5,wrong-cluster,8-merge-rank,diff-root-editorial
 coarse,adj,hråpavy,grųby,9,wrong-cluster,8-merge-rank,diff-root-editorial
 rattle,verb,hrčati,hrastiti,15,wrong-cluster,3-cluster/vote,wrong-cluster
 hamster,noun,hrček,homak,5,wrong-cluster,3-cluster/vote,wrong-cluster
 "spine, spinal column",noun,hrebet,pazvanočnik,13,wrong-cluster,8-merge-rank,diff-root-editorial
-"back, backside",noun,hrebet,gŕb,10,wrong-cluster,3-cluster/vote,wrong-cluster
+"back, backside",noun,hrebet,grb,10,wrong-cluster,3-cluster/vote,wrong-cluster
 spinal,adj,hrebetny,spinny,12,wrong-cluster,3-cluster/vote,wrong-cluster
 "Vienna sausage, Frankfurt sausage",noun,hrěnviršla,sosiska,9,root-absent,0-root-absent,evidence-gap
 "hoarse, raucous",adj,hriply,hryply,11,right-cluster-wrong-form,1-normalize/representative,residual:y/i
@@ -1367,7 +1367,7 @@ elm,noun,iljm,vęz,4,wrong-cluster,3-cluster/vote,wrong-cluster
 "clayey, loamy, argillaceous",adj,ilovy,glinesty,14,root-absent,0-root-absent,evidence-gap
 "property, possession",noun,iměńje,valodanne,16,wrong-cluster,3-cluster/vote,wrong-cluster
 noun,noun,imennik,imenka,8,right-cluster-wrong-form,7-endings,ending-residual
-namesake,noun,imennik,tez,6,wrong-cluster,3-cluster/vote,wrong-cluster
+namesake,noun,imennik,tėz,6,wrong-cluster,3-cluster/vote,wrong-cluster
 "call, name",verb,imenovati,nazyvati,7,wrong-cluster,8-merge-rank,diff-root-editorial
 immigrate,verb,imigrovati,imigravac,7,wrong-cluster,3-cluster/vote,wrong-cluster
 empress,noun,imperatorica,imperatrica,6,right-cluster-wrong-form,1-normalize/representative,residual:length
@@ -1511,7 +1511,7 @@ exit,noun,izhod,vyhod,5,wrong-cluster,3-cluster/vote,wrong-cluster
 outcome,noun,izhod,vynik,7,root-absent,0-root-absent,evidence-gap
 "exit, quit",verb,izhoditi,vyhoditi,8,root-absent,0-root-absent,evidence-gap
 winning,noun,izigrańje,poběda,11,root-absent,0-root-absent,evidence-gap
-winner,noun,izigratelj,vitędz,7,root-absent,0-root-absent,evidence-gap
+winner,noun,izigratelj,vitędź,7,root-absent,0-root-absent,evidence-gap
 win,verb,izigrati,vygrati,9,root-absent,0-root-absent,evidence-gap
 win,verb,izigryvati,vygryvati,4,root-absent,0-root-absent,evidence-gap
 take out,verb,izimati,vynimati,12,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -1855,8 +1855,8 @@ spring,adj,jarovy,viosenny,9,wrong-cluster,3-cluster/vote,wrong-cluster
 ash tree,noun,jasenj,jesn,1,right-cluster-wrong-form,6-proto-rule,yers
 "nursery, crèche, manger",noun,jasla-sadȯk,jasli,7,wrong-cluster,8-merge-rank,diff-root-editorial
 brighten up,verb,jasněti,råzjasnjovat se,12,wrong-cluster,3-cluster/vote,wrong-cluster
-clarity,noun,jasnosť,jesnost,8,right-cluster-wrong-form,8-merge-rank,same-root-surface
-clarity,noun,jasnota,jesnost,8,wrong-cluster,8-merge-rank,diff-root-editorial
+clarity,noun,jasnosť,jesnosť,8,right-cluster-wrong-form,8-merge-rank,same-root-surface
+clarity,noun,jasnota,jesnosť,8,wrong-cluster,8-merge-rank,diff-root-editorial
 clairvoyance,noun,jasnovidnosť,jasnovidenje,11,wrong-cluster,3-cluster/vote,wrong-cluster
 "clear, bright, light",adj,jasny,jesny,7,right-cluster-wrong-form,8-merge-rank,same-root-surface
 distinct (clear),adj,jasny,jesny,15,right-cluster-wrong-form,8-merge-rank,same-root-surface
@@ -1924,7 +1924,7 @@ silk,noun,jedvab,svila,6,wrong-cluster,3-cluster/vote,wrong-cluster
 "go (by transport), ride",verb,jehati,ehati,7,right-cluster-wrong-form,1-normalize/representative,residual:length
 "her, hers",pron,jejin,jeji,3,wrong-cluster,3-cluster/vote,wrong-cluster
 dace,noun,jelec,klen,2,wrong-cluster,8-merge-rank,diff-root-editorial
-fawn,noun,jelenę,lanę,11,right-cluster-wrong-form,6-proto-rule,liquid-metathesis
+fawn,noun,jelenę,lånę,11,right-cluster-wrong-form,6-proto-rule,liquid-metathesis
 venison,noun,jelenina,olenina,6,right-cluster-wrong-form,8-merge-rank,same-root-surface
 intestine,noun,jelito,kyška,3,wrong-cluster,8-merge-rank,diff-root-editorial
 food,noun,jelo,jeđa,12,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -1972,7 +1972,7 @@ matins,noun,jutrenja,utrena,7,right-cluster-wrong-form,1-normalize/representativ
 jeweler,noun,juviler,juvelir,5,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 South Slavic,adj,južnoslovjansky,južnoslavansky,5,right-cluster-wrong-form,1-normalize/representative,residual:length
 zucchini,noun,kabaček,kabačok,7,right-cluster-wrong-form,7-endings,ending-residual
-cable,noun,kabelj,kabel,3,right-cluster-wrong-form,6-proto-rule,yers
+cable,noun,kabelj,kabėl,3,right-cluster-wrong-form,6-proto-rule,yers
 vat,noun,kaď,čan,14,wrong-cluster,8-merge-rank,diff-root-editorial
 censer,noun,kadiľnica,kadilinica,7,right-cluster-wrong-form,3-cluster/vote,wrong-cluster
 torso,noun,kadȯlb,tors,10,root-absent,0-root-absent,evidence-gap
@@ -2083,7 +2083,7 @@ clown,noun,kloun,klaun,4,right-cluster-wrong-form,1-normalize/representative,res
 godfather,noun,kmotr,kum,9,wrong-cluster,8-merge-rank,diff-root-editorial
 godmother,noun,kmotra,kuma,10,wrong-cluster,8-merge-rank,diff-root-editorial
 princess (prince’s wife),noun,knęgynja,knęgyni,6,right-cluster-wrong-form,6-proto-rule,yers
-prince,noun,knęź,knędz,3,wrong-cluster,3-cluster/vote,wrong-cluster
+prince,noun,knęź,knędź,3,wrong-cluster,3-cluster/vote,wrong-cluster
 princess (daughter),noun,knęžna,knažna,7,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 princely,adj,knęžny,knažyji,7,root-absent,0-root-absent,evidence-gap
 "principality, duchy",noun,knęžstvo,knažestvo,8,right-cluster-wrong-form,1-normalize/representative,residual:length
@@ -2094,16 +2094,16 @@ literature,noun,kniževnosť,literatura,2,wrong-cluster,3-cluster/vote,wrong-clu
 literary,adj,kniževny,literaturnyji,7,wrong-cluster,8-merge-rank,diff-root-editorial
 booklet,noun,knižka,brošura,8,wrong-cluster,3-cluster/vote,wrong-cluster
 "wick, candlewick",noun,knot,fitil,7,wrong-cluster,8-merge-rank,diff-root-editorial
-red-footed falcon,noun,kobčik,kobec,10,wrong-cluster,3-cluster/vote,wrong-cluster
+red-footed falcon,noun,kobčik,kobėc,10,wrong-cluster,3-cluster/vote,wrong-cluster
 "poker, rabble, fire iron, fireplace poker",noun,kočerga,kočerha,9,right-cluster-wrong-form,7-endings,ending-residual
-code,noun,kod,kad,4,right-cluster-wrong-form,8-merge-rank,same-root-surface
+code,noun,kod,kaď,4,right-cluster-wrong-form,8-merge-rank,same-root-surface
 which,pron,koj,jak,4,right-cluster-wrong-form,6-proto-rule,yers
 which,pron,koj,jak,8,right-cluster-wrong-form,6-proto-rule,yers
 whichever,pron,kojkoli,kakoj-libo,14,root-absent,0-root-absent,evidence-gap
 any,pron,koj-nebųď,nejaky,15,wrong-cluster,3-cluster/vote,wrong-cluster
 coconut,noun,kokos,kokoš,1,right-cluster-wrong-form,8-merge-rank,same-root-surface
 "hen, chicken",noun,kokoška,kokoš,8,wrong-cluster,8-merge-rank,diff-root-editorial
-rooster,noun,kokot,pětel,8,wrong-cluster,3-cluster/vote,wrong-cluster
+rooster,noun,kokot,pětėl,8,wrong-cluster,3-cluster/vote,wrong-cluster
 "cola, coke",noun,kola,kolo,3,right-cluster-wrong-form,8-merge-rank,same-root-surface
 penis,noun,kȯlbasa,kur,8,wrong-cluster,3-cluster/vote,wrong-cluster
 lullaby,noun,kolěbanka,uspavanka,8,root-absent,0-root-absent,evidence-gap
@@ -2204,7 +2204,7 @@ malleable,adj,kovny,kovky,9,wrong-cluster,3-cluster/vote,wrong-cluster
 feather grass,noun,kovylj,kovil,2,right-cluster-wrong-form,8-merge-rank,same-root-surface
 cossack,adj,kozačsky,kozacky,4,wrong-cluster,3-cluster/vote,wrong-cluster
 goat meat,noun,kozina,koze meso,7,root-absent,0-root-absent,evidence-gap
-goat’s,adj,koźji,kozy,4,right-cluster-wrong-form,6-proto-rule,endings
+goat’s,adj,koźji,koźi,4,right-cluster-wrong-form,6-proto-rule,endings
 furrier,noun,kožuhaŕ,krznar,7,wrong-cluster,8-merge-rank,diff-root-editorial
 crab,noun,krab,rak,2,wrong-cluster,8-merge-rank,diff-root-editorial
 box (small),noun,kråbȯčka,krabička,9,right-cluster-wrong-form,1-normalize/representative,residual:y/i
@@ -2235,7 +2235,7 @@ nearsighted person,noun,kråtkovidnik,blizaruki čalavek,8,root-absent,0-root-ab
 nearsightedness,noun,kråtkovidnosť,kratkozrakosť,8,wrong-cluster,3-cluster/vote,wrong-cluster
 nearsighted,adj,kråtkovidny,blizaruky,7,wrong-cluster,3-cluster/vote,wrong-cluster
 cow’s,adj,kråvji,kråvy,5,right-cluster-wrong-form,8-merge-rank,same-root-surface
-cramp,noun,krč,gŕč,8,wrong-cluster,8-merge-rank,diff-root-editorial
+cramp,noun,krč,grč,8,wrong-cluster,8-merge-rank,diff-root-editorial
 innkeeper,noun,krčmaŕ,karčmar,10,right-cluster-wrong-form,1-normalize/representative,residual:length
 "buffet, sideboard",noun,kredenc,bufet,7,wrong-cluster,8-merge-rank,diff-root-editorial
 silicious,adj,kremenisty,kremnistyji,11,right-cluster-wrong-form,1-normalize/representative,residual:length
@@ -2255,12 +2255,12 @@ crookedness,noun,krivota,krivosť,15,root-absent,0-root-absent,evidence-gap
 heretic,noun,krivověrnik,eretik,5,wrong-cluster,3-cluster/vote,wrong-cluster
 heresy,noun,krivověrstvo,eres,5,wrong-cluster,3-cluster/vote,wrong-cluster
 false,adj,krivy,lȯžny,12,wrong-cluster,8-merge-rank,diff-root-editorial
-cross,noun,križ,krest,4,wrong-cluster,8-merge-rank,diff-root-editorial
+cross,noun,križ,krėst,4,wrong-cluster,8-merge-rank,diff-root-editorial
 "cross-bearer, crucifer",noun,križenosec,krstonosec,5,root-absent,0-root-absent,evidence-gap
 crossword puzzle,noun,križevka,križovka,9,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 intersection,noun,križišče,skryžavanne,14,wrong-cluster,3-cluster/vote,wrong-cluster
 quack,verb,krjakati,kvakati,5,wrong-cluster,3-cluster/vote,wrong-cluster
-fodder,noun,krma,kŕm,8,right-cluster-wrong-form,6-proto-rule,yers
+fodder,noun,krma,krm,8,right-cluster-wrong-form,6-proto-rule,yers
 "meal, feeding",noun,krmjeńje,krmenje,11,right-cluster-wrong-form,1-normalize/representative,residual:length
 feeding,adj,krmny,pažyvny,13,wrong-cluster,8-merge-rank,diff-root-editorial
 "perineum, taint",noun,kroček,perineum,10,root-absent,0-root-absent,evidence-gap
@@ -2318,8 +2318,8 @@ bathroom,noun,kųpaljnja,banja,8,wrong-cluster,3-cluster/vote,wrong-cluster
 "merchant, trader",noun,kupec,trgovec,6,wrong-cluster,3-cluster/vote,wrong-cluster
 purchase,noun,kupja,kupovanje,10,wrong-cluster,3-cluster/vote,wrong-cluster
 purchase agreement,noun,kupoprodaž,kupla-prodaža,10,root-absent,0-root-absent,evidence-gap
-buyer,noun,kupovatelj,kupec,7,root-absent,0-root-absent,evidence-gap
-rooster,noun,kur,pětel,9,wrong-cluster,3-cluster/vote,wrong-cluster
+buyer,noun,kupovatelj,kupėc,7,root-absent,0-root-absent,evidence-gap
+rooster,noun,kur,pětėl,9,wrong-cluster,3-cluster/vote,wrong-cluster
 "hen, chicken",noun,kura,kokoš,10,wrong-cluster,8-merge-rank,diff-root-editorial
 "penis, dick",noun,kurec,penis,9,wrong-cluster,3-cluster/vote,wrong-cluster
 chicken (meat),noun,kurętina,kureci,9,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -2354,19 +2354,19 @@ oxygen,noun,kyslorod,kislorod,6,right-cluster-wrong-form,1-normalize/representat
 "sour, acidic",adj,kysly,kysěly,6,right-cluster-wrong-form,6-proto-rule,endings
 whale,noun,kyt,velryb,2,wrong-cluster,3-cluster/vote,wrong-cluster
 nod,verb,kyvnųti,kivnuti,7,right-cluster-wrong-form,1-normalize/representative,residual:y/i
-swan,noun,labęď,labųd,3,right-cluster-wrong-form,6-proto-rule,yers
+swan,noun,labęď,låbųď,3,right-cluster-wrong-form,6-proto-rule,yers
 swan’s,adj,labęďji,labųđi,6,wrong-cluster,3-cluster/vote,wrong-cluster
 "gently, mildly, leniently, placably",adv,lagodno,lagodne,21,right-cluster-wrong-form,7-endings,ending-residual
 chain,noun,lanec,lancuh,9,wrong-cluster,8-merge-rank,diff-root-editorial
 fallow deer,noun,lanjėc,lan,7,wrong-cluster,3-cluster/vote,wrong-cluster
-"yesteryear, last year",adv,lanji,lani,13,right-cluster-wrong-form,6-proto-rule,liquid-metathesis
-"hind, doe",noun,lanjka,lani,5,wrong-cluster,3-cluster/vote,wrong-cluster
-last year’s,adj,lansky,lani,9,wrong-cluster,8-merge-rank,diff-root-editorial
+"yesteryear, last year",adv,lanji,låni,13,right-cluster-wrong-form,6-proto-rule,liquid-metathesis
+"hind, doe",noun,lanjka,låni,5,wrong-cluster,3-cluster/vote,wrong-cluster
+last year’s,adj,lansky,låni,9,wrong-cluster,8-merge-rank,diff-root-editorial
 quotation mark,noun,lapka,kavički,10,wrong-cluster,3-cluster/vote,wrong-cluster
 tenderness,noun,laska,něga,13,wrong-cluster,8-merge-rank,diff-root-editorial
 kindness,noun,laska,lasica,15,wrong-cluster,8-merge-rank,diff-root-editorial
 "favour, favor, grace",noun,laska,lasica,15,wrong-cluster,8-merge-rank,diff-root-editorial
-"flattery, blarney",noun,laska,lest,15,wrong-cluster,3-cluster/vote,wrong-cluster
+"flattery, blarney",noun,laska,lėsť,15,wrong-cluster,3-cluster/vote,wrong-cluster
 flatter,verb,laskati,lastiti,9,wrong-cluster,8-merge-rank,diff-root-editorial
 "caress, fondle, pet",verb,laskati,gladiti,11,wrong-cluster,8-merge-rank,diff-root-editorial
 kind,adj,laskavy,dobry,15,wrong-cluster,8-merge-rank,diff-root-editorial
@@ -2481,7 +2481,7 @@ beloved,adj,ljubimy,lubimy,16,right-cluster-wrong-form,1-normalize/representativ
 amateur,noun,ljubitelj,amater,4,wrong-cluster,3-cluster/vote,wrong-cluster
 curiosity,noun,ljubopytnosť,lubopitstvo,15,wrong-cluster,3-cluster/vote,wrong-cluster
 "curious, inquisitive",adj,ljubopytny,lubopitny,13,right-cluster-wrong-form,1-normalize/representative,residual:y/i
-"delight, pleasure",noun,ljubosť,radost,18,root-absent,0-root-absent,evidence-gap
+"delight, pleasure",noun,ljubosť,radosť,18,root-absent,0-root-absent,evidence-gap
 "love, affection",noun,ljubȯv,ljuby,9,wrong-cluster,3-cluster/vote,wrong-cluster
 lovingly,adv,ljubȯvno,lubovno,10,right-cluster-wrong-form,1-normalize/representative,residual:length
 "love, amorous",adj,ljubȯvny,lubovny,5,right-cluster-wrong-form,1-normalize/representative,residual:length
@@ -2518,14 +2518,14 @@ break,verb,lomiti,lamati,5,right-cluster-wrong-form,6-proto-rule,proto-rule-resi
 breaking,noun,lomjeńje,lamanje,7,right-cluster-wrong-form,1-normalize/representative,residual:length
 "breakable, fragile, brittle",adj,lomlivy,lomkiji,13,wrong-cluster,8-merge-rank,diff-root-editorial
 lap,noun,lono,kolena,5,wrong-cluster,8-merge-rank,diff-root-editorial
-"elk, moose",noun,loś,las,1,right-cluster-wrong-form,8-merge-rank,same-root-surface
+"elk, moose",noun,loś,låś,1,right-cluster-wrong-form,8-merge-rank,same-root-surface
 tickle,verb,loskotati,laskatac,14,wrong-cluster,3-cluster/vote,wrong-cluster
-salmon (meat),noun,lososina,losos,8,wrong-cluster,8-merge-rank,diff-root-editorial
+salmon (meat),noun,lososina,losoś,8,wrong-cluster,8-merge-rank,diff-root-editorial
 badly,adv,loše,lošo,12,right-cluster-wrong-form,7-endings,ending-residual
 lottery,noun,loterija,lotarija,1,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 bishop (chess),noun,lovec,slon,8,wrong-cluster,8-merge-rank,diff-root-editorial
 hunter’s,adj,lovečsky,lovečky,7,root-absent,0-root-absent,evidence-gap
-hunter,noun,lovitelj,lovec,5,root-absent,0-root-absent,evidence-gap
+hunter,noun,lovitelj,lovėc,5,root-absent,0-root-absent,evidence-gap
 hunt,noun,lovitva,lov,6,root-absent,0-root-absent,evidence-gap
 hunting,noun,lovjeńje,lovo,7,wrong-cluster,3-cluster/vote,wrong-cluster
 bed,noun,lože,posteljo,8,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -2582,13 +2582,13 @@ flask,noun,maněrka,flažka,15,wrong-cluster,3-cluster/vote,wrong-cluster
 March,noun,marėc,mart,7,wrong-cluster,8-merge-rank,diff-root-editorial
 diligently,adv,marlivo,usȯrdno,10,wrong-cluster,8-merge-rank,diff-root-editorial
 diligent,adj,marlivy,pilny,13,wrong-cluster,8-merge-rank,diff-root-editorial
-"route, itinerary",noun,maršrut,pųt,6,wrong-cluster,8-merge-rank,diff-root-editorial
+"route, itinerary",noun,maršrut,pųť,6,wrong-cluster,8-merge-rank,diff-root-editorial
 apricot,noun,marulja,abrykos,6,wrong-cluster,3-cluster/vote,wrong-cluster
 mask,noun,maska,mȯsk,1,right-cluster-wrong-form,8-merge-rank,same-root-surface
 olive,noun,maslina,maslo,5,wrong-cluster,8-merge-rank,diff-root-editorial
 olive,adj,maslinovy,olivkovy,4,wrong-cluster,8-merge-rank,diff-root-editorial
 slippery jack,noun,masljak,maslak,7,right-cluster-wrong-form,7-endings,ending-residual
-ointment,noun,masť,maz,5,wrong-cluster,8-merge-rank,diff-root-editorial
+ointment,noun,masť,maź,5,wrong-cluster,8-merge-rank,diff-root-editorial
 masturbating,noun,masturbovańje,masturbacija,8,wrong-cluster,8-merge-rank,diff-root-editorial
 typist,noun,mašinist,daktilograf,11,wrong-cluster,3-cluster/vote,wrong-cluster
 typist,noun,mašinopisec,daktilograf,12,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -2601,7 +2601,7 @@ mother’s,adj,materin,mamin,9,wrong-cluster,3-cluster/vote,wrong-cluster
 motherly,adj,matersky,materinsky,7,wrong-cluster,8-merge-rank,diff-root-editorial
 priest’s wife,noun,matuška,popadija,9,wrong-cluster,3-cluster/vote,wrong-cluster
 "stain, dirty",verb,mazati,špiniti,18,wrong-cluster,3-cluster/vote,wrong-cluster
-"ointment, unguent",noun,mazilo,mazo,12,wrong-cluster,3-cluster/vote,wrong-cluster
+"ointment, unguent",noun,mazilo,maźo,12,wrong-cluster,3-cluster/vote,wrong-cluster
 furniture,noun,mebelj,mebel,5,right-cluster-wrong-form,7-endings,ending-residual
 furnish,verb,meblovati,zarizovati,11,wrong-cluster,3-cluster/vote,wrong-cluster
 mezzosoprano,noun,mecosopran,mezzosopran,3,wrong-cluster,8-merge-rank,diff-root-editorial
@@ -2628,7 +2628,7 @@ intercontinental,adj,međukontinentaľny,mežkontinentalny,4,wrong-cluster,8-mer
 intercultural,adj,međukulturny,mižkulturny,6,wrong-cluster,8-merge-rank,diff-root-editorial
 interjection,noun,međumeťje,meždumetie,9,root-absent,0-root-absent,evidence-gap
 Interslavic,adj,međuslovjansky,mežslavanskiji,5,wrong-cluster,3-cluster/vote,wrong-cluster
-"interchangeable, mutual",adj,međusobny,vzajemny,9,wrong-cluster,3-cluster/vote,wrong-cluster
+"interchangeable, mutual",adj,međusobny,vzajėmny,9,wrong-cluster,3-cluster/vote,wrong-cluster
 however,adv,međutym,adnak,17,wrong-cluster,3-cluster/vote,wrong-cluster
 interregnum,noun,međuvlasťje,bezvladi,13,root-absent,0-root-absent,evidence-gap
 "meantime, intervening time",noun,međuvrěmę,peryjad,13,wrong-cluster,8-merge-rank,diff-root-editorial
@@ -2727,7 +2727,7 @@ become younger,verb,mlåděti,mladnouti,7,wrong-cluster,8-merge-rank,diff-root-e
 "youth, youngsters’",adj,mlådežny,mladožnyji,8,right-cluster-wrong-form,1-normalize/representative,residual:y/i
 youngster,noun,mlådica,devojka,8,wrong-cluster,3-cluster/vote,wrong-cluster
 youthfully,adv,mlådostno,mlado,10,wrong-cluster,3-cluster/vote,wrong-cluster
-youthfulness,noun,mlådostnosť,mlådost,13,root-absent,0-root-absent,evidence-gap
+youthfulness,noun,mlådostnosť,mlådosť,13,root-absent,0-root-absent,evidence-gap
 youthful,adj,mlådostny,mlådy,11,wrong-cluster,3-cluster/vote,wrong-cluster
 bridegroom,noun,mlådoženih,ženih,8,root-absent,0-root-absent,evidence-gap
 bride,noun,mlådoženka,nevěsta,10,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -2800,7 +2800,7 @@ assembly,noun,montovańje,montaž,12,wrong-cluster,3-cluster/vote,wrong-cluster
 nightmare,noun,mora,groza,10,wrong-cluster,3-cluster/vote,wrong-cluster
 "must, have to",verb,morati,museti,10,wrong-cluster,3-cluster/vote,wrong-cluster
 Morava,noun,Morava,murava,1,right-cluster-wrong-form,8-merge-rank,same-root-surface
-muzzle,noun,morda,mŕda,14,right-cluster-wrong-form,8-merge-rank,same-root-surface
+muzzle,noun,morda,mrda,14,right-cluster-wrong-form,8-merge-rank,same-root-surface
 "exhaust, tire, fatigue",verb,moriti,mučiti,18,wrong-cluster,3-cluster/vote,wrong-cluster
 "seafarer, navigator",noun,morjeplavatelj,moreplavec,7,wrong-cluster,3-cluster/vote,wrong-cluster
 "seafaring, navigation",noun,morjeplavstvo,moreplovstvo,11,right-cluster-wrong-form,1-normalize/representative,residual:length
@@ -2830,7 +2830,7 @@ grumble,verb,mrčati,reptati,12,wrong-cluster,3-cluster/vote,wrong-cluster
 "stir, budge, move, wiggle",verb,mrdati,hybat se,19,wrong-cluster,3-cluster/vote,wrong-cluster
 "stir, budge, move, wiggle",verb,mrdnųti,hnout se,20,wrong-cluster,3-cluster/vote,wrong-cluster
 grow dark,verb,mŕknųti,tamněti,6,wrong-cluster,3-cluster/vote,wrong-cluster
-carrot,noun,mrkva,mŕky,4,wrong-cluster,3-cluster/vote,wrong-cluster
+carrot,noun,mrkva,mrky,4,wrong-cluster,3-cluster/vote,wrong-cluster
 "mutter, grumble, mumble",verb,mrmjati,mrmljati,12,root-absent,0-root-absent,evidence-gap
 carrion,noun,mŕša,padal,14,wrong-cluster,3-cluster/vote,wrong-cluster
 wrinkle,noun,mŕščina,marščyna,8,right-cluster-wrong-form,1-normalize/representative,residual:y/i
@@ -2842,7 +2842,7 @@ coroner,noun,mŕtvozornik,patologoanatom,7,wrong-cluster,8-merge-rank,diff-root-
 "villain, scoundrel, rogue",noun,mŕzavec,merzavec,27,right-cluster-wrong-form,1-normalize/representative,residual:length
 nastily,adv,mŕzko,brydka,17,wrong-cluster,3-cluster/vote,wrong-cluster
 "abomination, vileness, baseness, disgusting thing",noun,mŕzkosť,merzostta,25,wrong-cluster,8-merge-rank,diff-root-editorial
-revenge,noun,msta,mest,9,right-cluster-wrong-form,6-proto-rule,yers
+revenge,noun,msta,mėsť,9,right-cluster-wrong-form,6-proto-rule,yers
 mooing,noun,mučańje,mučane,6,right-cluster-wrong-form,7-endings,ending-residual
 moo,verb,mučati,mukati,8,wrong-cluster,3-cluster/vote,wrong-cluster
 martyrdom,noun,mųčeničstvo,mųčeništvo,5,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -3024,7 +3024,7 @@ direct,verb,napraviti,nasmerovati,10,wrong-cluster,8-merge-rank,diff-root-editor
 "make, commit, render",verb,napraviti,zrabic,17,wrong-cluster,3-cluster/vote,wrong-cluster
 direct,verb,napravjati,smerovati,13,root-absent,0-root-absent,evidence-gap
 "correct, repair, set right, make good",verb,napravjati,napravlati,20,wrong-cluster,3-cluster/vote,wrong-cluster
-"make, commit, render",verb,napravjati,rabiti,14,root-absent,0-root-absent,evidence-gap
+"make, commit, render",verb,napravjati,råbiti,14,root-absent,0-root-absent,evidence-gap
 to the right,adv,napravo,naprava,6,right-cluster-wrong-form,7-endings,ending-residual
 "idly, in vain",adv,napråzdno,marna,19,wrong-cluster,8-merge-rank,diff-root-editorial
 "idle, vain",adj,napråzdny,uzaludany,10,root-absent,0-root-absent,evidence-gap
@@ -3159,7 +3159,7 @@ point out,verb,naznačiti,zaznačyc,22,wrong-cluster,3-cluster/vote,wrong-cluste
 "name, designation, title",noun,nazva,imę,12,wrong-cluster,8-merge-rank,diff-root-editorial
 blue,adj,nebesky,plåvy,9,wrong-cluster,3-cluster/vote,wrong-cluster
 "celestial, heavenly",adj,nebesny,nebessky,3,wrong-cluster,3-cluster/vote,wrong-cluster
-danger,noun,nebezpečnosť,obpasnost,10,wrong-cluster,3-cluster/vote,wrong-cluster
+danger,noun,nebezpečnosť,obpasnosť,10,wrong-cluster,3-cluster/vote,wrong-cluster
 dangerous,adj,nebezpečny,obpasny,7,wrong-cluster,8-merge-rank,diff-root-editorial
 skyscraper,noun,nebodrap,hmaračos,9,root-absent,0-root-absent,evidence-gap
 "miserable, wretched",adj,nebogy,žalky,19,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -3223,7 +3223,7 @@ with impunity,adj,nekaznivy,beznakazany,8,root-absent,0-root-absent,evidence-gap
 "some, a certain",pron,někoj,nekoi,8,right-cluster-wrong-form,7-endings,ending-residual
 a few times,adv,několikokråtno,neadnakratna,12,wrong-cluster,3-cluster/vote,wrong-cluster
 inconsistency,noun,nekonsistencija,nesumisnisť,19,root-absent,0-root-absent,evidence-gap
-ugly,adj,nekrasny,gŕdy,16,root-absent,0-root-absent,evidence-gap
+ugly,adj,nekrasny,grdy,16,root-absent,0-root-absent,evidence-gap
 necromancy,noun,nekromantija,nekromancija,3,wrong-cluster,8-merge-rank,diff-root-editorial
 some,adj,něktory,nekatory,6,right-cluster-wrong-form,1-normalize/representative,residual:length
 inhuman,adj,neljudsky,neludsky,8,right-cluster-wrong-form,1-normalize/representative,residual:length
@@ -3396,7 +3396,7 @@ bride’s,adj,nevěstinsky,nevestiny,11,wrong-cluster,3-cluster/vote,wrong-clust
 peaceful,adj,nevojnovy,mirny,8,root-absent,0-root-absent,evidence-gap
 "misery, distress",noun,nevolja,nevola,13,right-cluster-wrong-form,7-endings,ending-residual
 slave,noun,nevoljnica,robina,5,wrong-cluster,3-cluster/vote,wrong-cluster
-slave,noun,nevoljnik,rab,4,wrong-cluster,3-cluster/vote,wrong-cluster
+slave,noun,nevoljnik,råb,4,wrong-cluster,3-cluster/vote,wrong-cluster
 unfree,adj,nevoljny,navolny,10,right-cluster-wrong-form,1-normalize/representative,residual:length
 involuntary,adj,nevoljny,mimovolny,18,wrong-cluster,3-cluster/vote,wrong-cluster
 neurological,adj,nevrologičny,nevrlagičniji,6,right-cluster-wrong-form,1-normalize/representative,residual:y/i
@@ -3442,9 +3442,9 @@ destructively,adv,niščivo,destruktivno,8,root-absent,0-root-absent,evidence-ga
 destructiveness,noun,niščivosť,destruktivnosť,11,root-absent,0-root-absent,evidence-gap
 destructive,adj,niščivy,ničivy,18,root-absent,0-root-absent,evidence-gap
 niche,adj,niševy,niševyji,7,right-cluster-wrong-form,7-endings,ending-residual
-thread,noun,nitka,nit,4,wrong-cluster,8-merge-rank,diff-root-editorial
+thread,noun,nitka,niť,4,wrong-cluster,8-merge-rank,diff-root-editorial
 lowering,noun,nizańje,snižavanje,9,root-absent,0-root-absent,evidence-gap
-"meanness, baseness",noun,nizkosť,podlost,11,wrong-cluster,3-cluster/vote,wrong-cluster
+"meanness, baseness",noun,nizkosť,podlosť,11,wrong-cluster,3-cluster/vote,wrong-cluster
 "mean, base",adj,nizky,podly,16,wrong-cluster,3-cluster/vote,wrong-cluster
 lower,adj,nizši,nižiji,8,wrong-cluster,3-cluster/vote,wrong-cluster
 inferiority,noun,nižnosť,inferiornosť,11,root-absent,0-root-absent,evidence-gap
@@ -3454,7 +3454,7 @@ nuance,noun,njuans,nuans,3,right-cluster-wrong-form,1-normalize/representative,r
 "nuzzle, sniff, snuff",verb,njuhnųti,čihnouti,13,wrong-cluster,3-cluster/vote,wrong-cluster
 at night,adv,noćejų,noćų,6,right-cluster-wrong-form,7-endings,ending-residual
 spend the night,verb,noćevati,noćivati,8,right-cluster-wrong-form,1-normalize/representative,residual:substitution
-"tonight, this night",adv,noćiś,noćes,15,right-cluster-wrong-form,3-cluster/vote,wrong-cluster
+"tonight, this night",adv,noćiś,noćėś,15,right-cluster-wrong-form,3-cluster/vote,wrong-cluster
 night person,noun,nočnik,pavnočnik,14,wrong-cluster,3-cluster/vote,wrong-cluster
 "trousers, pants",noun,nogavice,nohavice,10,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 "trouser leg, pant leg",noun,nogavka,nogavica,8,wrong-cluster,8-merge-rank,diff-root-editorial
@@ -3495,7 +3495,7 @@ however,adv,obače,jače,24,wrong-cluster,3-cluster/vote,wrong-cluster
 both,num,obadva,oba deva,4,wrong-cluster,3-cluster/vote,wrong-cluster
 common Slavic,adj,obćeslovjansky,ahulnaslavanskaji,8,root-absent,0-root-absent,evidence-gap
 "community, communal life",noun,obćežiťje,obćina,19,root-absent,0-root-absent,evidence-gap
-common,adj,obći,obeći,15,root-absent,0-root-absent,evidence-gap
+common,adj,obći,obėći,15,root-absent,0-root-absent,evidence-gap
 admiration,noun,občudovańje,obdiv,17,wrong-cluster,3-cluster/vote,wrong-cluster
 admirer,noun,občudovatelj,obdivovatelj,16,root-absent,0-root-absent,evidence-gap
 admire,verb,občudovati,obdivovati,13,root-absent,0-root-absent,evidence-gap
@@ -3694,7 +3694,7 @@ burden,verb,obtęžiti,obremeniti,10,wrong-cluster,3-cluster/vote,wrong-cluster
 "instruct, teach, train",verb,obučati,školiti,16,wrong-cluster,8-merge-rank,diff-root-editorial
 from both sides,adj,obustrånny,obostrany,7,right-cluster-wrong-form,1-normalize/representative,residual:length
 shoe,noun,obuvka,bota,12,wrong-cluster,3-cluster/vote,wrong-cluster
-shoemaker,noun,obuvnik,švec,16,wrong-cluster,3-cluster/vote,wrong-cluster
+shoemaker,noun,obuvnik,švėc,16,wrong-cluster,3-cluster/vote,wrong-cluster
 "irrigate, water",verb,obvadnjati,zavlažovati,14,root-absent,0-root-absent,evidence-gap
 "think over, think through, consider",verb,obvažati,produmyvati,18,root-absent,0-root-absent,evidence-gap
 "think over, think through, consider",verb,obvažiti,produmati,16,root-absent,0-root-absent,evidence-gap
@@ -4155,7 +4155,7 @@ packaging,noun,opakovka,upakovka,5,right-cluster-wrong-form,1-normalize/represen
 singe,verb,opaljati,opalovati,13,wrong-cluster,3-cluster/vote,wrong-cluster
 cigarette butt,noun,opalȯk,akurak,15,root-absent,0-root-absent,evidence-gap
 scald,verb,oparjati,oparovati,11,wrong-cluster,3-cluster/vote,wrong-cluster
-"danger, peril",noun,opasnosť,obpasnost,10,wrong-cluster,8-merge-rank,diff-root-editorial
+"danger, peril",noun,opasnosť,obpasnosť,10,wrong-cluster,8-merge-rank,diff-root-editorial
 "dangerous, perilous",adj,opasny,obpasny,6,wrong-cluster,8-merge-rank,diff-root-editorial
 "abbess, mother superior",noun,opatka,abatysa,13,wrong-cluster,8-merge-rank,diff-root-editorial
 abbey,noun,opatstvo,abbatstvo,10,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -4349,7 +4349,7 @@ conquer,verb,osvojiti,dobyti,18,wrong-cluster,3-cluster/vote,wrong-cluster
 measles,noun,osypky,kor,10,wrong-cluster,3-cluster/vote,wrong-cluster
 "go crazy, go mad, lose one’s senses, run amuck",verb,ošalěti,ašalec,19,wrong-cluster,8-merge-rank,diff-root-editorial
 fatherly,adj,otcevsky,otcovsky,9,right-cluster-wrong-form,1-normalize/representative,residual:substitution
-fatherland,noun,otčina,vlåst,16,wrong-cluster,3-cluster/vote,wrong-cluster
+fatherland,noun,otčina,vlåsť,16,wrong-cluster,3-cluster/vote,wrong-cluster
 homeland,noun,otečstvo,domovina,13,wrong-cluster,3-cluster/vote,wrong-cluster
 complicate,verb,otęgčati,komplikovati,15,wrong-cluster,3-cluster/vote,wrong-cluster
 "hamper, impede",verb,otęgčati,peraškadžac,13,root-absent,0-root-absent,evidence-gap
@@ -4436,7 +4436,7 @@ epilepsy,noun,padųčnica,epilepsija,8,wrong-cluster,3-cluster/vote,wrong-cluste
 "hill, hillock",noun,pagorȯk,hȯlm,17,wrong-cluster,3-cluster/vote,wrong-cluster
 "jester, buffoon",noun,pajac,šut,12,wrong-cluster,8-merge-rank,diff-root-editorial
 stick,noun,pala,palica,16,wrong-cluster,3-cluster/vote,wrong-cluster
-palace,noun,palac,palec,3,right-cluster-wrong-form,6-proto-rule,yers
+palace,noun,palac,palėc,3,right-cluster-wrong-form,6-proto-rule,yers
 pancake,noun,palačinka,mlin,4,wrong-cluster,8-merge-rank,diff-root-editorial
 tent,noun,palatka,stan,7,wrong-cluster,8-merge-rank,diff-root-editorial
 inch,noun,palec,dujm,6,wrong-cluster,8-merge-rank,diff-root-editorial
@@ -4450,7 +4450,7 @@ Pan-Slavist,adj,panslavističny,panslavistyčny,7,right-cluster-wrong-form,1-nor
 slippers,noun,pantofle,tepciki,12,wrong-cluster,8-merge-rank,diff-root-editorial
 pope,noun,papa,papež,5,wrong-cluster,8-merge-rank,diff-root-editorial
 paper,adj,papirny,papirovy,8,wrong-cluster,8-merge-rank,diff-root-editorial
-paprika,noun,paprika,paper,3,wrong-cluster,8-merge-rank,diff-root-editorial
+paprika,noun,paprika,papėr,3,wrong-cluster,8-merge-rank,diff-root-editorial
 parrot,noun,papugaj,papagaj,4,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 paradigm,noun,paradigm,paradigma,2,right-cluster-wrong-form,7-endings,ending-residual
 "article (law, agreement)",noun,paragraf,statja,5,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -4492,7 +4492,7 @@ money,noun,pěnęzy,hrošy,7,wrong-cluster,3-cluster/vote,wrong-cluster
 pension,adj,pensijny,pensijniji,9,right-cluster-wrong-form,7-endings,ending-residual
 penthouse,adj,penthausny,penthausnyji,8,right-cluster-wrong-form,7-endings,ending-residual
 "ash-coloured, ash-colored, ashy",adj,pepelisty,pepeljasty,7,right-cluster-wrong-form,1-normalize/representative,residual:y/i
-pepper,noun,peprec,piper,5,root-absent,0-root-absent,evidence-gap
+pepper,noun,peprec,pipėr,5,root-absent,0-root-absent,evidence-gap
 peripheral,adj,periferijny,periferny,7,right-cluster-wrong-form,1-normalize/representative,residual:length
 pen,noun,pero,ručka,11,wrong-cluster,8-merge-rank,diff-root-editorial
 feather,adj,perovy,prevyji,6,right-cluster-wrong-form,1-normalize/representative,residual:y/i
@@ -4576,7 +4576,7 @@ complexion,noun,plȯť,cvat lice,10,wrong-cluster,3-cluster/vote,wrong-cluster
 "sail, navigate",verb,pluti,plyti,6,right-cluster-wrong-form,6-proto-rule,proto-rule-residual
 "swim, float",verb,plyvti,plyti,7,wrong-cluster,3-cluster/vote,wrong-cluster
 "stretch, pull tight",verb,pnųti,napnuti,20,root-absent,0-root-absent,evidence-gap
-"victor, winner",noun,poběditelj,vitędz,7,wrong-cluster,8-merge-rank,diff-root-editorial
+"victor, winner",noun,poběditelj,vitędź,7,wrong-cluster,8-merge-rank,diff-root-editorial
 "conquer, triumph",verb,poběđati,viteziti,12,root-absent,0-root-absent,evidence-gap
 run,verb,poběgti,pobežati,5,wrong-cluster,3-cluster/vote,wrong-cluster
 beating,noun,pobiťje,pobiti,14,right-cluster-wrong-form,7-endings,ending-residual
@@ -4740,7 +4740,7 @@ hangover,noun,pohmeľje,pahmelle,9,right-cluster-wrong-form,1-normalize/represen
 "walk, stroll",noun,pohodka,špacyr,10,root-absent,0-root-absent,evidence-gap
 "origin, genesis, source",noun,pohođeńje,pahodžanne,21,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 ancestry,noun,pohođeńje,pohodženna,13,right-cluster-wrong-form,7-endings,ending-residual
-lust,noun,pohota,pohot,17,right-cluster-wrong-form,8-merge-rank,diff-root-editorial
+lust,noun,pohota,pohoť,17,right-cluster-wrong-form,8-merge-rank,diff-root-editorial
 "christianise, christianize",verb,pohristijaniti,hristianizirovati,12,root-absent,0-root-absent,evidence-gap
 "christianise, christianize",verb,pohristijanjati,hristianizirovati,13,root-absent,0-root-absent,evidence-gap
 "sheath, vagina",noun,pohva,pogva,10,right-cluster-wrong-form,4-repair,spirantization-hg
@@ -4757,11 +4757,11 @@ abduct,verb,pohytiti,unesti,10,wrong-cluster,3-cluster/vote,wrong-cluster
 "appearance, emergence",noun,pojavjeńje,pojavlenje,15,root-absent,0-root-absent,evidence-gap
 go,verb,pojdti,pojiti,11,root-absent,0-root-absent,evidence-gap
 duel,noun,pojedinȯk,pojedynok,6,right-cluster-wrong-form,1-normalize/representative,residual:y/i
-"understand, conceive, comprehend, perceive, grasp",verb,pojęti,razuměti,18,root-absent,0-root-absent,evidence-gap
+"understand, conceive, comprehend, perceive, grasp",verb,pojęti,råzuměti,18,root-absent,0-root-absent,evidence-gap
 "idea, notion, conception",noun,pojęťje,ponatie,18,wrong-cluster,3-cluster/vote,wrong-cluster
 train,noun,pojezd,vlåk,6,wrong-cluster,3-cluster/vote,wrong-cluster
 "perception, comprehension",noun,pojmańje,ponimanje,18,wrong-cluster,3-cluster/vote,wrong-cluster
-"understand, conceive, comprehend, perceive, grasp",verb,pojmati,razuměti,17,wrong-cluster,3-cluster/vote,wrong-cluster
+"understand, conceive, comprehend, perceive, grasp",verb,pojmati,råzuměti,17,wrong-cluster,3-cluster/vote,wrong-cluster
 punish,verb,pokarati,potrestati,10,wrong-cluster,3-cluster/vote,wrong-cluster
 "scold, rebuke, reprimand, reproach",verb,pokarati,upreknuti,20,wrong-cluster,8-merge-rank,diff-root-editorial
 "subdue, subjugate",verb,pokarjati,pokoriti,15,right-cluster-wrong-form,3-cluster/vote,wrong-cluster
@@ -4830,7 +4830,7 @@ reconciliation,noun,pomirjeńje,primirenje,12,wrong-cluster,3-cluster/vote,wrong
 helpfulness,noun,pomoćnosť,korisnosť,16,root-absent,0-root-absent,evidence-gap
 "helpful, auxiliary",adj,pomoćny,koristny,11,wrong-cluster,3-cluster/vote,wrong-cluster
 "help, assist, aid",verb,pomogti,pomoć,12,root-absent,0-root-absent,evidence-gap
-backlash,noun,pomsta,mest,9,wrong-cluster,8-merge-rank,diff-root-editorial
+backlash,noun,pomsta,mėsť,9,wrong-cluster,8-merge-rank,diff-root-editorial
 "confused, mistaken, misled",adj,pomyljeny,zmateny,26,wrong-cluster,3-cluster/vote,wrong-cluster
 idea,noun,pomysl,ideja,9,wrong-cluster,3-cluster/vote,wrong-cluster
 think,verb,pomysliti,podumati,12,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -4910,7 +4910,7 @@ laughing stock,noun,posměšišče,pasmešyšča,15,right-cluster-wrong-form,1-n
 salted,adj,posoljeny,slåny,3,wrong-cluster,3-cluster/vote,wrong-cluster
 "advise, counsel",verb,posȯvětovati,posavetovati,6,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 "haste, hurry, rush",noun,pospěh,pospieh,16,right-cluster-wrong-form,7-endings,ending-residual
-"hasty, hurried, rash, rushed",adj,pospěšny,bŕzy,12,wrong-cluster,8-merge-rank,diff-root-editorial
+"hasty, hurried, rash, rushed",adj,pospěšny,brzy,12,wrong-cluster,8-merge-rank,diff-root-editorial
 silver-plate,verb,posrěbrjati,posrebrivati,6,root-absent,0-root-absent,evidence-gap
 silver-plated,adj,posrěbrjeny,posrebreny,5,right-cluster-wrong-form,1-normalize/representative,residual:length
 mediate,verb,posrědkovati,pasaredničac,8,root-absent,0-root-absent,evidence-gap
@@ -4924,7 +4924,7 @@ construct,verb,postavjati,stavjati,18,root-absent,0-root-absent,evidence-gap
 construction,noun,postavjeńje,sozdanje,16,root-absent,0-root-absent,evidence-gap
 placement,noun,postavjeńje,råzmeščenje,15,wrong-cluster,3-cluster/vote,wrong-cluster
 "bedding, bed-clothes",noun,postelina,postelnye prinadležnosti,15,wrong-cluster,3-cluster/vote,wrong-cluster
-"#comprehend, grasp",verb,postigati,razuměti,18,wrong-cluster,8-merge-rank,diff-root-editorial
+"#comprehend, grasp",verb,postigati,råzuměti,18,wrong-cluster,8-merge-rank,diff-root-editorial
 "spread, lay, make the bed",verb,postlati,posteliti,15,right-cluster-wrong-form,1-normalize/representative,residual:length
 "continuously, steadily, constantly, permanently",adv,postojanno,postojano,17,right-cluster-wrong-form,7-endings,ending-residual
 "continuous, steady, constant, permanent",adj,postojanny,postojny,17,right-cluster-wrong-form,1-normalize/representative,residual:length
@@ -5031,7 +5031,7 @@ great-grandmother,noun,prababica,prababa,7,wrong-cluster,3-cluster/vote,wrong-cl
 "work, labour, labor",noun,praca,pråća,6,right-cluster-wrong-form,8-merge-rank,diff-root-editorial
 employer,noun,pracodavec,pracadavca,6,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 diligently,adv,pracovito,pracovite,17,right-cluster-wrong-form,7-endings,ending-residual
-"worker, employee",noun,pracovnik,rabotnik,16,wrong-cluster,8-merge-rank,diff-root-editorial
+"worker, employee",noun,pracovnik,råbotnik,16,wrong-cluster,8-merge-rank,diff-root-editorial
 ancient,adj,pradavny,drevny,9,wrong-cluster,8-merge-rank,diff-root-editorial
 great-grandfather,noun,pradědȯk,praded,4,root-absent,0-root-absent,evidence-gap
 "dust, powder",noun,pråh,pyl,6,wrong-cluster,8-merge-rank,diff-root-editorial
@@ -5582,7 +5582,7 @@ bore through,verb,provŕćati,provrtati,8,root-absent,0-root-absent,evidence-gap
 "overturn, subvert",verb,provŕgati,prevrtati,18,wrong-cluster,3-cluster/vote,wrong-cluster
 "overturn, subvert",verb,provŕgnųti,prevernuti,16,wrong-cluster,3-cluster/vote,wrong-cluster
 bore through,verb,provŕtiti,provrteti,7,right-cluster-wrong-form,7-endings,ending-residual
-breast,noun,pŕś,grųd,7,wrong-cluster,3-cluster/vote,wrong-cluster
+breast,noun,pŕś,grųď,7,wrong-cluster,3-cluster/vote,wrong-cluster
 burst,verb,prskati,praskati,13,right-cluster-wrong-form,1-normalize/representative,residual:length
 burst,verb,prsknųti,lopnuti,14,wrong-cluster,3-cluster/vote,wrong-cluster
 rod,noun,prųt,palka,16,wrong-cluster,8-merge-rank,diff-root-editorial
@@ -5622,7 +5622,7 @@ smoke,verb,pušiti,kuriti,9,wrong-cluster,3-cluster/vote,wrong-cluster
 voyager,noun,pųtovateljka,cestovateljka,12,root-absent,0-root-absent,evidence-gap
 traveller,noun,pųtujųći,pųtnik,8,root-absent,0-root-absent,evidence-gap
 dust,verb,pyliti,pråšiti,8,wrong-cluster,8-merge-rank,diff-root-editorial
-pomp,noun,pyšnosť,razkoš,17,wrong-cluster,8-merge-rank,diff-root-editorial
+pomp,noun,pyšnosť,råzkoš,17,wrong-cluster,8-merge-rank,diff-root-editorial
 question mark,noun,pytaľnik,vȯprositelen znak,9,wrong-cluster,3-cluster/vote,wrong-cluster
 question,noun,pytańje,pytanne,8,right-cluster-wrong-form,7-endings,ending-residual
 curious,adj,pytlivy,lubopitny,12,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -5636,7 +5636,7 @@ workforce,noun,råbotničstvo,rabočaja sila,13,root-absent,0-root-absent,eviden
 "work, working",adj,råbotny,pracovny,12,wrong-cluster,3-cluster/vote,wrong-cluster
 employer,noun,råbotodatelj,pracadavca,6,wrong-cluster,8-merge-rank,diff-root-editorial
 slavish,adj,råbsky,rabskiji,8,right-cluster-wrong-form,7-endings,ending-residual
-slave,noun,råbynja,rabyni,8,right-cluster-wrong-form,6-proto-rule,liquid-metathesis
+slave,noun,råbynja,råbyni,8,right-cluster-wrong-form,6-proto-rule,liquid-metathesis
 glad,adj,rad,rady,4,right-cluster-wrong-form,6-proto-rule,endings
 "advice, tip (suggestion)",noun,rada,sȯvět,10,wrong-cluster,8-merge-rank,diff-root-editorial
 "counsellor, advisor, adviser",noun,radca,sȯvetnik,10,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -5683,11 +5683,11 @@ synonym,noun,råvnoznačnik,sinonim,4,root-absent,0-root-absent,evidence-gap
 "enrage, infuriate",verb,råzběsniti,råzbjesniti,12,right-cluster-wrong-form,1-normalize/representative,residual:length
 "enrage, infuriate",verb,råzběsnjati,råzbešnjavati,11,root-absent,0-root-absent,evidence-gap
 "take apart, disassemble, take into pieces",verb,råzbirati,rozebirati,7,right-cluster-wrong-form,1-normalize/representative,residual:length
-understand,verb,råzbirati,razuměti,9,wrong-cluster,3-cluster/vote,wrong-cluster
+understand,verb,råzbirati,råzuměti,9,wrong-cluster,3-cluster/vote,wrong-cluster
 "shatter, break into pieces, crash, smash up",verb,råzbivati,råzbijati,11,wrong-cluster,8-merge-rank,diff-root-editorial
 "robber’s, brigandish",adj,råzbojny,råzbojnyji,12,right-cluster-wrong-form,7-endings,ending-residual
 "take apart, disassemble, take into pieces",verb,råzbrati,rozobrati,6,right-cluster-wrong-form,1-normalize/representative,residual:length
-understand,verb,råzbrati,razuměti,14,wrong-cluster,3-cluster/vote,wrong-cluster
+understand,verb,råzbrati,råzuměti,14,wrong-cluster,3-cluster/vote,wrong-cluster
 flourish,verb,råzcvěsti,råzkvitnuti,12,wrong-cluster,8-merge-rank,diff-root-editorial
 flowering,noun,råzcvět,råzkvět,9,root-absent,8-merge-rank,diff-root-editorial
 flourish,verb,råzcvětati,råzkvitati,8,root-absent,8-merge-rank,diff-root-editorial
@@ -5760,7 +5760,7 @@ differentiate,verb,råzličati,råzlikovati,12,wrong-cluster,8-merge-rank,diff-r
 differentiation,noun,råzličeńje,råzlikovanje,14,wrong-cluster,8-merge-rank,diff-root-editorial
 differentiate,verb,råzličiti,råzlikovati,11,wrong-cluster,8-merge-rank,diff-root-editorial
 difference,noun,råzličje,råzlika,11,wrong-cluster,3-cluster/vote,wrong-cluster
-"different, varied, various, diverse",adj,råzličny,razny,11,wrong-cluster,8-merge-rank,diff-root-editorial
+"different, varied, various, diverse",adj,råzličny,råzny,11,wrong-cluster,8-merge-rank,diff-root-editorial
 spillage,noun,råzliťje,råzlitie,9,right-cluster-wrong-form,7-endings,ending-residual
 reason,noun,råzlog,pričina,11,wrong-cluster,8-merge-rank,diff-root-editorial
 "parting, separation",noun,råzlųčeńje,råzlučenne,15,right-cluster-wrong-form,7-endings,ending-residual
@@ -5829,7 +5829,7 @@ interrogation,noun,råzpytyvańje,vysleh,18,wrong-cluster,3-cluster/vote,wrong-c
 "work out, draw up, elaborate",verb,råzråbotati,råzrobiti,9,wrong-cluster,8-merge-rank,diff-root-editorial
 "work out, draw up, elaborate",verb,råzråbotyvati,råzrabatyvati,12,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 liven up,verb,råzradovati,råzveseliti,9,wrong-cluster,8-merge-rank,diff-root-editorial
-overgrowth,noun,råzrastańje,rasto,15,wrong-cluster,3-cluster/vote,wrong-cluster
+overgrowth,noun,råzrastańje,råsto,15,wrong-cluster,3-cluster/vote,wrong-cluster
 distinguish,verb,råzråzniti,råzlišiti,12,wrong-cluster,3-cluster/vote,wrong-cluster
 distinguish,verb,råzraznjati,råzlišovati,15,wrong-cluster,3-cluster/vote,wrong-cluster
 "category, class",noun,råzręd,råzrad,6,right-cluster-wrong-form,7-endings,ending-residual
@@ -5876,7 +5876,7 @@ distance,noun,råzstojańje,råztojanje,12,wrong-cluster,3-cluster/vote,wrong-cl
 disorder (mental),noun,råzstrojstvo,råztrojstvo,12,wrong-cluster,3-cluster/vote,wrong-cluster
 "clever, reasonable, sensible",adj,råzsųdny,razumny,15,wrong-cluster,8-merge-rank,diff-root-editorial
 "cleverness, sensibility",noun,råzsųdȯk,razumnosť,16,wrong-cluster,3-cluster/vote,wrong-cluster
-reason (intelligence),noun,råzsųdȯk,razum,13,wrong-cluster,8-merge-rank,diff-root-editorial
+reason (intelligence),noun,råzsųdȯk,råzum,13,wrong-cluster,8-merge-rank,diff-root-editorial
 "pass judgment, reason",verb,råzsųđati,råzsuždati,23,root-absent,0-root-absent,evidence-gap
 "sentence, decision",noun,råzsųđeńje,sudženne,18,wrong-cluster,3-cluster/vote,wrong-cluster
 dawn,noun,råzsvět,zorja,12,root-absent,0-root-absent,evidence-gap
@@ -5979,7 +5979,7 @@ perilously,adv,rizično,rizikovna,9,wrong-cluster,8-merge-rank,diff-root-editori
 "risky, perilous",adj,rizičny,rizikovny,9,wrong-cluster,3-cluster/vote,wrong-cluster
 "risk, peril",noun,rizik,riziko,7,right-cluster-wrong-form,7-endings,ending-residual
 risk,verb,rizikovati,riskovati,6,wrong-cluster,8-merge-rank,diff-root-editorial
-robot,noun,robot,rabota,1,right-cluster-wrong-form,8-merge-rank,same-root-surface
+robot,noun,robot,råbota,1,right-cluster-wrong-form,8-merge-rank,same-root-surface
 yearbook,noun,ročnik,ročenka,8,right-cluster-wrong-form,1-normalize/representative,residual:y/i
 "annually, yearly, once a year, per year",adv,ročno,ročne,12,right-cluster-wrong-form,7-endings,ending-residual
 "annual, yearly (happening once a year or every year)",adj,ročny,ežegodny,9,root-absent,0-root-absent,evidence-gap
@@ -5997,7 +5997,7 @@ year,noun,rok,god,4,wrong-cluster,8-merge-rank,diff-root-editorial
 castling (chess),noun,rokada,rošada,6,wrong-cluster,8-merge-rank,diff-root-editorial
 rock’n’roll,noun,rokenrol,rok-n-rol,6,wrong-cluster,8-merge-rank,diff-root-editorial
 castle (chess),verb,rokirovati,rokirovatsa,13,root-absent,0-root-absent,evidence-gap
-role,noun,rolja,ralija,3,right-cluster-wrong-form,6-proto-rule,yers
+role,noun,rolja,rålija,3,right-cluster-wrong-form,6-proto-rule,yers
 toad,noun,ropuha,hråpuha,4,wrong-cluster,8-merge-rank,diff-root-editorial
 Russia,noun,Rosija,rusija,2,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 Russia’s,adj,rosijsky,rasijsky,3,right-cluster-wrong-form,1-normalize/representative,residual:substitution
@@ -6006,7 +6006,7 @@ pink,adj,rozovy,rožovy,3,right-cluster-wrong-form,1-normalize/representative,re
 rosary,noun,rozvěnec,ruženec,6,root-absent,0-root-absent,evidence-gap
 rose,adj,roževy,rožovy,3,right-cluster-wrong-form,7-endings,ending-residual
 ruble [₽],noun,rublj,rubl,1,right-cluster-wrong-form,7-endings,ending-residual
-towel,noun,rųčnik,kŕpa,9,wrong-cluster,8-merge-rank,diff-root-editorial
+towel,noun,rųčnik,krpa,9,wrong-cluster,8-merge-rank,diff-root-editorial
 "movement, traffic",noun,ruh,dviženje,11,wrong-cluster,8-merge-rank,diff-root-editorial
 October,noun,rujėnj,oktobr,9,wrong-cluster,3-cluster/vote,wrong-cluster
 handicraft,noun,rųkoděľstvo,rukodelie,14,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -6035,14 +6035,14 @@ rhyme,noun,ryma,rima,3,right-cluster-wrong-form,1-normalize/representative,resid
 rhyme,verb,rymovati,rimovati,6,right-cluster-wrong-form,4-repair,loan-y-i
 drawing,noun,rysovanka,čŕtež,9,root-absent,0-root-absent,evidence-gap
 draw,verb,rysovati,kresliti,7,wrong-cluster,3-cluster/vote,wrong-cluster
-rice,noun,ryž,rys,4,wrong-cluster,3-cluster/vote,wrong-cluster
+rice,noun,ryž,ryś,4,wrong-cluster,3-cluster/vote,wrong-cluster
 "sabre, saber",noun,sablja,sabja,5,wrong-cluster,6-proto-rule,soft-consonants
 fencing,noun,sabljevańje,fehtavanne,8,root-absent,0-root-absent,evidence-gap
 sacristy,noun,sakristija,riznica,4,wrong-cluster,8-merge-rank,diff-root-editorial
 "just, merely, only",adv,samo,liš,13,wrong-cluster,8-merge-rank,diff-root-editorial
 self-sufficiency,noun,samodostatȯčnosť,samodovoljnosť,10,wrong-cluster,8-merge-rank,diff-root-editorial
 self-sufficient,adj,samodostatȯčny,samodovoljany,8,wrong-cluster,3-cluster/vote,wrong-cluster
-vowel,noun,samoglåska,glåsen,5,wrong-cluster,8-merge-rank,diff-root-editorial
+vowel,noun,samoglåska,glåsėn,5,wrong-cluster,8-merge-rank,diff-root-editorial
 airplane,noun,samolet,samolot,9,right-cluster-wrong-form,7-endings,ending-residual
 conceited person,noun,samoljubec,domyšlivec,17,wrong-cluster,3-cluster/vote,wrong-cluster
 conceited,adj,samoljubny,samoliby,19,root-absent,0-root-absent,evidence-gap
@@ -6094,7 +6094,7 @@ sitting-room,noun,sědiljnja,dnevna soba,14,root-absent,0-root-absent,evidence-g
 seventy,num,sedmdesęt,sedamdeset,5,right-cluster-wrong-form,1-normalize/representative,residual:length
 seventieth,num,sedmdesęty,sedamdeseti,5,right-cluster-wrong-form,1-normalize/representative,residual:y/i
 group of seven,num,sedmerka,samorka,11,wrong-cluster,3-cluster/vote,wrong-cluster
-week,noun,sedmica,tyjedenj,5,wrong-cluster,8-merge-rank,diff-root-editorial
+week,noun,sedmica,tyjedėnj,5,wrong-cluster,8-merge-rank,diff-root-editorial
 one seventh,num,sedmina,edna sedma,4,wrong-cluster,8-merge-rank,diff-root-editorial
 seven,num,sedmka,sedma,7,wrong-cluster,3-cluster/vote,wrong-cluster
 seventeen,num,sedmnadsęť,sedamnaest,6,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -6104,10 +6104,10 @@ seventh,num,sedmy,sedm,2,right-cluster-wrong-form,6-proto-rule,yers
 "sit down, take a seat",verb,sědnųti,sěsti,9,wrong-cluster,3-cluster/vote,wrong-cluster
 "reach, reach out for",verb,sęgati,sahac,11,wrong-cluster,3-cluster/vote,wrong-cluster
 "reach, reach out for",verb,sęgnųti,sagnouti,10,right-cluster-wrong-form,1-normalize/representative,residual:length
-today’s,adj,segodenny,današnji,6,root-absent,0-root-absent,evidence-gap
+today’s,adj,segodenny,danėśi,6,root-absent,0-root-absent,evidence-gap
 this,pron,sej,t,11,wrong-cluster,3-cluster/vote,wrong-cluster
 sow,verb,sějati,sěti,4,right-cluster-wrong-form,8-merge-rank,same-root-surface
-now,adv,sejčas,segada,10,wrong-cluster,3-cluster/vote,wrong-cluster
+now,adv,sejčas,sėgada,10,wrong-cluster,3-cluster/vote,wrong-cluster
 "presently, currently",adv,sejčasno,topŕvo,20,root-absent,0-root-absent,evidence-gap
 "immediately, at once, right now",adv,sejčasno,trenutno,20,root-absent,0-root-absent,evidence-gap
 immediacy,noun,sejčasnosť,bezodkladnosť,16,root-absent,0-root-absent,evidence-gap
@@ -6338,7 +6338,7 @@ breakfast,noun,snědańje,snidane,8,right-cluster-wrong-form,1-normalize/represe
 snow maiden,noun,Sněgurȯčka,snagurka,10,wrong-cluster,8-merge-rank,diff-root-editorial
 deform,verb,snetvarjati,znetvorovati,14,root-absent,0-root-absent,evidence-gap
 deform,verb,snetvoriti,znetvoriti,14,root-absent,0-root-absent,evidence-gap
-December,noun,sněžėnj,grudenj,8,wrong-cluster,3-cluster/vote,wrong-cluster
+December,noun,sněžėnj,grudėnj,8,wrong-cluster,3-cluster/vote,wrong-cluster
 snow-white,adj,sněžnoběly,blesnežnyji,6,wrong-cluster,8-merge-rank,diff-root-editorial
 "photo, shot (photography)",noun,snimȯk,snimka,10,right-cluster-wrong-form,7-endings,ending-residual
 dream,verb,sniti,snic,12,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -6567,7 +6567,7 @@ strike (work stoppage),noun,strajk,štrajk,6,right-cluster-wrong-form,1-normaliz
 "strange, weird, odd",adj,strånny,divny,8,wrong-cluster,8-merge-rank,diff-root-editorial
 fearing,adj,strašeny,strahy,12,wrong-cluster,3-cluster/vote,wrong-cluster
 "frighten, scare",verb,strašiti,strašyc,12,wrong-cluster,8-merge-rank,diff-root-editorial
-"protrude, stick out",verb,strčiti,stŕčati,10,right-cluster-wrong-form,3-cluster/vote,wrong-cluster
+"protrude, stick out",verb,strčiti,strčati,10,right-cluster-wrong-form,3-cluster/vote,wrong-cluster
 "meet, encounter",verb,strěćati,srěsti,11,root-absent,0-root-absent,evidence-gap
 "guard, protect",verb,strěgti,strěći,16,wrong-cluster,3-cluster/vote,wrong-cluster
 dragonfly,noun,strekoza,važka,11,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -6600,7 +6600,7 @@ creation,noun,stvorjeńje,stvarenne,5,right-cluster-wrong-form,1-normalize/repre
 shame,noun,styd,sråm,7,wrong-cluster,8-merge-rank,diff-root-editorial
 interlocutor,noun,sųbesědnik,sȯbesednik,11,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 "being, present, current",adj,sųći,suščestvujuščiji,31,wrong-cluster,3-cluster/vote,wrong-cluster
-"essence, main thing",noun,sųćnosť,sųt,20,wrong-cluster,3-cluster/vote,wrong-cluster
+"essence, main thing",noun,sųćnosť,sųť,20,wrong-cluster,3-cluster/vote,wrong-cluster
 "essentially, fundamentally",adv,sųćstveno,istotna,20,root-absent,0-root-absent,evidence-gap
 "crucial, essential, fundamental, paramount",adj,sųćstveny,istotny,27,root-absent,0-root-absent,evidence-gap
 contemporary,noun,sųčasnik,sovremenik,7,wrong-cluster,8-merge-rank,diff-root-editorial
@@ -6640,7 +6640,7 @@ symmetry,noun,sųråzměrnosť,simetrija,5,root-absent,0-root-absent,evidence-ga
 symmetrical,adj,sųråzměrny,simetryčny,4,root-absent,0-root-absent,evidence-gap
 surfer,noun,surfist,surfer,3,wrong-cluster,3-cluster/vote,wrong-cluster
 surfing,noun,surfovańje,surfing,6,wrong-cluster,3-cluster/vote,wrong-cluster
-"gopher, pouched marmot, ground squirrel",noun,suslik,susel,8,wrong-cluster,8-merge-rank,diff-root-editorial
+"gopher, pouched marmot, ground squirrel",noun,suslik,susėl,8,wrong-cluster,8-merge-rank,diff-root-editorial
 concentrate,verb,sųsrědotočati,soustredovati,11,root-absent,0-root-absent,evidence-gap
 "concentrated, focused, intent",adj,sųsrědotočeny,sȯsredotočeny,9,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 concentrate,verb,sųsrědotočiti,soustrediti,13,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -6649,7 +6649,7 @@ compassion,noun,sųstradańje,sȯstradanje,14,right-cluster-wrong-form,1-normali
 "meeting, encounter, appointment (for a meeting)",noun,sųstrěća,srěsti,16,wrong-cluster,3-cluster/vote,wrong-cluster
 "meet, encounter",verb,sųstrěćati,srěsti,12,root-absent,0-root-absent,evidence-gap
 "meet, encounter",verb,sųstrěsti,srěsti,12,root-absent,0-root-absent,evidence-gap
-there are,verb,sųt,sų,8,wrong-cluster,3-cluster/vote,wrong-cluster
+there are,verb,sųt,sų,8,wrong-cluster,8-merge-rank,diff-root-editorial
 pimp,noun,sutener,sutenor,11,right-cluster-wrong-form,7-endings,ending-residual
 collaborate,verb,sųtruditi,spolupracovati,8,root-absent,0-root-absent,evidence-gap
 collaborative,adj,sųtrudničsky,spolupracovny,11,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -6676,7 +6676,7 @@ conscience,noun,svědomje,sȯvest,7,wrong-cluster,3-cluster/vote,wrong-cluster
 consciously,adv,svědomo,svadoma,8,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 "consciousness, awareness",noun,svědomosť,svesť,17,wrong-cluster,3-cluster/vote,wrong-cluster
 conscious,adj,svědomy,sȯznaniy,12,wrong-cluster,3-cluster/vote,wrong-cluster
-father-in-law (husband’s father),noun,svekr,test,5,wrong-cluster,3-cluster/vote,wrong-cluster
+father-in-law (husband’s father),noun,svekr,tėsť,5,wrong-cluster,3-cluster/vote,wrong-cluster
 mother-in-law (husband’s mother),noun,svekrȯv,svekry,6,wrong-cluster,3-cluster/vote,wrong-cluster
 "sanctuary (consecrated place), shrine",noun,svętilišče,svatyna,10,wrong-cluster,3-cluster/vote,wrong-cluster
 lamp,noun,světilka,lampa,10,wrong-cluster,8-merge-rank,diff-root-editorial
@@ -6717,7 +6717,7 @@ wind,verb,sviti,navinouti,10,wrong-cluster,8-merge-rank,diff-root-editorial
 freethinker,noun,svobodnomyslitelj,valnadumec,14,root-absent,0-root-absent,evidence-gap
 liberal,adj,svobodnomysljny,valnadumny,7,root-absent,0-root-absent,evidence-gap
 code (laws),noun,svod,kodeks,13,wrong-cluster,8-merge-rank,diff-root-editorial
-brother-in-law,noun,svojak,zęt,8,wrong-cluster,3-cluster/vote,wrong-cluster
+brother-in-law,noun,svojak,zęť,8,wrong-cluster,3-cluster/vote,wrong-cluster
 wilful,adj,svojevlastny,svevolny,10,wrong-cluster,3-cluster/vote,wrong-cluster
 wilful,adj,svojevoljny,svevolny,9,right-cluster-wrong-form,1-normalize/representative,residual:length
 "timely, on time",adv,svojevrěmenno,svoevremeno,17,right-cluster-wrong-form,1-normalize/representative,residual:length
@@ -6767,7 +6767,7 @@ hexagon,noun,šestikųtnik,šestiugolnik,10,wrong-cluster,3-cluster/vote,wrong-c
 one sixth,num,šestina,odna šosta,3,wrong-cluster,8-merge-rank,diff-root-editorial
 insect,noun,šestinožka,nasekomoe,9,root-absent,0-root-absent,evidence-gap
 hexagon,noun,šestivųgȯľnik,šestiugolnik,10,root-absent,0-root-absent,evidence-gap
-six,num,šestka,šest,6,wrong-cluster,8-merge-rank,diff-root-editorial
+six,num,šestka,šesť,6,wrong-cluster,8-merge-rank,diff-root-editorial
 sixteen,num,šestnadsęť,šestnadcat,7,wrong-cluster,3-cluster/vote,wrong-cluster
 sixteenth,num,šestnadsęty,šesnaesti,7,root-absent,0-root-absent,evidence-gap
 sixth,num,šesty,šest,1,right-cluster-wrong-form,8-merge-rank,same-root-surface
@@ -6802,7 +6802,7 @@ state,noun,štat,dŕžava,7,wrong-cluster,8-merge-rank,diff-root-editorial
 fur coat,noun,šuba,kožuh,10,wrong-cluster,8-merge-rank,diff-root-editorial
 "table (data), spreadsheet",noun,tabela,tablica,5,wrong-cluster,8-merge-rank,diff-root-editorial
 "melt, thaw, unfreeze",verb,tajati,topiti,17,wrong-cluster,3-cluster/vote,wrong-cluster
-mysterious,adj,tajemny,tajenstveny,7,wrong-cluster,8-merge-rank,diff-root-editorial
+mysterious,adj,tajemny,tajėnstveny,7,wrong-cluster,8-merge-rank,diff-root-editorial
 "concealment, suppression",noun,tajeńje,utajovanje,12,wrong-cluster,3-cluster/vote,wrong-cluster
 sacrament,noun,tajėństvo,tajnstvo,7,right-cluster-wrong-form,1-normalize/representative,residual:length
 secretary,noun,tajnica,sekretarka,8,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -6860,7 +6860,7 @@ heavily,adv,tęžko,cažka,12,wrong-cluster,3-cluster/vote,wrong-cluster
 "gravely, seriously (illness, crime), hard (work), arduously",adv,tęžko,serjozno,17,wrong-cluster,3-cluster/vote,wrong-cluster
 difficultly,adv,tęžko,trudno,15,wrong-cluster,8-merge-rank,diff-root-editorial
 severely (punishment),adv,tęžko,surovo,10,wrong-cluster,8-merge-rank,diff-root-editorial
-heaviness,noun,tęžkosť,tęžest,10,wrong-cluster,3-cluster/vote,wrong-cluster
+heaviness,noun,tęžkosť,tęžesť,10,wrong-cluster,3-cluster/vote,wrong-cluster
 "complainant, plaintiff",noun,tęžnica,stežovateljka,13,root-absent,0-root-absent,evidence-gap
 "complainant, plaintiff",noun,tęžnik,stežovatelj,12,root-absent,0-root-absent,evidence-gap
 polecat,noun,thoŕ,dhorj,5,wrong-cluster,8-merge-rank,diff-root-editorial
@@ -6899,7 +6899,7 @@ pound,verb,tȯlkti,tlěći,13,root-absent,0-root-absent,evidence-gap
 "fatness, obesity, corpulence",noun,tȯlstosť,polnota,24,root-absent,0-root-absent,evidence-gap
 tomato,noun,tomat,pomidor,12,wrong-cluster,3-cluster/vote,wrong-cluster
 ago,adv,tomu,prěd,6,wrong-cluster,3-cluster/vote,wrong-cluster
-thin,adj,tȯnky,tenky,2,right-cluster-wrong-form,8-merge-rank,same-root-surface
+thin,adj,tȯnky,tėnky,2,right-cluster-wrong-form,8-merge-rank,same-root-surface
 drown,verb,tonųti,topnųti,9,wrong-cluster,8-merge-rank,diff-root-editorial
 sink,verb,tonųti,topnųti,7,wrong-cluster,8-merge-rank,diff-root-editorial
 melting point,noun,topišče,točka na topene,12,root-absent,0-root-absent,evidence-gap
@@ -6926,7 +6926,7 @@ herbivorous,adj,travojedny,travojadnyji,10,right-cluster-wrong-form,1-normalize/
 requirement,noun,trěbovańje,vymoha,11,wrong-cluster,3-cluster/vote,wrong-cluster
 "must, have to",verb,trěbovati,music,11,wrong-cluster,3-cluster/vote,wrong-cluster
 thirdly,adv,treťje,v-tretih,10,wrong-cluster,3-cluster/vote,wrong-cluster
-third,num,treťji,tret,2,right-cluster-wrong-form,6-proto-rule,yers
+third,num,treťji,treť,2,right-cluster-wrong-form,6-proto-rule,yers
 "alert, anxiety, disquiet",noun,trevoga,tryvoga,20,right-cluster-wrong-form,6-proto-rule,yers
 worry,verb,trevožiti,znepokojovati,14,wrong-cluster,8-merge-rank,diff-root-editorial
 "anxious, disturbed, troubled",adj,trevožny,trvožny,27,right-cluster-wrong-form,6-proto-rule,endings
@@ -6972,12 +6972,12 @@ Tunisia,noun,Tunizija,tunis,3,wrong-cluster,3-cluster/vote,wrong-cluster
 Turkish,adj,turečsky,turecky,2,root-absent,0-root-absent,evidence-gap
 turquoise,adj,turkysovy,turkusovy,4,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 here,adv,tut,tu,10,wrong-cluster,8-merge-rank,diff-root-editorial
-now,adv,tutčas,segada,10,root-absent,0-root-absent,evidence-gap
+now,adv,tutčas,sėgada,10,root-absent,0-root-absent,evidence-gap
 "immediately, at once, right now",adv,tutčasno,okamžite,23,root-absent,0-root-absent,evidence-gap
 immediacy,adv,tutčasnosť,bezodkladnost,17,root-absent,0-root-absent,evidence-gap
 "present, current",adj,tutčasny,nynešniji,25,root-absent,0-root-absent,evidence-gap
 immediate,adj,tutčasny,okamžity,20,root-absent,0-root-absent,evidence-gap
-today,adv,tutdenj,danes,6,root-absent,0-root-absent,evidence-gap
+today,adv,tutdenj,danėś,6,root-absent,0-root-absent,evidence-gap
 today’s,adj,tutdenny,dnešny,6,root-absent,0-root-absent,evidence-gap
 this,pron,tuto,to,9,wrong-cluster,3-cluster/vote,wrong-cluster
 "this, these",pron,tutoj,t,12,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -6986,7 +6986,7 @@ this,pron,tuto,to,9,wrong-cluster,3-cluster/vote,wrong-cluster
 artwork,noun,tvoŕba,proizvedenje,12,wrong-cluster,3-cluster/vote,wrong-cluster
 "creative work, creativity",noun,tvorčestvo,tvorčasc,13,wrong-cluster,8-merge-rank,diff-root-editorial
 creative,adj,tvorčji,tvorči,7,right-cluster-wrong-form,7-endings,ending-residual
-creator,noun,tvoritelj,tvorec,8,wrong-cluster,8-merge-rank,diff-root-editorial
+creator,noun,tvoritelj,tvorėc,8,wrong-cluster,8-merge-rank,diff-root-editorial
 "material, substance",noun,tvorivo,material,12,wrong-cluster,8-merge-rank,diff-root-editorial
 creating,noun,tvorjeńje,stvaranje,7,wrong-cluster,3-cluster/vote,wrong-cluster
 "citadel, fortress, fort, stronghold",noun,tvŕđa,tverdyna,16,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -7016,7 +7016,7 @@ run away,verb,uběgati,ucakac,11,wrong-cluster,8-merge-rank,diff-root-editorial
 run away,verb,uběgti,ucačy,12,root-absent,0-root-absent,evidence-gap
 "refuge, shelter, hideout, sanctuary (safe place)",noun,uběžišče,prytulak,17,wrong-cluster,8-merge-rank,diff-root-editorial
 "kill, assassinate",verb,ubivati,zabijati,10,wrong-cluster,8-merge-rank,diff-root-editorial
-towel,noun,ubrus,kŕpa,12,wrong-cluster,3-cluster/vote,wrong-cluster
+towel,noun,ubrus,krpa,12,wrong-cluster,3-cluster/vote,wrong-cluster
 "serviette, napkin",noun,ubrus,salfetka,8,wrong-cluster,3-cluster/vote,wrong-cluster
 tablecloth,noun,ubrus,obrus,10,right-cluster-wrong-form,6-proto-rule,yers
 spellbound,adj,učarovany,očarovany,11,right-cluster-wrong-form,1-normalize/representative,residual:substitution
@@ -7250,7 +7250,7 @@ liquefy,verb,utekųćinjati,sžižati,14,root-absent,0-root-absent,evidence-gap
 "consolation, comfort, solace",noun,utěšeńje,utěha,10,wrong-cluster,8-merge-rank,diff-root-editorial
 complicate,verb,utęžati,usložnati,13,root-absent,0-root-absent,evidence-gap
 complicate,verb,utęžiti,usložniti,14,wrong-cluster,3-cluster/vote,wrong-cluster
-"cloth, wipe",noun,utirak,kŕpa,19,wrong-cluster,3-cluster/vote,wrong-cluster
+"cloth, wipe",noun,utirak,krpa,19,wrong-cluster,3-cluster/vote,wrong-cluster
 wipe,verb,utirati,brysati,10,wrong-cluster,8-merge-rank,diff-root-editorial
 "silence, quiet down, hush",verb,utišati,utišovati,15,wrong-cluster,3-cluster/vote,wrong-cluster
 "specify, pinpoint, clarify, straighten out",verb,utočnjati,upresnjovati,14,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -7391,7 +7391,7 @@ verst,noun,versta,vŕsta,1,right-cluster-wrong-form,8-merge-rank,same-root-surfa
 village,noun,veś,selo,6,wrong-cluster,3-cluster/vote,wrong-cluster
 everywhere,adv,vesde,všude,15,right-cluster-wrong-form,1-normalize/representative,residual:substitution
 entertainment,noun,veseljańje,zabava,12,wrong-cluster,3-cluster/vote,wrong-cluster
-"enjoyment, joy",noun,veselosť,radost,9,wrong-cluster,8-merge-rank,diff-root-editorial
+"enjoyment, joy",noun,veselosť,radosť,9,wrong-cluster,8-merge-rank,diff-root-editorial
 vestibule,noun,vestibulj,vestibul,10,right-cluster-wrong-form,7-endings,ending-residual
 news anchor,noun,věstnik,hlasatelj,14,root-absent,0-root-absent,evidence-gap
 "herald, messenger",noun,věstnik,ohlašovatelj,16,wrong-cluster,8-merge-rank,diff-root-editorial
@@ -7427,7 +7427,7 @@ violin,noun,violina,skripka,5,wrong-cluster,8-merge-rank,diff-root-editorial
 Virginia,noun,Virdžinija,virginija,2,wrong-cluster,8-merge-rank,diff-root-editorial
 gallows,noun,visělica,šibenica,9,wrong-cluster,8-merge-rank,diff-root-editorial
 welcome,noun,vitańje,vitanne,11,right-cluster-wrong-form,7-endings,ending-residual
-"knight, Slavic warrior, hero",noun,vitęź,vitędz,15,wrong-cluster,8-merge-rank,diff-root-editorial
+"knight, Slavic warrior, hero",noun,vitęź,vitędź,15,wrong-cluster,8-merge-rank,diff-root-editorial
 victory,noun,vitęzstvo,poběda,6,wrong-cluster,3-cluster/vote,wrong-cluster
 "weave, knit",verb,viti,plesti,8,wrong-cluster,8-merge-rank,diff-root-editorial
 Betlehem,noun,Vitlejem,vifleem,4,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -7445,7 +7445,7 @@ together,adv,vkupě,razam,9,wrong-cluster,3-cluster/vote,wrong-cluster
 taste,verb,vkųsiti,ohutnati,14,wrong-cluster,3-cluster/vote,wrong-cluster
 taste,verb,vkųšati,smakavac,12,wrong-cluster,3-cluster/vote,wrong-cluster
 harrow (field),verb,vlåčiti,braniti,6,wrong-cluster,3-cluster/vote,wrong-cluster
-"rule, sway",noun,vlada,vlåst,7,wrong-cluster,8-merge-rank,diff-root-editorial
+"rule, sway",noun,vlada,vlåsť,7,wrong-cluster,8-merge-rank,diff-root-editorial
 "ruler, sovereign",noun,vladec,vladca,13,right-cluster-wrong-form,7-endings,ending-residual
 governmental,adj,vladny,vladiny,3,right-cluster-wrong-form,7-endings,ending-residual
 Orthodox bishop,noun,vladyka,vlåděti,5,wrong-cluster,8-merge-rank,diff-root-editorial
@@ -7497,10 +7497,10 @@ amphibious,adj,vodozemny,zemnovodnyji,7,wrong-cluster,3-cluster/vote,wrong-clust
 leadership,noun,vodstvo,vedeni,14,wrong-cluster,3-cluster/vote,wrong-cluster
 rein,noun,vođa,lejcy,14,wrong-cluster,3-cluster/vote,wrong-cluster
 "behaviour, behavior",noun,vođeńje,povedenje,11,root-absent,0-root-absent,evidence-gap
-"soldier, warrior",noun,vojak,bojec,15,wrong-cluster,3-cluster/vote,wrong-cluster
+"soldier, warrior",noun,vojak,bojėc,15,wrong-cluster,3-cluster/vote,wrong-cluster
 enter,verb,vȯjdti,vojti,5,root-absent,0-root-absent,evidence-gap
 militant,adj,vojevničji,bojevy,11,wrong-cluster,3-cluster/vote,wrong-cluster
-"fighter, warrior",noun,vojevnik,bojec,14,wrong-cluster,3-cluster/vote,wrong-cluster
+"fighter, warrior",noun,vojevnik,bojėc,14,wrong-cluster,3-cluster/vote,wrong-cluster
 voivodship,noun,vojevodstvo,vojvodstvo,3,right-cluster-wrong-form,1-normalize/representative,residual:length
 #martial,adj,vojinsky,vojnsky,14,right-cluster-wrong-form,1-normalize/representative,residual:y/i
 vocative,noun,vokativ,zvatelen padež,7,wrong-cluster,8-merge-rank,diff-root-editorial
@@ -7581,7 +7581,7 @@ recollection,noun,vȯzpomněńje,vspomnienje,12,wrong-cluster,3-cluster/vote,wro
 "commemorate, recall, recollect",verb,vȯzpomněti,pomanuti,17,wrong-cluster,3-cluster/vote,wrong-cluster
 perception,noun,vȯzprijęťje,vnimani,17,wrong-cluster,3-cluster/vote,wrong-cluster
 age,noun,vȯzråst,věk,7,wrong-cluster,8-merge-rank,diff-root-editorial
-"height, stature",noun,vȯzråst,rast,11,wrong-cluster,3-cluster/vote,wrong-cluster
+"height, stature",noun,vȯzråst,råst,11,wrong-cluster,3-cluster/vote,wrong-cluster
 become an adult,verb,vȯzrastati,odrastati,7,root-absent,0-root-absent,evidence-gap
 become an adult,verb,vȯzråsti,vyrasti,6,root-absent,0-root-absent,evidence-gap
 "adult, grown-up",noun,vȯzråstla,dorosla,10,root-absent,0-root-absent,evidence-gap
@@ -7641,7 +7641,7 @@ harness,verb,vpręgati,zapragati,7,wrong-cluster,3-cluster/vote,wrong-cluster
 harness,verb,vpręgti,zaprahnouti,11,wrong-cluster,3-cluster/vote,wrong-cluster
 for the first time,adv,vpŕvo,pȯrvo,11,wrong-cluster,3-cluster/vote,wrong-cluster
 "return (give back), give back",verb,vraćati,vracati,9,right-cluster-wrong-form,1-normalize/representative,residual:flavored-letter
-door,noun,vråta,dvero,5,wrong-cluster,8-merge-rank,diff-root-editorial
+door,noun,vråta,dvėro,5,wrong-cluster,8-merge-rank,diff-root-editorial
 porter,noun,vråtaŕ,portir,12,wrong-cluster,8-merge-rank,diff-root-editorial
 #janitor,noun,vråtaŕ,domar,17,wrong-cluster,3-cluster/vote,wrong-cluster
 doorman,noun,vråtnik,vratar,10,wrong-cluster,3-cluster/vote,wrong-cluster
@@ -7752,7 +7752,7 @@ plunge,verb,vvŕgnųti,vvergnuti,15,right-cluster-wrong-form,1-normalize/represe
 "up, upwards",adv,vvŕh,nagore,10,wrong-cluster,3-cluster/vote,wrong-cluster
 pothole,noun,vyboj,vyboina,14,wrong-cluster,8-merge-rank,diff-root-editorial
 comfort,noun,vygoda,komfort,8,wrong-cluster,8-merge-rank,diff-root-editorial
-benefit,noun,vygoda,korist,8,wrong-cluster,8-merge-rank,diff-root-editorial
+benefit,noun,vygoda,korisť,8,wrong-cluster,8-merge-rank,diff-root-editorial
 comfortable,adv,vygodno,udobno,9,wrong-cluster,3-cluster/vote,wrong-cluster
 comfortable,adj,vygodny,udobny,8,wrong-cluster,3-cluster/vote,wrong-cluster
 "exit, quit",verb,vyjdti,vyjti,5,root-absent,0-root-absent,evidence-gap
@@ -8193,7 +8193,7 @@ turn yellow,verb,žȯltěti,žloutnouti,9,wrong-cluster,8-merge-rank,diff-root-e
 turtle,noun,žȯlv,črepaha,6,wrong-cluster,3-cluster/vote,wrong-cluster
 ass,noun,žopa,dupa,13,wrong-cluster,8-merge-rank,diff-root-editorial
 jovial,adj,žoviaľny,vesely,9,wrong-cluster,8-merge-rank,diff-root-editorial
-gluttonous,adj,žravy,lakomy,14,wrong-cluster,8-merge-rank,diff-root-editorial
+gluttonous,adj,žravy,låkomy,14,wrong-cluster,8-merge-rank,diff-root-editorial
 foal,noun,žrěbętko,žrěbę,12,wrong-cluster,3-cluster/vote,wrong-cluster
 "devouring, glutting",noun,žrěńje,pažyranne,9,wrong-cluster,3-cluster/vote,wrong-cluster
 source,noun,žrlo,izvoro,8,root-absent,0-root-absent,evidence-gap
