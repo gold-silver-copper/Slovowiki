@@ -3,7 +3,8 @@
 //! The raw candidate score is a *ranking* key, not a probability — measured
 //! systematically overconfident (ECE 0.185; see `reports/methodology.md`).
 //! `evaluate` fits an isotonic (monotone) score→probability map on the DEV
-//! split only, validates it on the untouched holdout (ECE 0.195→0.013), and
+//! split only, checks it on the untouched validation split (ECE 0.195→0.013),
+//! and
 //! persists it for consumers of that same official-row pipeline score as
 //! *P(matches an official decision)*. It must not be applied to the corpus
 //! path's separate cognate-coverage score (issue #89 J26/J27).
@@ -36,13 +37,13 @@ pub fn langs_band(n_langs: usize) -> &'static str {
     }
 }
 
-/// One band's fitted decile map plus its own holdout diagnostics.
+/// One band's fitted decile map plus its own validation diagnostics.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct BandFit {
     pub deciles: [f64; 10],
     pub dev_n: usize,
-    pub holdout_n: usize,
-    pub holdout_ece: f64,
+    pub validation_n: usize,
+    pub validation_ece: f64,
 }
 
 /// The banded corpus-coverage calibrator (V12 item 4).
@@ -50,9 +51,9 @@ pub struct BandFit {
 pub struct CorpusCalibration {
     pub score_domain: String,
     pub fitted_on: String,
-    /// Pooled holdout ECE across bands.
-    pub holdout_ece: f64,
-    /// Holdout precision/recall at the propose/review thresholds, pooled.
+    /// Pooled validation ECE across bands.
+    pub validation_ece: f64,
+    /// Validation precision/recall at the propose/review thresholds, pooled.
     pub propose_pr: (f64, f64),
     pub review_pr: (f64, f64),
     pub bands: std::collections::BTreeMap<String, BandFit>,
@@ -154,11 +155,11 @@ pub struct Calibration {
     pub score_domain: String,
     /// What the map was fitted on (human-readable provenance).
     pub fitted_on: String,
-    /// Holdout ECE of the fitted map (informational, from the fitting run).
-    pub holdout_ece: f64,
-    /// Measured on the holdout split at [`PROPOSE_T`]: (precision, recall).
+    /// Validation ECE of the fitted map (informational, from the fitting run).
+    pub validation_ece: f64,
+    /// Measured on the validation split at [`PROPOSE_T`]: (precision, recall).
     pub propose_pr: (f64, f64),
-    /// Measured on the holdout split at [`REVIEW_T`]: (precision, recall).
+    /// Measured on the validation split at [`REVIEW_T`]: (precision, recall).
     pub review_pr: (f64, f64),
     pub deciles: [f64; 10],
 }
@@ -205,7 +206,7 @@ pub fn fit_isotonic_deciles(samples: &[(f32, bool)]) -> [f64; 10] {
 }
 
 /// (ECE, Brier) of `samples` under an optional decile map (None = raw score
-/// as probability). Shared by fit-time holdout validation.
+/// as probability). Shared by fit-time checking on the validation split.
 pub fn ece_brier(samples: &[(f32, bool)], deciles: Option<&[f64; 10]>) -> (f64, f64) {
     let mut b10 = [(0usize, 0.0f64, 0usize); 10];
     let mut brier = 0.0f64;
@@ -272,7 +273,7 @@ impl Calibration {
     /// — the Medium badge's own population. `review_pr` is
     /// threshold-INCLUSIVE (all p ≥ 0.3, so it also counts the High band and
     /// overstates the band rate). Derived from the two persisted operating
-    /// points: with H = total holdout matches, hits_t = recall_t·H and
+    /// points: with H = total validation matches, hits_t = recall_t·H and
     /// n_t = hits_t/precision_t, so band precision =
     /// (r₁−r₂) / (r₁/p₁ − r₂/p₂), H cancelling. `None` when the derived
     /// band is empty or degenerate.
@@ -304,7 +305,7 @@ mod tests {
         let c = Calibration {
             score_domain: PIPELINE_SCORE_DOMAIN.to_string(),
             fitted_on: String::new(),
-            holdout_ece: 0.0,
+            validation_ece: 0.0,
             propose_pr: (0.0, 0.0),
             review_pr: (0.0, 0.0),
             deciles: [0.0; 10],
@@ -325,7 +326,7 @@ mod tests {
         let c = Calibration {
             score_domain: PIPELINE_SCORE_DOMAIN.to_string(),
             fitted_on: String::new(),
-            holdout_ece: 0.0,
+            validation_ece: 0.0,
             propose_pr: (0.0, 0.0),
             review_pr: (0.0, 0.0),
             deciles: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
@@ -346,7 +347,7 @@ mod tests {
         let c = Calibration {
             score_domain: PIPELINE_SCORE_DOMAIN.to_string(),
             fitted_on: String::new(),
-            holdout_ece: 0.0,
+            validation_ece: 0.0,
             propose_pr: (0.7161500815660685, 0.6634760705289673),
             review_pr: (0.6165676336945124, 0.8886649874055416),
             deciles: [0.0; 10],
@@ -372,7 +373,7 @@ mod tests {
         let c = Calibration {
             score_domain: PIPELINE_SCORE_DOMAIN.to_string(),
             fitted_on: String::new(),
-            holdout_ece: 0.0,
+            validation_ece: 0.0,
             propose_pr: (0.0, 0.0),
             review_pr: (0.0, 0.0),
             deciles: [

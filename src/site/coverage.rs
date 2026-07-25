@@ -473,7 +473,7 @@ pub(super) struct RawIntlCandidate {
     pub(super) deriv_of: Option<String>,
     pub(super) present_stem: Option<String>,
     /// Calibrated P(exact official form | this feature bucket), from the
-    /// leakage-free genesis=I holdout (V11 item 5) — model-specific,
+    /// leakage-free genesis=I validation (V11 item 5) — model-specific,
     /// suggestion-never-verification. None only when no calibration map was
     /// supplied.
     pub(super) probability: Option<f64>,
@@ -842,7 +842,7 @@ pub(super) fn raw_intl_candidates(
 
 /// Near-official reconciliation for a novel-word proposal (V12 item 3): a
 /// proposal whose gloss matches an official row (gloss tokens + POS, the
-/// same machinery the corpus calibrator's holdout uses) and whose folded
+/// same machinery the corpus calibrator's validation uses) and whose folded
 /// form is within edit distance 2 of that row's lemma or any comma-separated
 /// byform is NOT a novel word — it is a reconstruction near-miss of an
 /// official lemma (jabluko vs jablȯko), valuable for tuning sound rules but
@@ -1389,7 +1389,7 @@ pub(super) fn coverage_report_json(input: CoverageReportInput<'_>) -> Vec<u8> {
 /// their inflected forms, generated reconstructions, and derivatives added
 /// earlier in this pass). That guarantees no derivative collides with an
 /// attested `form_key`. Survivors ship as `status = "generated"`,
-/// `source = "lemma"`, probability from the pattern's leakage-free holdout
+/// `source = "lemma"`, probability from the pattern's leakage-free validation
 /// precision, provenance = `deriv:<pattern>` (in analyses) + the base entry id —
 /// and deliberately NO inflected paradigm (an inflected form of a proposed
 /// derivative would be confidently wrong). Returns the count added; pure and

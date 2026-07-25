@@ -59,7 +59,7 @@ impl Confidence {
 
     /// Calibrated-probability bucket for DISPLAY surfaces (issue #77); measured
     /// operating points in methodology.md — propose p>=0.6: 71.6%/66.3% P/R,
-    /// review p>=0.3: 61.7%/88.9% (holdout). [`Confidence::from_score`] stays
+    /// review p>=0.3: 61.7%/88.9% (validation). [`Confidence::from_score`] stays
     /// the internal/eval raw-score bucket.
     pub fn from_probability(p: f64) -> Self {
         if p >= crate::calibrate::PROPOSE_T {

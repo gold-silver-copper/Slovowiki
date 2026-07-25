@@ -7,25 +7,25 @@
 | independent baseline | 1437 | 16.63% | 49.34% | 78.22% |
 | +core suffix repair | 1437 | 17.47% | 48.78% | 87.47% |
 | +prefix perfectivization (production) | 1437 | 17.88% | 48.71% | 89.07% |
-| +secondary imperfectives and -ovati→-ovyvati (experimental; holdout-flat) | 1437 | 17.95% | 48.50% | 91.51% |
+| +secondary imperfectives and -ovati→-ovyvati (experimental; validation-flat) | 1437 | 17.95% | 48.50% | 91.51% |
 
-The secondary `-yva-/-iva-/-ava-` and `-ovati→-ovyvati` families are controlled by `AspectConfig.secondary_imperfectives`. They remain implemented but disabled in production because the rung is flat on holdout normalized both-correct. The production prefix repair improves the declared primary **normalized both-correct** metric with no breaks and improves consonant-root fingerprint consistency (157 pairs remain unrepaired), but it lowers the secondary normalized either-correct metric. The `-ovati→-uje` present stem is exported and unit-tested grammar metadata, not part of this infinitive-pair accuracy metric; the paired table below discloses that tradeoff rather than relabeling it as a universal accuracy gain.
+The secondary `-yva-/-iva-/-ava-` and `-ovati→-ovyvati` families are controlled by `AspectConfig.secondary_imperfectives`. They remain implemented but disabled in production because the rung is flat on validation normalized both-correct. The production prefix repair improves the declared primary **normalized both-correct** metric with no breaks and improves consonant-root fingerprint consistency (157 pairs remain unrepaired), but it lowers the secondary normalized either-correct metric. The `-ovati→-uje` present stem is exported and unit-tested grammar metadata, not part of this infinitive-pair accuracy metric; the paired table below discloses that tradeoff rather than relabeling it as a universal accuracy gain.
 
 
-## Dev / holdout
+## Dev / validation
 
 | model / split | n | normalized both correct | normalized either correct | fingerprint consistency |
 |---|---:|---:|---:|---:|
 | baseline dev | 1006 | 17.10% | 49.90% | 77.93% |
-| baseline holdout | 431 | 15.55% | 48.03% | 78.89% |
+| baseline validation | 431 | 15.55% | 48.03% | 78.89% |
 | suffix rung dev | 1006 | 17.99% | 49.40% | 87.18% |
-| suffix rung holdout | 431 | 16.24% | 47.33% | 88.17% |
+| suffix rung validation | 431 | 16.24% | 47.33% | 88.17% |
 | prefix rung dev | 1006 | 18.39% | 49.30% | 88.87% |
-| prefix rung holdout | 431 | 16.71% | 47.33% | 89.56% |
+| prefix rung validation | 431 | 16.71% | 47.33% | 89.56% |
 | secondary experimental dev | 1006 | 18.49% | 49.01% | 91.25% |
-| secondary experimental holdout | 431 | 16.71% | 47.33% | 92.11% |
+| secondary experimental validation | 431 | 16.71% | 47.33% | 92.11% |
 | production dev | 1006 | 18.39% | 49.30% | 88.87% |
-| production holdout | 431 | 16.71% | 47.33% | 89.56% |
+| production validation | 431 | 16.71% | 47.33% | 89.56% |
 
 ## Paired significance vs independent baseline
 

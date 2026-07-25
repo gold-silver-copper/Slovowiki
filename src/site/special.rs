@@ -773,7 +773,7 @@ pub(super) fn proposals_page(
     let cal_note = match calibration {
         Some(c) => format!(
             "Věrojetnost je <b>izotonično kalibrovana</b> (naučena na razvojnoj čęsti benchmarka, prověrjena na odloženoj: ECE {:.3}) — čitaj ju kako <i>P(slovo by sovpalo s oficialnym rěšenjem)</i>. Pragy sųt izměrjene operacijne točky (na odloženoj četvrtině): predlog p≥{propose_t:.1} ({:.1}% točnost / {:.1}% pokrytje), pregled p≥{review_t:.1} ({:.1}% / {:.1}%).",
-            c.holdout_ece,
+            c.validation_ece,
             100.0 * c.propose_pr.0,
             100.0 * c.propose_pr.1,
             100.0 * c.review_pr.0,
@@ -786,7 +786,7 @@ pub(super) fn proposals_page(
             "<b>{n_propose}</b> predloženj (p≥{propose_t:.1}) + <b>{n_review}</b> k pregledu (p≥{review_t:.1}) + <b>{n_near}</b> počti-oficialnyh (rekonstrukcija se razhodi s oficialnoju formoju o 1–2 bukvy — diagnostika zvųkovyh pravil, ne predlog); polny spisok: <a href='novel-words.tsv'>novel-words.tsv</a>."
         )
     } else {
-        "Spisok jest prazdny do holdout-validovanoj kalibracije ocěny pokryća korpusa; <a href='novel-words.tsv'>novel-words.tsv</a> zato sadrži samo zaglavje.".to_string()
+        "Spisok jest prazdny do validovanoj kalibracije ocěny pokryća korpusa; <a href='novel-words.tsv'>novel-words.tsv</a> zato sadrži samo zaglavje.".to_string()
     };
     let body = format!(
         "<article class='entry'><h1 class='firstHeading'>Predloženja novyh slov</h1>\
@@ -1238,7 +1238,7 @@ pub(super) fn metrics_page(
         dist = bench.dist,
         base = bench.base,
     );
-    // Live confidence-calibration section: fitted provenance, holdout ECE and
+    // Live confidence-calibration section: fitted provenance, validation ECE and
     // both measured operating points come straight from the persisted struct.
     let mut calib = String::from("<h2 id='kalibracija'>Kalibracija věrodostojnosti</h2>\n");
     match cal {
@@ -1247,7 +1247,7 @@ pub(super) fn metrics_page(
                 calib,
                 "  <p>Znak uvěrjenosti jest kȯšik izotonično kalibrovanoj věrojętnosti <i>P(sovpadenja s oficialnoju lemmoju)</i> za tutočny score-domain, ne syrovoj ocěny.</p>\n  <table class='wikitable'><tbody>\n  <tr><th>Naučeno na</th><td>{}</td></tr>\n  <tr><th>ECE na odloženoj četvrtině</th><td>{:.3}</td></tr>\n  <tr><th>predlog p≥{:.1}</th><td>{:.1}% točnost / {:.1}% pokrytje</td></tr>\n  <tr><th>pregled p≥{:.1}</th><td>{:.1}% točnost / {:.1}% pokrytje</td></tr>\n  </tbody></table>\n",
                 esc(&c.fitted_on),
-                c.holdout_ece,
+                c.validation_ece,
                 crate::calibrate::PROPOSE_T,
                 100.0 * c.propose_pr.0,
                 100.0 * c.propose_pr.1,
@@ -1260,7 +1260,7 @@ pub(super) fn metrics_page(
             "  <p>Sovmestimaja kalibracija ne dostupna za tutu modelovu ocěnu; syrovy rang/znak uvěrjenosti ne jest věrojętnosť.</p>\n",
         ),
     }
-    calib.push_str("  <p>Podrobna kalibracija oficialno-redkovogo modela (decilna tablica, ECE i Brier) je v <code>methodology.md</code>. Korpusny model potrěbuje svoju vlastnu holdout-validovanu kalibraciju prěd publikovanjem věrojętnostij ili predloženj.</p>\n");
+    calib.push_str("  <p>Podrobna kalibracija oficialno-redkovogo modela (decilna tablica, ECE i Brier) je v <code>methodology.md</code>. Korpusny model potrěbuje svoju vlastnu validovanu kalibraciju prěd publikovanjem věrojętnostij ili predloženj.</p>\n");
     let tail = format!(
         r##"
   <h2 id='corpus'>Sajtovy pųť (corpus-eval)</h2>

@@ -12,8 +12,8 @@ use anyhow::Result;
 use clap::{Parser, Subcommand};
 use interslavic_wiktionary_lab::{
     check, coincheck, derive_eval, dump, enrich, eval, fingerprint, forms, inflect_eval, official,
-    release, site, DEFAULT_DUMP, DEFAULT_ENRICH_CACHE, DEFAULT_LEMMA_CACHE, DEFAULT_OFFICIAL,
-    DEFAULT_PROTO_CACHE, DEFAULT_RAW_LEMMA_CACHE, DEFAULT_WIKI_DIR,
+    readme, release, site, DEFAULT_DUMP, DEFAULT_ENRICH_CACHE, DEFAULT_LEMMA_CACHE,
+    DEFAULT_OFFICIAL, DEFAULT_PROTO_CACHE, DEFAULT_RAW_LEMMA_CACHE, DEFAULT_WIKI_DIR,
 };
 use std::path::PathBuf;
 
@@ -214,7 +214,7 @@ enum Command {
         official: PathBuf,
         /// Fit and persist the corpus-coverage calibrator
         /// (data/corpus-calibration.json): isotonic fit on the dev split,
-        /// holdout-validated (V11 item 5 / issue #90).
+        /// checked on the validation split (V11 item 5 / issue #90).
         #[arg(long)]
         fit: bool,
     },
@@ -236,7 +236,7 @@ enum Command {
         out: PathBuf,
     },
     /// Dedicated perfective↔imperfective pair benchmark (issue #75):
-    /// both/either/pairing correctness, dev/holdout, and paired significance.
+    /// both/either/pairing correctness, dev/validation, and paired significance.
     AspectEval {
         #[arg(long, default_value = DEFAULT_OFFICIAL)]
         official: PathBuf,
@@ -351,6 +351,13 @@ enum Command {
         official: PathBuf,
         #[arg(long, default_value = "reports")]
         out: PathBuf,
+    },
+    /// Rewrite README.md's generated metric snippets from the canonical
+    /// machine-readable summaries (reports/*.json). The
+    /// `readme_metrics_are_current` test keeps the committed README honest.
+    ReadmeMetrics {
+        #[arg(long, default_value = "README.md")]
+        readme: PathBuf,
     },
     /// Benchmark the candidate generator against the official Interslavic dictionary.
     /// The Proto-Slavic rung reads the committed proto cache (`make extract-proto`).
@@ -517,5 +524,6 @@ fn main() -> Result<()> {
         Command::RepEval { official, out } => eval::run_rep_eval(&official, &out),
         Command::SynonymEval { official, out } => eval::run_synonym_eval(&official, &out),
         Command::Evaluate { official, out } => eval::run(&official, &out),
+        Command::ReadmeMetrics { readme } => readme::run_update(&readme),
     }
 }

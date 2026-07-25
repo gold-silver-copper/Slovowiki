@@ -49,6 +49,7 @@ pub mod pipeline;
 pub mod postag;
 pub mod proto;
 pub mod proto_link;
+pub mod readme;
 pub mod release;
 pub mod site;
 pub mod thesaurus;

@@ -249,30 +249,30 @@ pub(crate) struct PatStat {
 }
 
 // ---------------------------------------------------------------------------
-// Off-official-base holdout (issue #37): the shipped-derivative probability.
+// Off-official-base validation (issue #37): the shipped-derivative probability.
 // ---------------------------------------------------------------------------
 
 /// The conservative cap on any shipped generated-derivative probability. Even a
 /// morphologically perfect derivation carries an irreducible existence/semantic
 /// risk — does the derivative actually EXIST as a word? — that a form-accuracy
-/// holdout cannot measure, so no `generated` derivative ever ships above this.
+/// validation cannot measure, so no `generated` derivative ever ships above this.
 pub const DERIV_PROB_CAP: f64 = 0.90;
 
-/// Off-official-base HOLDOUT stats per pattern (issue #37). Same leakage story
-/// as `run_eval`, restricted to the holdout derivatives (`is_holdout_id`, the
+/// Off-official-base VALIDATION stats per pattern (issue #37). Same leakage story
+/// as `run_eval`, restricted to the validation derivatives (`is_validation_id`, the
 /// shared seeded split): the layer derives the official BASE forward and is
 /// scored against the held-out official DERIVATIVE it never sees — the derivative
 /// is effectively "hidden" because `derive_family` is pure and never consults the
 /// dictionary. This is the leakage-free proxy population for the ABSENT
 /// derivatives the export ships (measured on attested pairs held out of view).
-pub(crate) fn holdout_pattern_stats(
+pub(crate) fn validation_pattern_stats(
     entries: &[OfficialEntry],
 ) -> std::collections::BTreeMap<&'static str, PatStat> {
     let pairs = mine_pairs(entries);
     let mut by_pat: std::collections::BTreeMap<&'static str, PatStat> = Default::default();
     for p in &pairs {
         let derived = &entries[p.derived];
-        if !crate::eval::is_holdout_id(&derived.id) {
+        if !crate::eval::is_validation_id(&derived.id) {
             continue;
         }
         let base = &entries[p.base];
@@ -309,9 +309,9 @@ pub(crate) fn wilson_lower(k: usize, n: usize) -> f64 {
 }
 
 /// Per-pattern shipped probability for `generated` derivatives (issue #37), fit
-/// on the leakage-free off-official-base holdout. `probability(pattern)` is the
-/// Wilson-95 lower bound of that pattern's holdout EXACT-match rate, capped at
-/// [`DERIV_PROB_CAP`]; a pattern with NO leakage-free holdout observation has no
+/// on the leakage-free off-official-base validation. `probability(pattern)` is the
+/// Wilson-95 lower bound of that pattern's validation EXACT-match rate, capped at
+/// [`DERIV_PROB_CAP`]; a pattern with NO leakage-free validation observation has no
 /// measured off-official-base accuracy, so it falls back to a low-confidence
 /// suggestion at the review floor ([`crate::calibrate::REVIEW_T`], below
 /// `PROPOSE_T`) rather than inheriting the pool's large-n confidence. Pure
@@ -338,16 +338,16 @@ impl DerivationProbabilities {
     }
 }
 
-/// Fit per-pattern shipped probabilities from the off-official-base holdout.
+/// Fit per-pattern shipped probabilities from the off-official-base validation.
 pub fn pattern_probabilities(entries: &[OfficialEntry]) -> DerivationProbabilities {
-    let stats = holdout_pattern_stats(entries);
+    let stats = validation_pattern_stats(entries);
     let mut per = std::collections::BTreeMap::new();
     for (pat, st) in &stats {
         per.insert(*pat, wilson_lower(st.exact, st.n).min(DERIV_PROB_CAP));
     }
     DerivationProbabilities {
         per_pattern: per,
-        // A pattern with NO leakage-free holdout observation has no measured
+        // A pattern with NO leakage-free validation observation has no measured
         // off-official-base accuracy — borrowing the pool's large-n bound would
         // ship an *unobserved* pattern at the cap, contradicting "shrinks with
         // n". Ship its derivatives as a low-confidence suggestion at the review

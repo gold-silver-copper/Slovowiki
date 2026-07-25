@@ -60,6 +60,22 @@ pub struct Index {
     pub verb_valence: HashMap<String, char>,
 }
 
+/// First entry id available to novel-word rows. Officials occupy
+/// `1..=official_count` (0 is the closed-class sentinel); novel ids start at
+/// the historical 1M floor so same-data ids don't churn as the dictionary
+/// grows (the ids never leave the process — the site export builds this
+/// index too, but only its lemma_keys reach an artifact, the suggest
+/// shards' `[key, lemma]` rows). The `official_count + 1` arm makes an
+/// official/novel collision impossible by construction even if the
+/// dictionary ever crosses the floor, replacing the former
+/// release-compiled-out `debug_assert!` (regression tests:
+/// `novel_id_base_never_overlaps_official_range`,
+/// `novel_ids_cannot_collide_with_official_ids`).
+fn novel_id_base(official_count: usize) -> usize {
+    const NOVEL_ID_FLOOR: usize = 1_000_000;
+    NOVEL_ID_FLOOR.max(official_count + 1)
+}
+
 /// Build the verification index from the official dictionary (lemmas + full
 /// paradigms) and, when present, the committed novel-word proposals (lemma
 /// records with their calibrated probability). `notes` carries the computed
@@ -88,10 +104,6 @@ pub fn build_index(
     // first CSV row's POS/gloss — the confirmed 'děti' pin failure (verb
     // row swallowed the noun 'children'). Ids are the entry's position + 1;
     // 0 remains the closed-class supplement's sentinel.
-    debug_assert!(
-        entries.len() < 1_000_000,
-        "official entry count crossed the novel-row id offset"
-    );
     for (entry_idx, e) in entries.iter().enumerate() {
         let entry_id = entry_idx + 1;
         // ~230 rows list byform variants in one cell ("iměti, imati",
@@ -163,6 +175,7 @@ pub fn build_index(
     // in-memory rows directly; CLI paths load the committed file through
     // novel::load_or_warn. Rows carry the corpus-coverage calibrator's
     // probability (V11 item 5).
+    let novel_id_base = novel_id_base(entries.len());
     for (i, row) in novel_rows.iter().enumerate() {
         let pos: &'static str = match row.pos.as_str() {
             "noun" => "noun",
@@ -176,17 +189,12 @@ pub fn build_index(
         // homograph PROPOSALS are distinct concepts (tur/aurochs vs
         // tur/prison), but the sink dedups on (key, lemma, entry_id) —
         // with a shared sentinel id the second gloss silently vanished
-        // and its concept was unadoptable. The 1M offset stays clear of
-        // the real official ids this index carries (position+1, count
-        // debug-asserted below 1M). NOTE the ids themselves never leave
-        // the process — the site export builds this index too, but only
-        // its lemma_keys reach an artifact (the suggest shards' [key,
-        // lemma] rows).
+        // and its concept was unadoptable.
         sink.add(
             &row.form,
             "",
             &row.form,
-            1_000_000 + i,
+            novel_id_base + i,
             pos,
             "lemma",
             "generated",
@@ -2093,6 +2101,75 @@ mod tests {
         let reps = check_tokens(&index, &tokenize("xqzvw grblfk"));
         assert!(reps.iter().all(|r| r.status == "unknown"));
         assert_eq!(reps.len(), 2);
+    }
+
+    #[test]
+    fn novel_id_base_never_overlaps_official_range() {
+        // Below the floor the base is pinned (same-data novel ids must not
+        // churn with dictionary growth); at or above it, the base tracks
+        // the official range so a collision is impossible by construction
+        // at ANY dictionary size — the property the former debug_assert
+        // only checked in debug builds.
+        assert_eq!(novel_id_base(0), 1_000_000);
+        assert_eq!(novel_id_base(17_000), 1_000_000);
+        assert_eq!(novel_id_base(999_999), 1_000_000);
+        assert_eq!(novel_id_base(1_000_000), 1_000_001);
+        assert_eq!(novel_id_base(2_000_000), 2_000_001);
+    }
+
+    #[test]
+    fn novel_ids_cannot_collide_with_official_ids() {
+        // End-to-end form of the property: officials occupy 1..=len, novel
+        // rows sit strictly above them. A collision would merge a proposal
+        // with an unrelated official homograph in the sink's
+        // (key, lemma_key, entry_id) dedup.
+        let entries: Vec<OfficialEntry> = official::load(Path::new(crate::DEFAULT_OFFICIAL))
+            .expect("official csv")
+            .into_iter()
+            .step_by(50)
+            .collect();
+        let novel: Vec<crate::novel::NovelWordRow> = ["izkusnik", "mrzavec"]
+            .iter()
+            .map(|w| crate::novel::NovelWordRow {
+                form: (*w).to_string(),
+                pos: "noun".to_string(),
+                prob: Some(0.5),
+                ancestor: String::new(),
+                n_langs: 3,
+                n_branches: 2,
+                gloss: "test gloss".to_string(),
+                classification: "novel".to_string(),
+                official: String::new(),
+            })
+            .collect();
+        let index = build_index(&entries, &novel, Default::default());
+        let mut official_ids: HashSet<usize> = HashSet::new();
+        let mut novel_ids: HashSet<usize> = HashSet::new();
+        for recs in index.by_key.values() {
+            for r in recs {
+                match r.status {
+                    "official" => {
+                        official_ids.insert(r.entry_id);
+                    }
+                    "generated" => {
+                        novel_ids.insert(r.entry_id);
+                    }
+                    _ => {}
+                }
+            }
+        }
+        assert_eq!(
+            novel_ids.len(),
+            novel.len(),
+            "every proposal keeps its own id"
+        );
+        // Officials occupy 1..=len (0 is the closed-class sentinel); novel
+        // ids all lie strictly above the official range.
+        assert!(official_ids
+            .iter()
+            .all(|&id| id >= 1 && id <= entries.len()));
+        assert!(novel_ids.iter().all(|&id| id > entries.len()));
+        assert!(official_ids.is_disjoint(&novel_ids));
     }
 
     #[test]

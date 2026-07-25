@@ -1,7 +1,7 @@
 {
   "score_domain": "pipeline-candidate-score-v1",
   "fitted_on": "evaluate dev split (12222 entries), production rung '+stem-class-endings (production)'",
-  "holdout_ece": 0.010800786505538736,
+  "validation_ece": 0.010800786505538736,
   "propose_pr": [
     0.71869918699187,
     0.6656626506024096

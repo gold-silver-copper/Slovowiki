@@ -212,7 +212,7 @@ impl ConsensusConfig {
             spirantization_repair: true,
             // Stem-class-aware citation endings (issue #76): kept — categorical
             // in the official CSV and +0.07pp exact (11 fixed / 0 broken,
-            // sign-test p = 0.0026), gaining on dev and holdout alike.
+            // sign-test p = 0.0026), gaining on dev and validation alike.
             proto_stem_class_endings: true,
             // Rejected by the benchmark (regress accuracy in the consensus path):
             y_recovery: false,
