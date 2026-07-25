@@ -2206,8 +2206,7 @@ mod tests {
             .collect();
         grown.sort_unstable();
         grown.dedup();
-        let expected: Vec<usize> =
-            (entries.len() + 1..=entries.len() + novel.len()).collect();
+        let expected: Vec<usize> = (entries.len() + 1..=entries.len() + novel.len()).collect();
         assert_eq!(
             grown, expected,
             "novel ids must start at official_count + 1 once the dictionary \
