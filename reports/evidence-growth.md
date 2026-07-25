@@ -10,7 +10,7 @@
 | — unreachable: root only under an already-cited language (adding it would displace the dictionary's own citation) | 49 |
 | — unreachable: root only as a bg/mk verb citation (dropped by the no-infinitive rule) | 0 |
 | root-absent after augmentation | 1854 (11.4%) |
-| accuracy: baseline → augmented (exact) | 41.71% → 41.71% (+0.00pp) |
+| accuracy: baseline → augmented (exact) | 42.02% → 42.02% (+0.00pp) |
 | accuracy: baseline → augmented (normalized) | 49.64% → 49.64% (+0.00pp) |
 | paired sign test (normalized) | fixed 0 / broke 0, p = 1.0000 |
 

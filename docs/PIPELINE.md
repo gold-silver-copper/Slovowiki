@@ -126,7 +126,11 @@ Make-covered:
 | search-perf | `make search-perf` | a prior `export` | `reports/search-performance.md` |
 
 Internal (no Make target; run via `cargo run --release -- <cmd>`). These are
-maintainer benchmarks and audits — CI runs `inflect-eval` directly as a guard:
+maintainer benchmarks and audits. CI runs `inflect-eval` as a behavioral gate,
+and since V15.3 re-runs every generator below and diffs the whole of
+`reports/` (GUARD-REGISTRY §15), so a committed report that disagrees with a
+fresh run fails the build — change one of these evaluators and you must
+commit its refreshed report in the same commit:
 
 | Stage | Nature | Report(s) |
 |---|---|---|

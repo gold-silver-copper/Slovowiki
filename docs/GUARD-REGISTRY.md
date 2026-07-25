@@ -150,12 +150,10 @@ Legend:
   refreshing the reports.
 - **Status:** required. **Cost:** ~2 min.
 - **Overlap:** none for these artifacts; the same pattern as steps 5/7/14.
-- **Disposition:** keep. **Known gap (this review):**
-  `reports/derivation-report.md` and `reports/multiword-aspect.md` are
-  committed but have *no* freshness guard — `multiword-aspect.md` was found
-  stale (values drifted after eval changes in `da09ae5`/`f4551a9` without a
-  refresh). Either add them here or stop committing them; until then they
-  are documentation, not evidence.
+- **Disposition:** keep. The known gap this section used to record
+  (`derivation-report.md` and `multiword-aspect.md` committed with no
+  freshness guard) is **closed by step 15**, which also showed the gap was
+  wider than two files — see there.
 - **Owner:** `eval::run_synonym_eval`, `eval::run_corpus_eval`.
 
 ### 10. Inflection full-corpus guard (`inflect-eval`)
@@ -236,6 +234,40 @@ Legend:
   gates) — deferred; `reports/predictions.csv` is committed and diffed by
   (d), which already surfaces every changed prediction row in review.
 - **Owner:** `eval::run`, ladder in `src/eval.rs`.
+
+### 15. Diagnostic report freshness guard
+
+- **Invariant:** every committed file in `reports/` matches a fresh run of
+  the generator that owns it (`docs/PIPELINE.md` maps report → command),
+  with two documented exceptions below.
+- **Failure witness:** change any diagnostic evaluator and commit without
+  re-running it — proven by planting a value in a committed report, which
+  fails the step with the offending diff.
+- **Status:** required. **Cost:** ~50s (ten generators, all diagnostic-only).
+- **Overlap:** steps 5/7/9/14 diff their own artifacts first and fail with
+  more specific messages; this step is the catch-all backstop that runs
+  last.
+- **Disposition:** keep. **Why it exists:** every other freshness step
+  diffs a *hand-listed* set of paths, so a committed report nobody added to
+  a list was never checked. 13 of the 25 files in `reports/` were named
+  nowhere in `ci.yml`, and seven were measurably stale on master
+  (`audit-misses.csv`, `stage-attribution.md`, `oracle-ladder.md`,
+  `cluster-selection.md`, `rep-selection.md`, `evidence-growth.md`,
+  `multiword-aspect.md`). §9 recorded only two of them, so the registry
+  itself understated the gap. The final check is therefore a **sweep over
+  `reports/`, not a list** — a newly added report is covered the day it is
+  committed, not the day someone remembers this file.
+- **Exceptions (deliberate, not oversights):**
+  - `search-performance.md` — written by `make search-perf`, a Node harness
+    needing a prior `export`; embeds Node-measured median timings and a
+    `git rev-parse --short HEAD` label, so it can never pass a byte diff.
+    Refreshed manually per `docs/PIPELINE.md`.
+  - `translation-probe.md` — a reported metric, **never a gate** (V13 item
+    3). Gating it here would silently overturn that decision, so drift is
+    surfaced as a `::warning::` and the file is restored.
+- **Owner:** `eval::{run_audit, run_oracle, run_select_eval, run_rep_eval,
+  run_evidence_eval, run_multiword_eval, run_proto_engine}`,
+  `derive_eval::run_eval`, `check::run_eval`.
 
 ## Other workflows (context, not required PR gates)
 
