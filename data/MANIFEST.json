@@ -23,9 +23,9 @@
       "sha256": "45ef377ec6eef205121fb47296d46fa9b93c4c5eb4282039ed6808aa3d222639"
     },
     {
-      "bytes": 1646,
+      "bytes": 1670,
       "path": "data/corpus-calibration.json",
-      "sha256": "76ff267b701e9e530c93be14f560208c5a263aea7db0cb18064ac569837d9426"
+      "sha256": "3340294495f250f29381122dbe6ec81640ea28ed36666e51897245de452eec32"
     },
     {
       "bytes": 188,
@@ -73,9 +73,9 @@
       "sha256": "c2077cd671a6b9e953de444b70e3c4c08ada9ac015f0245d875c63ac486b70fd"
     },
     {
-      "bytes": 595,
+      "bytes": 643,
       "path": "data/score-calibration.json",
-      "sha256": "92fc6387b9fbc7e775e16c99204106c675ebb38b5806e49b98fa072ef70e14e4"
+      "sha256": "55569f3c23b73a473a794c1f47db035a227ec84a7741d20227fa296328a0cd0e"
     },
     {
       "bytes": 5911578,

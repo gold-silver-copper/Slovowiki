@@ -1810,10 +1810,18 @@
       },
       "description": "Stem-class-aware citation endings (issue #76): a masculine n-stem's archaic nominative *-y survives the sound rules (*kamy→kamy) but the dictionary cites the extended oblique stem (kamenj, jęčmenj, plåmenj) — categorical in the official CSV. The Wiktionary declension category on the linked reconstruction supplies the class; link scoring stays stem_class-blind.",
       "exact_top1": 0.4202454090118408,
+      "exact_top1_ci95": [
+        0.41239264607429504,
+        0.42797547578811646
+      ],
       "mean_normalized_edit_distance": 0.22420081496238708,
       "n": 16300,
       "name": "+stem-class-endings (production)",
       "normalized_top1": 0.49638035893440247,
+      "normalized_top1_ci95": [
+        0.48858892917633057,
+        0.5038650035858154
+      ],
       "normalized_top3": 0.6059508919715881,
       "normalized_top5": 0.6322085857391357,
       "skeleton_top1": 0.4990184009075165

@@ -349,7 +349,8 @@ pub fn run_corpus_eval(official_path: &Path, fit: bool) -> Result<()> {
         // ---- Corpus-coverage calibrator (V11 item 5 / issue #90) ----
         // Same leakage discipline as the pipeline calibrator: isotonic
         // decile fit on the DEV split only, ECE/Brier validated on the
-        // untouched holdout, persisted with a machine-checked score domain.
+        // untouched validation split, persisted with a machine-checked score
+        // domain.
         //
         // Samples are the REAL cache-built cognate sets (the population the
         // calibrator will serve), meaning-matched to official rows by gloss
@@ -435,17 +436,17 @@ pub fn run_corpus_eval(official_path: &Path, fit: bool) -> Result<()> {
             let in_band = |l: &usize| crate::calibrate::langs_band(*l) == *band;
             let dev: Vec<(f32, bool)> = samples
                 .iter()
-                .filter(|(id, _, l, _)| !is_holdout_id(id) && in_band(l))
+                .filter(|(id, _, l, _)| !is_validation_id(id) && in_band(l))
                 .map(|(_, s, _, h)| (*s, *h))
                 .collect();
             let held: Vec<(f32, bool)> = samples
                 .iter()
-                .filter(|(id, _, l, _)| is_holdout_id(id) && in_band(l))
+                .filter(|(id, _, l, _)| is_validation_id(id) && in_band(l))
                 .map(|(_, s, _, h)| (*s, *h))
                 .collect();
             anyhow::ensure!(
                 dev.len() >= 100 && held.len() >= 30,
-                "band {band}: too few corpus-path samples ({} dev / {} holdout)",
+                "band {band}: too few corpus-path samples ({} dev / {} validation)",
                 dev.len(),
                 held.len()
             );
@@ -455,7 +456,7 @@ pub fn run_corpus_eval(official_path: &Path, fit: bool) -> Result<()> {
                 pooled_held.push((iso[((sc.clamp(0.0, 1.0) * 10.0) as usize).min(9)], *h));
             }
             println!(
-                "  band {band}: {} dev / {} holdout, holdout ECE {band_ece:.4}, deciles {:?}",
+                "  band {band}: {} dev / {} validation, validation ECE {band_ece:.4}, deciles {:?}",
                 dev.len(),
                 held.len(),
                 iso.iter()
@@ -467,12 +468,12 @@ pub fn run_corpus_eval(official_path: &Path, fit: bool) -> Result<()> {
                 crate::calibrate::BandFit {
                     deciles: iso,
                     dev_n: dev.len(),
-                    holdout_n: held.len(),
-                    holdout_ece: band_ece,
+                    validation_n: held.len(),
+                    validation_ece: band_ece,
                 },
             );
         }
-        // Pooled holdout diagnostics over the calibrated probabilities.
+        // Pooled validation diagnostics over the calibrated probabilities.
         let n = pooled_held.len().max(1) as f64;
         let mut b10 = [(0usize, 0.0f64, 0usize); 10];
         for (pcal, h) in &pooled_held {
@@ -500,11 +501,11 @@ pub fn run_corpus_eval(official_path: &Path, fit: bool) -> Result<()> {
         let cal = crate::calibrate::CorpusCalibration {
             score_domain: crate::calibrate::CORPUS_BANDED_DOMAIN.to_string(),
             fitted_on: format!(
-                "cache cognate sets gloss+POS-matched to official rows, banded by attesting languages, {} samples ({} holdout), generate_set coverage score",
+                "cache cognate sets gloss+POS-matched to official rows, banded by attesting languages, {} samples ({} validation), generate_set coverage score",
                 samples.len(),
                 pooled_held.len(),
             ),
-            holdout_ece: ece_cal,
+            validation_ece: ece_cal,
             propose_pr: pr_at(crate::calibrate::PROPOSE_T),
             review_pr: pr_at(crate::calibrate::REVIEW_T),
             bands: bands.into_iter().map(|(k, v)| (k.to_string(), v)).collect(),
@@ -514,9 +515,9 @@ pub fn run_corpus_eval(official_path: &Path, fit: bool) -> Result<()> {
             serde_json::to_string_pretty(&cal)? + "\n",
         )?;
         println!(
-            "corpus calibrator fitted → {} (pooled holdout ECE {:.4}; propose P/R {:.3}/{:.3}, review P/R {:.3}/{:.3})",
+            "corpus calibrator fitted → {} (pooled validation ECE {:.4}; propose P/R {:.3}/{:.3}, review P/R {:.3}/{:.3})",
             crate::calibrate::CORPUS_CALIBRATION_PATH,
-            cal.holdout_ece,
+            cal.validation_ece,
             cal.propose_pr.0,
             cal.propose_pr.1,
             cal.review_pr.0,
@@ -1825,7 +1826,7 @@ pub fn run_multiword_eval(official_path: &Path, out_dir: &Path) -> Result<()> {
         let nm = ortho::normalized_match(&pred, e.isv.trim());
         a_ex += ex as usize;
         a_nm += nm as usize;
-        if is_holdout_id(&e.id) {
+        if is_validation_id(&e.id) {
             a_held += 1;
             a_held_nm += nm as usize;
         } else {
@@ -1897,7 +1898,7 @@ pub fn run_multiword_eval(official_path: &Path, out_dir: &Path) -> Result<()> {
         let nm = ortho::normalized_match(&pred, e.isv.trim());
         b_ex += ex as usize;
         b_nm += nm as usize;
-        if is_holdout_id(&e.id) {
+        if is_validation_id(&e.id) {
             b_held += 1;
             b_held_nm += nm as usize;
         } else {
@@ -1994,14 +1995,14 @@ pub fn run_multiword_eval(official_path: &Path, out_dir: &Path) -> Result<()> {
         n_long
     );
     println!(
-        "Slice A (reflexive sę): n={a_n}  exact {:.2}%  normalized {:.2}%  (dev {:.2}% / holdout {:.2}%)",
+        "Slice A (reflexive sę): n={a_n}  exact {:.2}%  normalized {:.2}%  (dev {:.2}% / validation {:.2}%)",
         pct(a_ex, a_n),
         pct(a_nm, a_n),
         pct(a_dev_nm, a_dev),
         pct(a_held_nm, a_held),
     );
     println!(
-        "Slice B (two-token): {} lemmas, {} generatable (≥2 two-token cognates): exact {:.2}%  normalized {:.2}%  (dev {:.2}% / holdout {:.2}%)",
+        "Slice B (two-token): {} lemmas, {} generatable (≥2 two-token cognates): exact {:.2}%  normalized {:.2}%  (dev {:.2}% / validation {:.2}%)",
         b_total,
         b_gen,
         pct(b_ex, b_gen),
@@ -2023,7 +2024,7 @@ pub fn run_multiword_eval(official_path: &Path, out_dir: &Path) -> Result<()> {
     writeln!(s, "# Multi-word & aspect-pair benchmark (multiword-eval)\n")?;
     writeln!(
         s,
-        "**Denominators:** {} multi-word official lemmas ({} reflexive `X sę`, {} two-token, {} longer — the headline benchmark excludes all of them); {} morphologically related 1:1 aspect pairs (of {} gloss-matched candidates). **Leakage story:** the gold `isv` only selects the slice; generation sees the cognate cells + POS/gender, as in the headline benchmark. **Dev/holdout (seeded id split, normalized, over the scored subsets):** reflexive {:.2}%/{:.2}%, two-token {:.2}%/{:.2}%.\n",
+        "**Denominators:** {} multi-word official lemmas ({} reflexive `X sę`, {} two-token, {} longer — the headline benchmark excludes all of them); {} morphologically related 1:1 aspect pairs (of {} gloss-matched candidates). **Leakage story:** the gold `isv` only selects the slice; generation sees the cognate cells + POS/gender, as in the headline benchmark. **Dev/validation (seeded id split, normalized, over the scored subsets):** reflexive {:.2}%/{:.2}%, two-token {:.2}%/{:.2}%.\n",
         multi.len(),
         n_sie,
         n_two,
@@ -2123,15 +2124,15 @@ pub fn run_aspect_eval(official_path: &Path, out_dir: &Path) -> Result<()> {
     let mut core = Counts::default();
     let mut model = Counts::default();
     let mut baseline_dev = Counts::default();
-    let mut baseline_holdout = Counts::default();
+    let mut baseline_validation = Counts::default();
     let mut suffix_dev = Counts::default();
-    let mut suffix_holdout = Counts::default();
+    let mut suffix_validation = Counts::default();
     let mut prefix_dev = Counts::default();
-    let mut prefix_holdout = Counts::default();
+    let mut prefix_validation = Counts::default();
     let mut secondary_dev = Counts::default();
-    let mut secondary_holdout = Counts::default();
+    let mut secondary_validation = Counts::default();
     let mut dev = Counts::default();
-    let mut holdout = Counts::default();
+    let mut validation = Counts::default();
     let mut fixed_both = 0usize;
     let mut broke_both = 0usize;
     let mut fixed_either = 0usize;
@@ -2210,10 +2211,10 @@ pub fn run_aspect_eval(official_path: &Path, out_dir: &Path) -> Result<()> {
         add(&mut core, c);
         add(&mut model, m);
         let split_id = format!("{}:{}", ipf.id, pf.id);
-        let held = is_holdout_id(&split_id);
+        let held = is_validation_id(&split_id);
         add(
             if held {
-                &mut baseline_holdout
+                &mut baseline_validation
             } else {
                 &mut baseline_dev
             },
@@ -2221,7 +2222,7 @@ pub fn run_aspect_eval(official_path: &Path, out_dir: &Path) -> Result<()> {
         );
         add(
             if held {
-                &mut suffix_holdout
+                &mut suffix_validation
             } else {
                 &mut suffix_dev
             },
@@ -2229,7 +2230,7 @@ pub fn run_aspect_eval(official_path: &Path, out_dir: &Path) -> Result<()> {
         );
         add(
             if held {
-                &mut prefix_holdout
+                &mut prefix_validation
             } else {
                 &mut prefix_dev
             },
@@ -2237,13 +2238,13 @@ pub fn run_aspect_eval(official_path: &Path, out_dir: &Path) -> Result<()> {
         );
         add(
             if held {
-                &mut secondary_holdout
+                &mut secondary_validation
             } else {
                 &mut secondary_dev
             },
             m,
         );
-        add(if held { &mut holdout } else { &mut dev }, c);
+        add(if held { &mut validation } else { &mut dev }, c);
         match (b.0, c.0) {
             (false, true) => fixed_both += 1,
             (true, false) => broke_both += 1,
@@ -2272,7 +2273,7 @@ pub fn run_aspect_eval(official_path: &Path, out_dir: &Path) -> Result<()> {
     std::fs::write(out_dir.join("aspect-pairs.tsv"), &manifest)?;
     let mut report = String::new();
     writeln!(report, "# Aspect-pair benchmark (aspect-eval)\n")?;
-    writeln!(report, "**Frozen reproducible inventory:** {} deterministic 1:1 same-gloss, morphologically-related official ipf↔pf pairs (ordered manifest `aspect-pairs.tsv`, FNV-1a-64 `{pair_hash:016x}`). **Scored denominator:** {} regular pairs; {} closed suppletive predictions are excluded only when production actually fires the lexical rule, so unrecognized lexical pairs remain honest scored misses. **Keep metrics:** normalized both-correct (primary), normalized either-correct, and consonant-root fingerprint consistency. **Leakage:** official aspect/gloss/root spelling selects the evaluation slice only; both baseline forms are independently generated from cognate cells, and pair repair sees only those generated forms plus their scores. The shared seeded hash holds out {} scored pairs.\n", pairs.len(), baseline.n, lexical_exceptions, holdout.n)?;
+    writeln!(report, "**Frozen reproducible inventory:** {} deterministic 1:1 same-gloss, morphologically-related official ipf↔pf pairs (ordered manifest `aspect-pairs.tsv`, FNV-1a-64 `{pair_hash:016x}`). **Scored denominator:** {} regular pairs; {} closed suppletive predictions are excluded only when production actually fires the lexical rule, so unrecognized lexical pairs remain honest scored misses. **Keep metrics:** normalized both-correct (primary), normalized either-correct, and consonant-root fingerprint consistency. **Leakage:** official aspect/gloss/root spelling selects the evaluation slice only; both baseline forms are independently generated from cognate cells, and pair repair sees only those generated forms plus their scores. The shared seeded hash holds out {} scored pairs.\n", pairs.len(), baseline.n, lexical_exceptions, validation.n)?;
     writeln!(
         report,
         "| model | n | normalized both correct | normalized either correct | fingerprint consistency |"
@@ -2304,15 +2305,15 @@ pub fn run_aspect_eval(official_path: &Path, out_dir: &Path) -> Result<()> {
     )?;
     writeln!(
         report,
-        "| +secondary imperfectives and -ovati→-ovyvati (experimental; holdout-flat) | {} | {:.2}% | {:.2}% | {:.2}% |",
+        "| +secondary imperfectives and -ovati→-ovyvati (experimental; validation-flat) | {} | {:.2}% | {:.2}% | {:.2}% |",
         model.n,
         pct(model.both, model.n),
         pct(model.either, model.n),
         pct(model.paired, model.n)
     )?;
     let unrepaired = rules.get("unrepaired").copied().unwrap_or(0);
-    writeln!(report, "\nThe secondary `-yva-/-iva-/-ava-` and `-ovati→-ovyvati` families are controlled by `AspectConfig.secondary_imperfectives`. They remain implemented but disabled in production because the rung is flat on holdout normalized both-correct. The production prefix repair improves the declared primary **normalized both-correct** metric with no breaks and improves consonant-root fingerprint consistency ({unrepaired} pairs remain unrepaired), but it lowers the secondary normalized either-correct metric. The `-ovati→-uje` present stem is exported and unit-tested grammar metadata, not part of this infinitive-pair accuracy metric; the paired table below discloses that tradeoff rather than relabeling it as a universal accuracy gain.\n")?;
-    writeln!(report, "\n## Dev / holdout\n\n| model / split | n | normalized both correct | normalized either correct | fingerprint consistency |\n|---|---:|---:|---:|---:|\n| baseline dev | {} | {:.2}% | {:.2}% | {:.2}% |\n| baseline holdout | {} | {:.2}% | {:.2}% | {:.2}% |\n| suffix rung dev | {} | {:.2}% | {:.2}% | {:.2}% |\n| suffix rung holdout | {} | {:.2}% | {:.2}% | {:.2}% |\n| prefix rung dev | {} | {:.2}% | {:.2}% | {:.2}% |\n| prefix rung holdout | {} | {:.2}% | {:.2}% | {:.2}% |\n| secondary experimental dev | {} | {:.2}% | {:.2}% | {:.2}% |\n| secondary experimental holdout | {} | {:.2}% | {:.2}% | {:.2}% |\n| production dev | {} | {:.2}% | {:.2}% | {:.2}% |\n| production holdout | {} | {:.2}% | {:.2}% | {:.2}% |", baseline_dev.n, pct(baseline_dev.both, baseline_dev.n), pct(baseline_dev.either, baseline_dev.n), pct(baseline_dev.paired, baseline_dev.n), baseline_holdout.n, pct(baseline_holdout.both, baseline_holdout.n), pct(baseline_holdout.either, baseline_holdout.n), pct(baseline_holdout.paired, baseline_holdout.n), suffix_dev.n, pct(suffix_dev.both, suffix_dev.n), pct(suffix_dev.either, suffix_dev.n), pct(suffix_dev.paired, suffix_dev.n), suffix_holdout.n, pct(suffix_holdout.both, suffix_holdout.n), pct(suffix_holdout.either, suffix_holdout.n), pct(suffix_holdout.paired, suffix_holdout.n), prefix_dev.n, pct(prefix_dev.both, prefix_dev.n), pct(prefix_dev.either, prefix_dev.n), pct(prefix_dev.paired, prefix_dev.n), prefix_holdout.n, pct(prefix_holdout.both, prefix_holdout.n), pct(prefix_holdout.either, prefix_holdout.n), pct(prefix_holdout.paired, prefix_holdout.n), secondary_dev.n, pct(secondary_dev.both, secondary_dev.n), pct(secondary_dev.either, secondary_dev.n), pct(secondary_dev.paired, secondary_dev.n), secondary_holdout.n, pct(secondary_holdout.both, secondary_holdout.n), pct(secondary_holdout.either, secondary_holdout.n), pct(secondary_holdout.paired, secondary_holdout.n), dev.n, pct(dev.both, dev.n), pct(dev.either, dev.n), pct(dev.paired, dev.n), holdout.n, pct(holdout.both, holdout.n), pct(holdout.either, holdout.n), pct(holdout.paired, holdout.n))?;
+    writeln!(report, "\nThe secondary `-yva-/-iva-/-ava-` and `-ovati→-ovyvati` families are controlled by `AspectConfig.secondary_imperfectives`. They remain implemented but disabled in production because the rung is flat on validation normalized both-correct. The production prefix repair improves the declared primary **normalized both-correct** metric with no breaks and improves consonant-root fingerprint consistency ({unrepaired} pairs remain unrepaired), but it lowers the secondary normalized either-correct metric. The `-ovati→-uje` present stem is exported and unit-tested grammar metadata, not part of this infinitive-pair accuracy metric; the paired table below discloses that tradeoff rather than relabeling it as a universal accuracy gain.\n")?;
+    writeln!(report, "\n## Dev / validation\n\n| model / split | n | normalized both correct | normalized either correct | fingerprint consistency |\n|---|---:|---:|---:|---:|\n| baseline dev | {} | {:.2}% | {:.2}% | {:.2}% |\n| baseline validation | {} | {:.2}% | {:.2}% | {:.2}% |\n| suffix rung dev | {} | {:.2}% | {:.2}% | {:.2}% |\n| suffix rung validation | {} | {:.2}% | {:.2}% | {:.2}% |\n| prefix rung dev | {} | {:.2}% | {:.2}% | {:.2}% |\n| prefix rung validation | {} | {:.2}% | {:.2}% | {:.2}% |\n| secondary experimental dev | {} | {:.2}% | {:.2}% | {:.2}% |\n| secondary experimental validation | {} | {:.2}% | {:.2}% | {:.2}% |\n| production dev | {} | {:.2}% | {:.2}% | {:.2}% |\n| production validation | {} | {:.2}% | {:.2}% | {:.2}% |", baseline_dev.n, pct(baseline_dev.both, baseline_dev.n), pct(baseline_dev.either, baseline_dev.n), pct(baseline_dev.paired, baseline_dev.n), baseline_validation.n, pct(baseline_validation.both, baseline_validation.n), pct(baseline_validation.either, baseline_validation.n), pct(baseline_validation.paired, baseline_validation.n), suffix_dev.n, pct(suffix_dev.both, suffix_dev.n), pct(suffix_dev.either, suffix_dev.n), pct(suffix_dev.paired, suffix_dev.n), suffix_validation.n, pct(suffix_validation.both, suffix_validation.n), pct(suffix_validation.either, suffix_validation.n), pct(suffix_validation.paired, suffix_validation.n), prefix_dev.n, pct(prefix_dev.both, prefix_dev.n), pct(prefix_dev.either, prefix_dev.n), pct(prefix_dev.paired, prefix_dev.n), prefix_validation.n, pct(prefix_validation.both, prefix_validation.n), pct(prefix_validation.either, prefix_validation.n), pct(prefix_validation.paired, prefix_validation.n), secondary_dev.n, pct(secondary_dev.both, secondary_dev.n), pct(secondary_dev.either, secondary_dev.n), pct(secondary_dev.paired, secondary_dev.n), secondary_validation.n, pct(secondary_validation.both, secondary_validation.n), pct(secondary_validation.either, secondary_validation.n), pct(secondary_validation.paired, secondary_validation.n), dev.n, pct(dev.both, dev.n), pct(dev.either, dev.n), pct(dev.paired, dev.n), validation.n, pct(validation.both, validation.n), pct(validation.either, validation.n), pct(validation.paired, validation.n))?;
     writeln!(report, "\n## Paired significance vs independent baseline\n\n| metric | fixed | broke | two-sided sign-test p |\n|---|---:|---:|---:|\n| normalized both correct | {fixed_both} | {broke_both} | {:.4} |\n| normalized either correct | {fixed_either} | {broke_either} | {:.4} |", sign_test_p(fixed_both, broke_both), sign_test_p(fixed_either, broke_either))?;
     writeln!(report, "\n## Rule census\n")?;
     for (rule, n) in &rules {
@@ -2688,22 +2689,39 @@ pub fn explain(official_path: &Path, query: &str) -> Result<()> {
     Ok(())
 }
 
-pub fn run(official_path: &Path, out_dir: &Path) -> Result<()> {
-    let mut entries_all = official::load(official_path)?;
-    // The metadata TSV has no per-language translations, so the consensus
-    // benchmark is impossible from it. Fall back to the bundled full export.
-    let with_cells = entries_all.iter().filter(|e| !e.cells.is_empty()).count();
-    if with_cells < 100 {
-        let fallback = Path::new(crate::DEFAULT_OFFICIAL);
-        if fallback != official_path && fallback.exists() {
-            eprintln!(
-                "note: {} has no per-language translations; using {} for the consensus benchmark.",
-                official_path.display(),
-                fallback.display()
-            );
-            entries_all = official::load(fallback)?;
-        }
+/// Minimum number of rows with per-language translation cells for the
+/// consensus benchmark to be meaningful (the bundled default has ~16k).
+const MIN_BENCHMARK_ROWS: usize = 100;
+
+/// Decides whether a loaded official input can support the consensus
+/// benchmark — a pure (path, observed usable-row count) rule, extracted so
+/// it is unit-testable without loading a dictionary. The evaluator NEVER
+/// substitutes another dataset for an unsuitable one: printing one path
+/// while benchmarking another would misattribute every downstream metric.
+fn check_benchmark_input(path: &Path, usable_rows: usize) -> Result<()> {
+    if usable_rows >= MIN_BENCHMARK_ROWS {
+        return Ok(());
     }
+    anyhow::bail!(
+        "{path} is unsuitable for the consensus benchmark: only {usable_rows} row(s) \
+         carry per-language translation cells (need >= {min}). The benchmark requires \
+         the full official export with per-language translation columns; the \
+         metadata-only TSV cannot supply them. Run `cargo run --release -- evaluate` \
+         without a path to use the bundled default ({default}), or pass a CSV with \
+         the same per-language columns.",
+        path = path.display(),
+        min = MIN_BENCHMARK_ROWS,
+        default = crate::DEFAULT_OFFICIAL,
+    )
+}
+
+pub fn run(official_path: &Path, out_dir: &Path) -> Result<()> {
+    let entries_all = official::load(official_path)?;
+    // No silent fallback (the pre-V15.2 behavior quietly swapped in the
+    // bundled default and then reported the requested path as the source):
+    // an unsuitable input is an error, never a substitution.
+    let with_cells = entries_all.iter().filter(|e| !e.cells.is_empty()).count();
+    check_benchmark_input(official_path, with_cells)?;
     let entries: Vec<OfficialEntry> = entries_all
         .into_iter()
         .filter(super::official::OfficialEntry::is_benchmarkable)
@@ -2763,24 +2781,25 @@ pub fn run(official_path: &Path, out_dir: &Path) -> Result<()> {
     // exactly at `ConsensusConfig::production`). The Headline and the CI floor
     // must report *that* rung — not the empirical best — so a production rule
     // that regresses the final rung below an earlier one cannot slip past CI.
-    debug_assert_eq!(
-        kept_ladder().last().map(|r| r.cfg),
-        Some(ConsensusConfig::production()),
-        "the kept ladder must end at ConsensusConfig::production()"
-    );
+    // Enforced by the `ladder_ends_at_production` unit test and, in release
+    // mode, by CI's production-rung name check on the summary JSON (a
+    // debug_assert here was compiled out of every release run).
     let production = runs.last().expect("the ladder always has rungs");
     println!("Shipped production config: {}", production.name);
 
-    // Still surface if some earlier rung actually scored higher (a real regression).
-    if let Some(better) = runs
+    // An earlier retained rung outscoring the shipped rung is a real
+    // regression. Record it now, still write every report below (the
+    // artifacts ARE the diagnosis), then fail the run at the end.
+    let ladder_exact: Vec<(String, f32)> = runs
         .iter()
-        .find(|r| Bucket::rate(r.exact, r.n) > Bucket::rate(production.exact, production.n) + 1e-6)
-    {
-        println!(
-            "WARNING: rung '{}' (exact {:.2}%) outscores the shipped production rung (exact {:.2}%) — production regressed.",
-            better.name,
-            100.0 * Bucket::rate(better.exact, better.n),
-            100.0 * Bucket::rate(production.exact, production.n),
+        .map(|r| (r.name.clone(), Bucket::rate(r.exact, r.n)))
+        .collect();
+    let regression = production_headline_regression(&ladder_exact);
+    if let Some((name, earlier, prod)) = &regression {
+        eprintln!(
+            "ERROR: rung '{name}' (exact {:.2}%) outscores the shipped production rung (exact {:.2}%) — production regressed.",
+            100.0 * earlier,
+            100.0 * prod,
         );
     }
 
@@ -2790,10 +2809,10 @@ pub fn run(official_path: &Path, out_dir: &Path) -> Result<()> {
     write_errors_sample(out_dir, production)?;
     write_methodology(out_dir, &runs)?;
 
-    // Overfitting guard: the production config on the seeded holdout split.
+    // Overfitting guard: the production config on the seeded validation split.
     let sp = split_rates(&production.results);
     println!(
-        "Overfitting guard (seeded 75/25 split, {} held out): exact dev {:.2}% / holdout {:.2}% (gap {:+.2}pp), norm dev {:.2}% / holdout {:.2}% (gap {:+.2}pp)",
+        "Overfitting guard (seeded 75/25 split, {} held out): exact dev {:.2}% / validation {:.2}% (gap {:+.2}pp), norm dev {:.2}% / validation {:.2}% (gap {:+.2}pp)",
         sp.held_n,
         sp.dev_exact,
         sp.held_exact,
@@ -2811,7 +2830,43 @@ pub fn run(official_path: &Path, out_dir: &Path) -> Result<()> {
         100.0 * Bucket::rate(production.exact, production.n),
         100.0 * Bucket::rate(baseline.exact, baseline.n),
     );
+    if let Some((name, earlier, prod)) = regression {
+        anyhow::bail!(
+            "production regressed on the headline metric: earlier retained rung '{name}' \
+             has exact top-1 {:.2}% but the shipped production rung has {:.2}%. Individual \
+             rules may be retained for exact, normalized, top-k, or domain-invariant \
+             reasons, but the final shipped rung may not lose to an earlier retained rung \
+             on exact top-1 (see reports/methodology.md). Reports were still written to {} \
+             for diagnosis.",
+            100.0 * earlier,
+            100.0 * prod,
+            out_dir.display(),
+        );
+    }
     Ok(())
+}
+
+/// The executable form of the ladder acceptance policy: individual rules may
+/// be retained for exact, normalized, top-k, or domain-invariant reasons, but
+/// the final shipped production rung (the ladder's last) may not lose to an
+/// earlier retained rung on the declared headline metric, exact top-1.
+///
+/// The two halves do not conflict: a rule kept for normalized gain at a
+/// bounded exact cost (`+depleophony` today) is admissible *mid-ladder* —
+/// only the last rung, the one that ships, is held to exact top-1. There is
+/// deliberately no exemption flag; a rule that would violate this as the
+/// final rung needs a later exact-improving rung above it, adopted for its
+/// own reasons, not a reordering (rung order is adoption order).
+/// Returns the strongest offending earlier rung as
+/// `(name, its exact rate, production's exact rate)`; the `1e-6` tolerance
+/// ignores floating-point ties.
+fn production_headline_regression(exact_by_rung: &[(String, f32)]) -> Option<(String, f32, f32)> {
+    let (_, prod) = exact_by_rung.last()?;
+    exact_by_rung[..exact_by_rung.len() - 1]
+        .iter()
+        .filter(|(_, rate)| *rate > prod + 1e-6)
+        .max_by(|a, b| a.1.total_cmp(&b.1))
+        .map(|(name, rate)| (name.clone(), *rate, *prod))
 }
 
 fn write_summary_json(out_dir: &Path, runs: &[RunMetrics]) -> Result<()> {
@@ -2871,6 +2926,18 @@ fn write_summary_json(out_dir: &Path, runs: &[RunMetrics]) -> Result<()> {
             "by_branch_coverage": by_branch,
             "by_confidence": by_conf,
         }));
+    }
+    // The production (last) rung also carries its seeded percentile-bootstrap
+    // 95% CIs, so consumers of the canonical summary (README generation via
+    // `readme-metrics`) never hand-copy uncertainty numbers from
+    // methodology.md.
+    if let (Some(obj), Some(prod)) = (arr.last_mut(), runs.last()) {
+        let exact_hits: Vec<bool> = prod.results.iter().map(|e| e.exact).collect();
+        let norm_hits: Vec<bool> = prod.results.iter().map(|e| e.normalized).collect();
+        let (exl, exh) = bootstrap_ci(&exact_hits);
+        let (nml, nmh) = bootstrap_ci(&norm_hits);
+        obj["exact_top1_ci95"] = serde_json::json!([exl / 100.0, exh / 100.0]);
+        obj["normalized_top1_ci95"] = serde_json::json!([nml / 100.0, nmh / 100.0]);
     }
     let doc = serde_json::json!({ "runs": arr });
     std::fs::write(
@@ -3153,19 +3220,28 @@ fn write_errors_sample(out_dir: &Path, best: &RunMetrics) -> Result<()> {
 }
 
 // ---------------------------------------------------------------------------
-// Evaluation-methodology instruments: overfitting guard (seeded holdout split),
+// Evaluation-methodology instruments: overfitting guard (seeded validation split),
 // paired significance for ladder rungs, bootstrap confidence intervals, and
 // score calibration. All deterministic (seeded, no system RNG) so the report is
 // reproducible byte-for-byte.
 // ---------------------------------------------------------------------------
 
-/// ~25% of entries form the HOLDOUT split; rules are developed against the DEV
-/// split and must generalize to the holdout. A rule that gains on dev but not on
-/// holdout is memorizing dictionary idiosyncrasies (overfitting guard).
-/// The ONE seeded dev/holdout split, shared by every benchmark (evaluate,
-/// derive-eval, …) so all dev/holdout numbers are computed on the same
-/// entries. Never change the hash or the modulus.
-pub fn is_holdout_id(id: &str) -> bool {
+/// ~25% of entries form the VALIDATION split; rules are developed against the
+/// DEV split and must generalize to the validation split. A rule that gains on
+/// dev but not on validation is memorizing dictionary idiosyncrasies
+/// (overfitting guard). The ONE seeded dev/validation split, shared by every
+/// benchmark (evaluate, derive-eval, …) so all dev/validation numbers are
+/// computed on the same entries. Never change the hash or the modulus.
+///
+/// Called VALIDATION, not holdout (V15.2): every ladder rung's split numbers
+/// have been reported and used to justify keeping rules, so this split has
+/// been repeatedly observed and cannot provide a credible final
+/// generalization estimate. It remains the rule-selection instrument. A
+/// future SEALED TEST set — grouped by etymological/root family so cognates
+/// and derivatives cannot straddle the boundary, and evaluated only for
+/// release decisions — is specified in reports/methodology.md ("Sealed test
+/// set"); it does not exist yet.
+pub fn is_validation_id(id: &str) -> bool {
     crate::fingerprint::fnv1a64(id).is_multiple_of(4)
 }
 
@@ -3239,7 +3315,7 @@ fn split_rates(results: &[EntryResult]) -> SplitRates {
     let (mut de, mut dn, mut dd) = (0usize, 0usize, 0usize);
     let (mut he, mut hn, mut hd) = (0usize, 0usize, 0usize);
     for r in results {
-        if is_holdout_id(&r.id) {
+        if is_validation_id(&r.id) {
             hd += 1;
             he += r.exact as usize;
             hn += r.normalized as usize;
@@ -3258,7 +3334,7 @@ fn split_rates(results: &[EntryResult]) -> SplitRates {
     }
 }
 
-/// The methodology report: per-rung dev-vs-holdout generalization, paired
+/// The methodology report: per-rung dev-vs-validation generalization, paired
 /// significance of each rung's delta, bootstrap CI on the headline, and the
 /// score-calibration table (reliability, ECE, Brier).
 fn write_methodology(out_dir: &Path, runs: &[RunMetrics]) -> Result<()> {
@@ -3266,17 +3342,30 @@ fn write_methodology(out_dir: &Path, runs: &[RunMetrics]) -> Result<()> {
     let mut s = String::new();
     writeln!(s, "# Evaluation methodology — statistical instruments\n")?;
 
-    // ---- 1. Overfitting guard: seeded 75/25 dev/holdout split ----
+    // ---- 1. Overfitting guard: seeded 75/25 dev/validation split ----
     let prod_split = split_rates(&production.results);
-    writeln!(s, "## Overfitting guard — seeded 75/25 dev/holdout split\n")?;
     writeln!(
         s,
-        "Entries are split by a deterministic hash of their dictionary id (~25% held out, **{}** entries; the split never changes). Rules are developed against dev; a kept rule must not gain on dev while flat/negative on holdout — that gap is the overfitting signal. The dev−holdout gap for the production config should stay within the holdout's sampling noise (±~1pp).\n",
+        "## Overfitting guard — seeded 75/25 dev/validation split\n"
+    )?;
+    writeln!(
+        s,
+        "Entries are split by a deterministic hash of their dictionary id (~25% held out, **{}** entries; the split never changes). Rules are developed against dev; a kept rule must not gain on dev while flat/negative on validation — that gap is the overfitting signal. The dev−validation gap for the production config should stay within the validation split's sampling noise (±~1pp).\n",
         prod_split.held_n
     )?;
     writeln!(
         s,
-        "| Rung | exact dev | exact holdout | gap | norm dev | norm holdout | gap |"
+        "This split is a **validation set**, not a holdout: every rung's split numbers below have been observed repeatedly and used for rule selection, so it no longer measures final generalization — it measures overfitting during development. (Renamed from “holdout” in V15.2; the hash, modulus, and entry assignment are unchanged.)\n"
+    )?;
+    writeln!(s, "### Acceptance policy\n")?;
+    writeln!(
+        s,
+        "Individual rules may be retained for **exact top-1** improvement, **normalized** improvement with a bounded exact regression, **top-k-only** behavior that provably cannot alter top-1, or as a **domain invariant** required independently of aggregate accuracy. Those four reasons apply to a rung *anywhere* in the ladder; the **last** rung is additionally constrained, because it is what ships. The one executable constraint (`evaluate` fails otherwise): the final shipped production rung may not lose to any earlier retained rung on the declared headline metric, exact top-1. A rule kept for normalized gain at a bounded exact cost — `+depleophony` is the existing example — is therefore admissible mid-ladder but may not be adopted *last*; there is no exemption flag, and reordering the ladder is not an escape hatch, since rung order is adoption order.\n"
+    )?;
+    writeln!(s, "### Per-rung dev/validation split\n")?;
+    writeln!(
+        s,
+        "| Rung | exact dev | exact validation | gap | norm dev | norm validation | gap |"
     )?;
     writeln!(s, "|---|---:|---:|---:|---:|---:|---:|")?;
     for r in runs {
@@ -3293,6 +3382,12 @@ fn write_methodology(out_dir: &Path, runs: &[RunMetrics]) -> Result<()> {
             sp.dev_norm - sp.held_norm,
         )?;
     }
+
+    writeln!(s, "\n### Sealed test set (design, not yet populated)\n")?;
+    writeln!(
+        s,
+        "A credible final generalization estimate needs a split this repository has never tuned against. Design: group entries by a stable linguistic unit (Proto-Slavic root / derivational family / conservative consonant-root+gloss cluster) so cognates and derivatives never straddle the boundary; seal a sample of whole families; evaluate it only for release decisions or on a fixed calendar, never in everyday experiments; report entry-weighted and family-weighted metrics. This section is the specification — no sealed dataset is defined or consumed anywhere yet, and none of the numbers in this report come from one.\n"
+    )?;
 
     // ---- 2. Paired significance of each ladder rung ----
     writeln!(s, "\n## Ladder-rung significance (paired sign test)\n")?;
@@ -3413,20 +3508,20 @@ fn write_methodology(out_dir: &Path, runs: &[RunMetrics]) -> Result<()> {
         }
     )?;
 
-    // ---- 5. Isotonic recalibration, dev-fit / holdout-validated ----
+    // ---- 5. Isotonic recalibration, dev-fit / validation-checked ----
     // Fit a monotone score→probability map on the DEV split only (histogram
-    // bins pooled by PAVA), then measure ECE/Brier on the HOLDOUT split. This is
+    // bins pooled by PAVA), then measure ECE/Brier on the VALIDATION split. This is
     // the leakage-disciplined recipe for fixing the overconfidence above: the
-    // holdout numbers say what the calibrator is worth on unseen entries.
+    // validation numbers say what the calibrator is worth on unseen entries.
     let dev: Vec<&EntryResult> = production
         .results
         .iter()
-        .filter(|r| !is_holdout_id(&r.id))
+        .filter(|r| !is_validation_id(&r.id))
         .collect();
     let held: Vec<&EntryResult> = production
         .results
         .iter()
-        .filter(|r| is_holdout_id(&r.id))
+        .filter(|r| is_validation_id(&r.id))
         .collect();
     // Decile histogram + PAVA, via the shared helper (V12 item 4 cleanup —
     // the helper is a faithful extraction of the block that lived here, so
@@ -3465,7 +3560,7 @@ fn write_methodology(out_dir: &Path, runs: &[RunMetrics]) -> Result<()> {
     let (ece_cal, brier_cal) = eval_split(&held, true);
     writeln!(
         s,
-        "\n### Isotonic recalibration (fit on dev, validated on holdout)\n\nA monotone score→probability map (decile histogram + pool-adjacent-violators) fit on the dev split only, then applied to the untouched holdout:\n\n| Holdout metric | raw score | recalibrated | Δ |\n|---|---:|---:|---:|\n| ECE | {ece_raw:.4} | {ece_cal:.4} | {:+.4} |\n| Brier | {brier_raw:.4} | {brier_cal:.4} | {:+.4} |\n\nThe recalibrated probability is valid for downstream consumers of this same official-row pipeline score as *P(matches the official lemma)*; the raw score remains the ranking key. It is not valid for the corpus path's separate coverage score (issue #89 J26). Refit whenever the ladder changes.",
+        "\n### Isotonic recalibration (fit on dev, checked on the validation split)\n\nA monotone score→probability map (decile histogram + pool-adjacent-violators) fit on the dev split only, then applied to the untouched validation split:\n\n| Validation metric | raw score | recalibrated | Δ |\n|---|---:|---:|---:|\n| ECE | {ece_raw:.4} | {ece_cal:.4} | {:+.4} |\n| Brier | {brier_raw:.4} | {brier_cal:.4} | {:+.4} |\n\nThe recalibrated probability is valid for downstream consumers of this same official-row pipeline score as *P(matches the official lemma)*; the raw score remains the ranking key. It is not valid for the corpus path's separate coverage score (issue #89 J26). Refit whenever the ladder changes.",
         ece_cal - ece_raw,
         brier_cal - brier_raw,
     )?;
@@ -3490,7 +3585,8 @@ fn write_methodology(out_dir: &Path, runs: &[RunMetrics]) -> Result<()> {
             dev.len(),
             production.name
         ),
-        holdout_ece: ece_cal,
+        raw_validation_ece: ece_raw,
+        validation_ece: ece_cal,
         propose_pr: pr_at(crate::calibrate::PROPOSE_T),
         review_pr: pr_at(crate::calibrate::REVIEW_T),
         deciles: iso,
@@ -3501,11 +3597,11 @@ fn write_methodology(out_dir: &Path, runs: &[RunMetrics]) -> Result<()> {
     // These thresholds describe the official-row pipeline score domain only.
     // They are evidence for compatible consumers: at each cutoff t, `precision` =
     // P(normalized match | p ≥ t) on the benchmark, `recall` = share of all
-    // matches captured. Computed on the HOLDOUT split so the operating points
+    // matches captured. Computed on the VALIDATION split so the operating points
     // are honest out-of-sample numbers.
     writeln!(
         s,
-        "\n### Official-row pipeline operating points (calibrated p, holdout split)\n\n| threshold | n ≥ t | precision | recall |\n|---:|---:|---:|---:|"
+        "\n### Official-row pipeline operating points (calibrated p, validation split)\n\n| threshold | n ≥ t | precision | recall |\n|---:|---:|---:|---:|"
     )?;
     let total_hits = held.iter().filter(|r| r.normalized).count().max(1);
     for t10 in [3usize, 4, 5, 6, 7] {
@@ -3523,7 +3619,7 @@ fn write_methodology(out_dir: &Path, runs: &[RunMetrics]) -> Result<()> {
     }
     writeln!(
         s,
-        "\nThese operating points apply only to consumers of the official-row pipeline score. Corpus novel-word buckets remain disabled until that separate coverage score has its own holdout-validated calibrator. The committed pipeline calibrator is `{}`.",
+        "\nThese operating points apply only to consumers of the official-row pipeline score. Corpus novel-word buckets remain disabled until that separate coverage score has its own calibrator checked on the validation split. The committed pipeline calibrator is `{}`.",
         crate::calibrate::PATH
     )?;
 
@@ -3533,14 +3629,14 @@ fn write_methodology(out_dir: &Path, runs: &[RunMetrics]) -> Result<()> {
     // mining and run-to-run diffing — the capped errors-sample.csv only shows
     // the nearest 400 misses.
     let mut p = String::from(
-        "id,holdout,gloss,pos,official,predicted,exact,normalized,score,confidence,branch_cov,n_langs,norm_edit\n",
+        "id,validation,gloss,pos,official,predicted,exact,normalized,score,confidence,branch_cov,n_langs,norm_edit\n",
     );
     for r in &production.results {
         writeln!(
             p,
             "{},{},{},{},{},{},{},{},{:.3},{},{},{},{:.3}",
             r.id,
-            is_holdout_id(&r.id) as u8,
+            is_validation_id(&r.id) as u8,
             csv_escape(&r.gloss),
             r.pos.code(),
             csv_escape(&r.isv),
@@ -3605,5 +3701,70 @@ mod tests {
             kept_ladder().first().map(|r| r.cfg),
             Some(ConsensusConfig::baseline())
         );
+    }
+
+    #[test]
+    fn benchmark_input_suitability_is_explicit() {
+        // Suitable input passes untouched.
+        assert!(check_benchmark_input(Path::new("data/official-isv.csv"), 16_300).is_ok());
+        assert!(check_benchmark_input(Path::new("x.csv"), MIN_BENCHMARK_ROWS).is_ok());
+        // Unsuitable input is an ERROR that names the path, the observed
+        // usable-row count, the requirement, and the usage command — never a
+        // silent substitution of the bundled default.
+        let err = check_benchmark_input(Path::new("data/official-meta.tsv"), 3)
+            .expect_err("3 usable rows must be rejected")
+            .to_string();
+        assert!(
+            err.contains("data/official-meta.tsv"),
+            "names the path: {err}"
+        );
+        assert!(
+            err.contains("only 3 row(s)"),
+            "names the observed count: {err}"
+        );
+        assert!(err.contains(">= 100"), "names the requirement: {err}");
+        assert!(err.contains("evaluate"), "names the usage command: {err}");
+        assert!(
+            err.contains(crate::DEFAULT_OFFICIAL),
+            "names the suitable default: {err}"
+        );
+    }
+
+    #[test]
+    fn production_regression_gate_fires_and_holds() {
+        let ladder = |rates: &[(&str, f32)]| -> Vec<(String, f32)> {
+            rates.iter().map(|(n, r)| ((*n).to_string(), *r)).collect()
+        };
+        // Failing case: an earlier retained rung outscores the shipped rung;
+        // the STRONGEST offender is reported.
+        let regressed = ladder(&[
+            ("baseline", 0.40),
+            ("+good-rule", 0.43),
+            ("+other-rule", 0.425),
+            ("+bad-rule (production)", 0.42),
+        ]);
+        let (name, earlier, prod) =
+            production_headline_regression(&regressed).expect("regression must be detected");
+        assert_eq!(name, "+good-rule");
+        assert!((earlier - 0.43).abs() < 1e-6 && (prod - 0.42).abs() < 1e-6);
+        // Passing cases: monotone ladder, exact tie, tie within the 1e-6
+        // float tolerance, single rung, and empty ladder.
+        assert!(production_headline_regression(&ladder(&[
+            ("baseline", 0.40),
+            ("+rule", 0.41),
+            ("(production)", 0.42),
+        ]))
+        .is_none());
+        assert!(
+            production_headline_regression(&ladder(&[("a", 0.42), ("b (production)", 0.42)]))
+                .is_none()
+        );
+        assert!(production_headline_regression(&ladder(&[
+            ("a", 0.420_000_4),
+            ("b (production)", 0.42),
+        ]))
+        .is_none());
+        assert!(production_headline_regression(&ladder(&[("only (production)", 0.42)])).is_none());
+        assert!(production_headline_regression(&[]).is_none());
     }
 }

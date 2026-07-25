@@ -1,6 +1,6 @@
 # Derivation benchmark (derive-eval)
 
-**Denominator:** 2115 derivationally related official lemma pairs, mined by inverse suffix lookup over the official dictionary (18458 entries). **Leakage story:** the layer receives the official *base* lemma + POS and must produce the official *derivative* forward; it never sees the derivative. Pair *selection* shares alternation knowledge with the layer (a disclosed bias — pairs the miner cannot align are excluded), but forward generation must still choose the right suffix allomorph, seam alternation and flavored spelling. A small share of mined pairs are string coincidences rather than true derivations (e.g. vino→vinny 'wine→guilty'); they inflate both layers symmetrically and are counted in the disclosed selection bias. **Dev/holdout (seeded id split):** normalized 99.68% / 99.82% (559 held out).
+**Denominator:** 2115 derivationally related official lemma pairs, mined by inverse suffix lookup over the official dictionary (18458 entries). **Leakage story:** the layer receives the official *base* lemma + POS and must produce the official *derivative* forward; it never sees the derivative. Pair *selection* shares alternation knowledge with the layer (a disclosed bias — pairs the miner cannot align are excluded), but forward generation must still choose the right suffix allomorph, seam alternation and flavored spelling. A small share of mined pairs are string coincidences rather than true derivations (e.g. vino→vinny 'wine→guilty'); they inflate both layers symmetrically and are counted in the disclosed selection bias. **Dev/validation (seeded id split):** normalized 99.68% / 99.82% (559 held out).
 
 | Metric | seam-aware layer | naive concat baseline | Δ |
 |---|---:|---:|---:|
@@ -23,11 +23,11 @@
 | teljstvo | 9 | 100.00% | 100.00% | 100.00% | 100.00% |
 | vnoun | 452 | 99.34% | 100.00% | 0.00% | 59.51% |
 
-## Off-official-base holdout (issue #37) — shipped derivative probability
+## Off-official-base validation (issue #37) — shipped derivative probability
 
-The `generated` derivatives the export ships off attested official bases are ABSENT from the dictionary, so they have no gold and cannot be scored directly. This is the leakage-free proxy: hold out a slice of official derivatives by `is_holdout_id` (the shared seeded split), hide them from view, derive them off their still-visible official base, and score the derivation. Because `derive_family` never consults the dictionary, the hidden derivative is genuinely unseen. The shipped `probability` for a pattern is the **Wilson 95% lower bound of its holdout EXACT-match rate** (conservative: it shrinks toward 0 as the sample thins), capped at 0.90 — an irreducible existence/semantics margin the form-accuracy proxy cannot measure (the holdout asks *did we spell the derivative right*, not *is the derivative a real word*). Overall holdout exact **95.53%** over **559** held-out pairs. This is NOT the 96.03% derive-eval headline above, which scores a different, both-attested population.
+The `generated` derivatives the export ships off attested official bases are ABSENT from the dictionary, so they have no gold and cannot be scored directly. This is the leakage-free proxy: hold out a slice of official derivatives by `is_validation_id` (the shared seeded split), hide them from view, derive them off their still-visible official base, and score the derivation. Because `derive_family` never consults the dictionary, the hidden derivative is genuinely unseen. The shipped `probability` for a pattern is the **Wilson 95% lower bound of its validation EXACT-match rate** (conservative: it shrinks toward 0 as the sample thins), capped at 0.90 — an irreducible existence/semantics margin the form-accuracy proxy cannot measure (the validation asks *did we spell the derivative right*, not *is the derivative a real word*). Overall validation exact **95.53%** over **559** held-out pairs. This is NOT the 96.03% derive-eval headline above, which scores a different, both-attested population.
 
-| pattern | holdout pairs | exact | normalized | shipped probability |
+| pattern | validation pairs | exact | normalized | shipped probability |
 |---|---:|---:|---:|---:|
 | adv | 98 | 98.98% | 100.00% | 0.900 |
 | dimka | 3 | 100.00% | 100.00% | 0.439 |
@@ -40,7 +40,7 @@ The `generated` derivatives the export ships off attested official bases are ABS
 | teljka | 1 | 100.00% | 100.00% | 0.207 |
 | vnoun | 127 | 98.43% | 100.00% | 0.900 |
 
-## Nearest misses (dev split only — holdout misses are never published)
+## Nearest misses (dev split only — validation misses are never published)
 
 ```
 pattern,base,official,derived,naive

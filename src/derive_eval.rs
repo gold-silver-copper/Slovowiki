@@ -6,7 +6,7 @@
 //! surface — derive_family, pattern_probabilities — stays in derive.rs.
 
 use crate::derive::{
-    derive_family, holdout_pattern_stats, mine_pairs, pattern_probabilities, strip_final_vowel,
+    derive_family, mine_pairs, pattern_probabilities, strip_final_vowel, validation_pattern_stats,
     Derived, PatStat, DERIV_PROB_CAP,
 };
 use crate::model::Pos;
@@ -96,7 +96,7 @@ pub fn run_eval(official_path: &Path, out_dir: &Path) -> Result<()> {
         let st = by_pat.entry(p.pattern).or_default();
         for s in [
             st,
-            if crate::eval::is_holdout_id(&derived.id) {
+            if crate::eval::is_validation_id(&derived.id) {
                 &mut held
             } else {
                 &mut dev
@@ -109,8 +109,8 @@ pub fn run_eval(official_path: &Path, out_dir: &Path) -> Result<()> {
             s.naive_norm += nnm as usize;
         }
         // The miss sample is the tuning artifact — publish DEV misses only,
-        // so nobody tunes seam rules against holdout gold forms.
-        if !nm && miss_rows.len() < 400 && !crate::eval::is_holdout_id(&derived.id) {
+        // so nobody tunes seam rules against validation gold forms.
+        if !nm && miss_rows.len() < 400 && !crate::eval::is_validation_id(&derived.id) {
             miss_rows.push(format!(
                 "{},{},{},{},{}",
                 p.pattern,
@@ -152,7 +152,7 @@ pub fn run_eval(official_path: &Path, out_dir: &Path) -> Result<()> {
         pct(nnm, n)
     );
     println!(
-        "  dev/holdout (normalized): {:.2}% / {:.2}%  ({} held out)",
+        "  dev/validation (normalized): {:.2}% / {:.2}%  ({} held out)",
         pct(dev.norm, dev.n),
         pct(held.norm, held.n),
         held.n
@@ -163,7 +163,7 @@ pub fn run_eval(official_path: &Path, out_dir: &Path) -> Result<()> {
     writeln!(s, "# Derivation benchmark (derive-eval)\n")?;
     writeln!(
         s,
-        "**Denominator:** {n} derivationally related official lemma pairs, mined by inverse suffix lookup over the official dictionary ({} entries). **Leakage story:** the layer receives the official *base* lemma + POS and must produce the official *derivative* forward; it never sees the derivative. Pair *selection* shares alternation knowledge with the layer (a disclosed bias — pairs the miner cannot align are excluded), but forward generation must still choose the right suffix allomorph, seam alternation and flavored spelling. A small share of mined pairs are string coincidences rather than true derivations (e.g. vino→vinny 'wine→guilty'); they inflate both layers symmetrically and are counted in the disclosed selection bias. **Dev/holdout (seeded id split):** normalized {:.2}% / {:.2}% ({} held out).\n",
+        "**Denominator:** {n} derivationally related official lemma pairs, mined by inverse suffix lookup over the official dictionary ({} entries). **Leakage story:** the layer receives the official *base* lemma + POS and must produce the official *derivative* forward; it never sees the derivative. Pair *selection* shares alternation knowledge with the layer (a disclosed bias — pairs the miner cannot align are excluded), but forward generation must still choose the right suffix allomorph, seam alternation and flavored spelling. A small share of mined pairs are string coincidences rather than true derivations (e.g. vino→vinny 'wine→guilty'); they inflate both layers symmetrically and are counted in the disclosed selection bias. **Dev/validation (seeded id split):** normalized {:.2}% / {:.2}% ({} held out).\n",
         entries.len(),
         pct(dev.norm, dev.n),
         pct(held.norm, held.n),
@@ -206,9 +206,9 @@ pub fn run_eval(official_path: &Path, out_dir: &Path) -> Result<()> {
             pct(st.naive_norm, st.n)
         )?;
     }
-    // --- Off-official-base holdout (issue #37): the leakage-free proxy for the
+    // --- Off-official-base validation (issue #37): the leakage-free proxy for the
     // ABSENT derivatives the export ships, and the source of their probability.
-    let hstats = holdout_pattern_stats(&entries);
+    let hstats = validation_pattern_stats(&entries);
     let probs = pattern_probabilities(&entries);
     let (mut hk, mut hn) = (0usize, 0usize);
     for st in hstats.values() {
@@ -216,18 +216,18 @@ pub fn run_eval(official_path: &Path, out_dir: &Path) -> Result<()> {
         hn += st.n;
     }
     println!(
-        "  off-official-base holdout (issue #37): {} pairs, exact {:.2}%  (shipped p = per-pattern Wilson-95 lower bound of exact, cap {:.2})",
+        "  off-official-base validation (issue #37): {} pairs, exact {:.2}%  (shipped p = per-pattern Wilson-95 lower bound of exact, cap {:.2})",
         hn,
         pct(hk, hn),
         DERIV_PROB_CAP
     );
     writeln!(
         s,
-        "\n## Off-official-base holdout (issue #37) — shipped derivative probability\n"
+        "\n## Off-official-base validation (issue #37) — shipped derivative probability\n"
     )?;
     writeln!(
         s,
-        "The `generated` derivatives the export ships off attested official bases are ABSENT from the dictionary, so they have no gold and cannot be scored directly. This is the leakage-free proxy: hold out a slice of official derivatives by `is_holdout_id` (the shared seeded split), hide them from view, derive them off their still-visible official base, and score the derivation. Because `derive_family` never consults the dictionary, the hidden derivative is genuinely unseen. The shipped `probability` for a pattern is the **Wilson 95% lower bound of its holdout EXACT-match rate** (conservative: it shrinks toward 0 as the sample thins), capped at {:.2} — an irreducible existence/semantics margin the form-accuracy proxy cannot measure (the holdout asks *did we spell the derivative right*, not *is the derivative a real word*). Overall holdout exact **{:.2}%** over **{}** held-out pairs. This is NOT the {:.2}% derive-eval headline above, which scores a different, both-attested population.\n",
+        "The `generated` derivatives the export ships off attested official bases are ABSENT from the dictionary, so they have no gold and cannot be scored directly. This is the leakage-free proxy: hold out a slice of official derivatives by `is_validation_id` (the shared seeded split), hide them from view, derive them off their still-visible official base, and score the derivation. Because `derive_family` never consults the dictionary, the hidden derivative is genuinely unseen. The shipped `probability` for a pattern is the **Wilson 95% lower bound of its validation EXACT-match rate** (conservative: it shrinks toward 0 as the sample thins), capped at {:.2} — an irreducible existence/semantics margin the form-accuracy proxy cannot measure (the validation asks *did we spell the derivative right*, not *is the derivative a real word*). Overall validation exact **{:.2}%** over **{}** held-out pairs. This is NOT the {:.2}% derive-eval headline above, which scores a different, both-attested population.\n",
         DERIV_PROB_CAP,
         pct(hk, hn),
         hn,
@@ -235,7 +235,7 @@ pub fn run_eval(official_path: &Path, out_dir: &Path) -> Result<()> {
     )?;
     writeln!(
         s,
-        "| pattern | holdout pairs | exact | normalized | shipped probability |"
+        "| pattern | validation pairs | exact | normalized | shipped probability |"
     )?;
     writeln!(s, "|---|---:|---:|---:|---:|")?;
     for (pat, st) in &hstats {
@@ -251,7 +251,7 @@ pub fn run_eval(official_path: &Path, out_dir: &Path) -> Result<()> {
     }
     writeln!(
         s,
-        "\n## Nearest misses (dev split only — holdout misses are never published)\n"
+        "\n## Nearest misses (dev split only — validation misses are never published)\n"
     )?;
     writeln!(
         s,

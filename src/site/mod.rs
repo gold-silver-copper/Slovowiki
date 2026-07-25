@@ -280,7 +280,8 @@ fn export_corpus_impl(
     // `generate_set` scores are cognate-coverage scores; the official-row
     // pipeline calibrator MUST NOT be applied to them. The corpus path now
     // has its OWN committed calibrator (data/corpus-calibration.json, fitted
-    // by `corpus-eval --fit` on the dev split and holdout-validated), loaded
+    // by `corpus-eval --fit` on the dev split, checked on the validation
+    // split), loaded
     // with a machine-checked score domain. Absent file → the V10 fail-closed
     // posture (null probabilities, proposals paused) remains.
     let calibration: Option<crate::calibrate::CorpusCalibration> =
@@ -290,8 +291,8 @@ fn export_corpus_impl(
         )?;
     match &calibration {
         Some(cal) => println!(
-            "Corpus coverage probabilities from the committed corpus calibrator (holdout ECE {:.4}; {}).",
-            cal.holdout_ece, cal.fitted_on
+            "Corpus coverage probabilities from the committed corpus calibrator (validation ECE {:.4}; {}).",
+            cal.validation_ece, cal.fitted_on
         ),
         None => println!(
             "Corpus coverage scores are uncalibrated (no {} — run `corpus-eval --fit`); generated probabilities and novel-word proposal buckets are disabled (issue #89 J26).",
@@ -1621,7 +1622,7 @@ fn export_corpus_impl(
     // derivative ships ONLY if its folded key is absent from the form index
     // (dedup against attested INFLECTED forms and already-emitted lemmas, not
     // just headwords), as `status = "generated"`, `source = "lemma"`, with a
-    // per-pattern holdout-fit probability and NO inflected paradigm. Pure, so
+    // per-pattern validation-fit probability and NO inflected paradigm. Pure, so
     // the export stays byte-reproducible.
     let deriv_probs = crate::derive::pattern_probabilities(&official_entries);
     let mut taken = form_sink.form_key_set();
@@ -1641,7 +1642,7 @@ fn export_corpus_impl(
     // NO probability (no calibrator for this path — fail closed), and never
     // fed to build_sets or any benchmark.
     // V11 item 5: per-bucket Wilson-95 probabilities from the leakage-free
-    // genesis=I holdout, computed before the production (deduped) pass.
+    // genesis=I validation, computed before the production (deduped) pass.
     let raw_intl_probs = raw_corpus
         .as_ref()
         .map(|rc| raw_intl_probabilities(&rc.lemmas, &official_entries))

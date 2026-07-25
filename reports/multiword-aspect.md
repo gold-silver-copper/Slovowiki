@@ -1,6 +1,6 @@
 # Multi-word & aspect-pair benchmark (multiword-eval)
 
-**Denominators:** 1837 multi-word official lemmas (561 reflexive `X sę`, 1083 two-token, 193 longer — the headline benchmark excludes all of them); 1440 morphologically related 1:1 aspect pairs (of 1486 gloss-matched candidates). **Leakage story:** the gold `isv` only selects the slice; generation sees the cognate cells + POS/gender, as in the headline benchmark. **Dev/holdout (seeded id split, normalized, over the scored subsets):** reflexive 31.32%/29.23%, two-token 17.64%/17.97%.
+**Denominators:** 1837 multi-word official lemmas (561 reflexive `X sę`, 1083 two-token, 193 longer — the headline benchmark excludes all of them); 1440 morphologically related 1:1 aspect pairs (of 1486 gloss-matched candidates). **Leakage story:** the gold `isv` only selects the slice; generation sees the cognate cells + POS/gender, as in the headline benchmark. **Dev/validation (seeded id split, normalized, over the scored subsets):** reflexive 31.32%/29.23%, two-token 17.64%/17.97%.
 
 | Slice | n | exact | normalized |
 |---|---:|---:|---:|

@@ -63,14 +63,14 @@ committed and the site build stays self-contained.
   by a generated word (of ~26.4k), with same-spelling homographs kept as separate sense
   pages and duplicate generated sets deduped, without dictionary leakage into generation.
 - `cargo run -- corpus-eval` scores this site path against the dictionary directly:
-  **58.95% exact / 62.84% normalized** on 7,400 entries with a known ancestor.
+  <!-- metrics:corpus-headline -->**58.95% exact / 62.84% normalized** on 7,400 entries<!-- /metrics --> with a known ancestor.
 - `data/novel-words.tsv` — the novel-vocabulary proposal artifact regenerated
   by every `export`. Live again since V11: the corpus path has its own
   committed calibrator (`data/corpus-calibration.json`, fitted by
   `corpus-eval --fit` on the dev split), replacing the issue-#89
   fail-closed pause. Since V12 the calibrator is **banded by attesting
   languages** (2-3 / 4-6 / 7+, per-decile Wilson-95 lower bounds, PAVA
-  within each band, pooled holdout ECE ≈0.020): a 9-language set no longer
+  within each band, pooled validation ECE ≈0.020): a 9-language set no longer
   shares one saturated probability with a 4-language one. The honest
   numbers: even 7+-language top-decile reconstructions bound at ≈0.40 —
   reproducing an official committee decision is closer to a coin flip than
@@ -100,16 +100,18 @@ Benchmark: reconstruct the official Interslavic lemma from the modern Slavic cog
 the official dictionary, **without ever showing the generator the answer**
 (16,300 single-word entries).
 
+<!-- metrics:results-table (generated from reports/candidate-generation-summary.json — refresh with `cargo run --release -- readme-metrics`; the readme_metrics_are_current test enforces agreement) -->
 | Metric | Baseline (prototype) | Production | Δ |
 |---|---:|---:|---:|
-| exact top-1 | 27.52% | **41.65%** (95% CI 40.9–42.4) | +14.13 pp |
-| normalized top-1 | 35.23% | **49.59%** (95% CI 48.8–50.3) | +14.36 pp |
-| normalized top-3 | 43.26% | **60.48%** | +17.22 pp |
-| normalized top-5 | — | **63.12%** | — |
-| mean normalized edit distance | 0.252 | **0.224** | −0.028 |
+| exact top-1 | 27.52% | **42.02%** (95% CI 41.2–42.8) | +14.51 pp |
+| normalized top-1 | 35.23% | **49.64%** (95% CI 48.9–50.4) | +14.40 pp |
+| normalized top-3 | 43.26% | **60.60%** | +17.33 pp |
+| normalized top-5 | 43.26% | **63.22%** | +19.96 pp |
+| mean normalized edit distance | 0.252 | **0.224** | -0.028 |
+<!-- /metrics -->
 
 The **site's** cognate-set path (`corpus::generate_set`) is benchmarked separately
-(`cargo run -- corpus-eval`): **58.95% exact / 62.84% normalized** on 7,400 entries
+(`cargo run -- corpus-eval`): <!-- metrics:corpus-headline -->**58.95% exact / 62.84% normalized** on 7,400 entries<!-- /metrics -->
 where a Proto-Slavic ancestor or internationalism is known — higher than the pipeline
 headline because it only scores words the site actually derives from a known ancestor.
 
@@ -117,8 +119,8 @@ headline because it only scores words the site actually derives from a known anc
 strict metric honestly: Interslavic often has several valid words per concept and
 the dictionary records only one as *the* lemma, so a "miss" is frequently a valid
 synonym the committee didn't pick. Crediting a prediction that reproduces **any**
-official ISV lemma whose gloss matches the concept lifts top-1 from 49.6%
-normalized to **55.8% synonym-inclusive**; of the strict misses, ≥12% are
+official ISV lemma whose gloss matches the concept
+<!-- metrics:synonym-headline -->lifts top-1 from 49.6% normalized to **56.87% synonym-inclusive**; of the strict misses, ≥14% are<!-- /metrics -->
 demonstrably valid ISV synonyms (another official lemma for the same concept) and
 the rest are a mix of genuine errors and valid synonyms the dictionary doesn't
 list separately.
@@ -204,8 +206,8 @@ derived from an unmatched reconstruction are flagged as hypothetical.
 Beyond the three-way badge, `reports/methodology.md` now carries a full
 **reliability table** (score decile → empirical match rate), **ECE** and **Brier**
 scores, plus an **isotonic recalibration** fit on the dev split and validated on
-the untouched holdout: holdout ECE drops from 0.195 (raw score, systematically
-overconfident) to **0.0107** recalibrated. This map is valid only for the
+the untouched validation split: validation ECE drops from <!-- metrics:pipeline-ece-raw -->0.1942<!-- /metrics --> (raw score,
+systematically overconfident) to <!-- metrics:pipeline-ece -->**0.0108**<!-- /metrics --> recalibrated. This map is valid only for the
 official-row pipeline candidate-score domain; the corpus site's distinct
 coverage score must not use it. The raw score remains the ranking key.
 
@@ -303,10 +305,10 @@ top-1 drops below a floor** — the floor measures the *shipped* production conf
 `reports/methodology.md` (all deterministic/seeded, reproducible
 byte-for-byte):
 
-- **Overfitting guard** — a seeded 75/25 dev/holdout split (stable FNV hash of the
+- **Overfitting guard** — a seeded 75/25 dev/validation split (stable FNV hash of the
   entry id, so the held-out quarter never changes); every rung is reported on both
-  splits and a kept rule must generalize to the holdout. The three V8 rules hold
-  their gains on the holdout and leave the dev−holdout gap unchanged (+0.96pp).
+  splits and a kept rule must generalize to the validation split. The three V8 rules
+  hold their gains there and leave the dev−validation gap unchanged (+0.96pp).
 - **Paired significance** — each rung vs the previous, two-sided sign test on the
   discordant entries (fixed/broke), on both metrics. This exposed that
   `+explicit-etymology` is noise on the normalized metric (215 fixed / 205 broke,
@@ -315,7 +317,7 @@ byte-for-byte):
 - **Bootstrap 95% CIs** on the headline (1000 seeded resamples), so ladder deltas
   are read against sampling noise.
 - **Calibration** — reliability table (score decile → empirical match rate), ECE
-  and Brier, plus a dev-fit / holdout-validated **isotonic recalibration** (see
+  and Brier, plus a dev-fit, validation-split-checked **isotonic recalibration** (see
   the calibration section above).
 - **Full predictions dump** — `reports/predictions.csv` (every entry with
   prediction, split, score, hit flags) and an uncapped `audit-misses.csv` (every
@@ -350,7 +352,7 @@ src/
   proto_link.rs    leakage-free linker: explicit Wiktionary etymology + 3-signal fuzzy match
   pipeline.rs      two-stage §4.4 merge (consensus root + proto-derived form)
   generator.rs     orchestrator: pipeline + official match status
-  eval.rs          benchmarks: ablation ladder, holdout split, significance,
+  eval.rs          benchmarks: ablation ladder, validation split, significance,
                    multiword/aspect + evidence-growth audits, report writers
   calibrate.rs     the persisted isotonic score→probability calibrator
   forms.rs         FormRecord pipeline: paradigm cells (single source for the
@@ -433,7 +435,7 @@ cargo run --release -- derive-eval
 # Multi-word benchmark plus the historical aspect baseline:
 cargo run --release -- multiword-eval
 
-# Dedicated aspect-pair ladder: both/either/pairing correctness, dev/holdout,
+# Dedicated aspect-pair ladder: both/either/pairing correctness, dev/validation,
 # paired sign test, core suffixes and secondary imperfectives:
 cargo run --release -- aspect-eval
 
@@ -667,7 +669,7 @@ reports/proto-engine-report.md               proto-engine per-rule error worklis
 reports/regressions.csv                      matched before, not after
 reports/improvements.csv                     newly matched
 reports/errors-sample.csv                    nearest remaining misses
-reports/methodology.md                       holdout split, rung significance, bootstrap CIs, calibration
+reports/methodology.md                       validation split, rung significance, bootstrap CIs, calibration
 reports/predictions.csv                      every entry's prediction (full dump, for offline mining)
 reports/derivation-report.md                 derive-eval: word-family layer vs naive baseline
 reports/multiword-aspect.md                  multi-word slices + ipf/pf aspect-pair accuracy

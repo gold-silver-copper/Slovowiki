@@ -1,4 +1,4 @@
-id,holdout,gloss,pos,official,predicted,exact,normalized,score,confidence,branch_cov,n_langs,norm_edit
+id,validation,gloss,pos,official,predicted,exact,normalized,score,confidence,branch_cov,n_langs,norm_edit
 24020,0,abacus,noun,abak,abak,1,1,0.505,medium,3,20,0.000
 6114,0,lampshade,noun,abažur,abažur,1,1,0.811,high,3,15,0.000
 35658,1,abdication,noun,abdikacija,abdikacija,1,1,0.759,high,3,19,0.000

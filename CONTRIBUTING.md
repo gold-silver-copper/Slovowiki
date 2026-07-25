@@ -57,7 +57,7 @@ curation-note keys.
 header-only. Issue #89 found that the official-row pipeline calibrator was
 being applied to the corpus path's semantically different coverage score.
 Proposal probabilities and buckets now fail closed until a corpus-specific
-calibrator is fitted and holdout-validated. Do not restore the worklist by
+calibrator is fitted and checked on the validation split. Do not restore the worklist by
 using raw coverage thresholds or the pipeline calibrator; a future corpus
 calibrator must declare and validate its score domain.
 
@@ -72,8 +72,13 @@ enforced by CI and the report tooling:
    `ConsensusConfig::production()` — a test asserts this).
 2. Run `cargo run --release -- evaluate` before and after. The primary
    keep-metric is **exact top-1**; `reports/methodology.md` reports each
-   rung's **dev/holdout split** (a rule must hold its gain on the held-out
+   rung's **dev/validation split** (a rule must hold its gain on the held-out
    quarter) and a **paired sign test** (p ≳ 0.05 ⇒ provisional, not proven).
+   The seeded 25% split is a *validation* set — it steers rule selection and
+   has been observed repeatedly, so it is not a sealed test set; the sealed,
+   family-grouped test set is specified (design only) in
+   `reports/methodology.md`. `evaluate` exits nonzero if the shipped
+   production rung loses to any earlier retained rung on exact top-1.
 3. Ship a regression test per fix. Record rejected experiments honestly, with
    their measured negative deltas (in-code comment + report).
 4. CI fails if exact top-1 drops below the floor in
@@ -89,12 +94,12 @@ for one entry).
 
 | Command | What it measures |
 |---|---|
-| `evaluate` | the headline benchmark: ablation ladder, holdout split, significance, calibration |
+| `evaluate` | the headline benchmark: ablation ladder, validation split, significance, calibration |
 | `corpus-eval` | the site's cognate-set generation path |
 | `proto-eval` | the Proto-Slavic rule engine in isolation |
 | `derive-eval` | the word-formation layer vs a naive baseline |
 | `multiword-eval` | reflexive `X sę`, two-token collocations, historical aspect baseline |
-| `aspect-eval` | dedicated ipf↔pf ladder: both/either/pairing correctness, holdout, significance |
+| `aspect-eval` | dedicated ipf↔pf ladder: both/either/pairing correctness, validation split, significance |
 | `evidence-eval` | root-absent recoverability + augmentation A/B |
 | `inflect-eval` | inflection census + RULE_SPEC §3 grammar invariants |
 | `synonym-eval` | synonym-inclusive accuracy (thesaurus-based) |
@@ -103,7 +108,7 @@ for one entry).
 
 Every new capability ships with its own benchmark command and a committed
 report under `reports/` — state the denominator, the leakage story, and
-dev/holdout numbers in the report's first paragraph.
+dev/validation numbers in the report's first paragraph.
 
 ## The lexical API and its invariants
 
@@ -123,7 +128,7 @@ Contributor-relevant invariants, all CI-tested or verified:
 - **Trust model**: generated (unmatched) corpus lemmas get lemma records with
   null probability until a compatible corpus calibrator exists, and **no
   inflection records**; generated derivatives retain their separate
-  pattern-specific holdout lower bound. Derivation proposals are never in the
+  pattern-specific validation lower bound. Derivation proposals are never in the
   verification index.
 
 ## Static wiki pages

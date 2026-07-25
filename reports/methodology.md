@@ -1,10 +1,18 @@
 # Evaluation methodology — statistical instruments
 
-## Overfitting guard — seeded 75/25 dev/holdout split
+## Overfitting guard — seeded 75/25 dev/validation split
 
-Entries are split by a deterministic hash of their dictionary id (~25% held out, **4078** entries; the split never changes). Rules are developed against dev; a kept rule must not gain on dev while flat/negative on holdout — that gap is the overfitting signal. The dev−holdout gap for the production config should stay within the holdout's sampling noise (±~1pp).
+Entries are split by a deterministic hash of their dictionary id (~25% held out, **4078** entries; the split never changes). Rules are developed against dev; a kept rule must not gain on dev while flat/negative on validation — that gap is the overfitting signal. The dev−validation gap for the production config should stay within the validation split's sampling noise (±~1pp).
 
-| Rung | exact dev | exact holdout | gap | norm dev | norm holdout | gap |
+This split is a **validation set**, not a holdout: every rung's split numbers below have been observed repeatedly and used for rule selection, so it no longer measures final generalization — it measures overfitting during development. (Renamed from “holdout” in V15.2; the hash, modulus, and entry assignment are unchanged.)
+
+### Acceptance policy
+
+Individual rules may be retained for **exact top-1** improvement, **normalized** improvement with a bounded exact regression, **top-k-only** behavior that provably cannot alter top-1, or as a **domain invariant** required independently of aggregate accuracy. Those four reasons apply to a rung *anywhere* in the ladder; the **last** rung is additionally constrained, because it is what ships. The one executable constraint (`evaluate` fails otherwise): the final shipped production rung may not lose to any earlier retained rung on the declared headline metric, exact top-1. A rule kept for normalized gain at a bounded exact cost — `+depleophony` is the existing example — is therefore admissible mid-ladder but may not be adopted *last*; there is no exemption flag, and reordering the ladder is not an escape hatch, since rung order is adoption order.
+
+### Per-rung dev/validation split
+
+| Rung | exact dev | exact validation | gap | norm dev | norm validation | gap |
 |---|---:|---:|---:|---:|---:|---:|
 | baseline | 27.91% | 26.34% | +1.57 | 35.64% | 34.01% | +1.63 |
 | +branch-consensus | 28.47% | 26.83% | +1.65 | 36.79% | 34.75% | +2.04 |
@@ -28,6 +36,11 @@ Entries are split by a deterministic hash of their dictionary id (~25% held out,
 | +loan-hiatus | 41.81% | 41.07% | +0.74 | 49.38% | 48.19% | +1.19 |
 | +spirantization | 42.13% | 41.44% | +0.69 | 49.85% | 48.72% | +1.13 |
 | +stem-class-endings (production) | 42.18% | 41.56% | +0.61 | 49.90% | 48.85% | +1.05 |
+
+### Sealed test set (design, not yet populated)
+
+A credible final generalization estimate needs a split this repository has never tuned against. Design: group entries by a stable linguistic unit (Proto-Slavic root / derivational family / conservative consonant-root+gloss cluster) so cognates and derivatives never straddle the boundary; seal a sample of whole families; evaluate it only for release decisions or on a fixed calendar, never in everyday experiments; report entry-weighted and family-weighted metrics. This section is the specification — no sealed dataset is defined or consumed anywhere yet, and none of the numbers in this report come from one.
+
 
 ## Ladder-rung significance (paired sign test)
 
@@ -80,18 +93,18 @@ Deltas smaller than ~half this interval width should not be read as real without
 - **Brier score: 0.2329** (lower is better; a constant base-rate predictor scores 0.2500).
 - The three-way confidence badge (high/medium/low, thresholds 0.72/0.45 in `Confidence::from_score`) is derived from this score; if a bin's gap drifts past ~0.1 the thresholds should be re-fit.
 
-### Isotonic recalibration (fit on dev, validated on holdout)
+### Isotonic recalibration (fit on dev, checked on the validation split)
 
-A monotone score→probability map (decile histogram + pool-adjacent-violators) fit on the dev split only, then applied to the untouched holdout:
+A monotone score→probability map (decile histogram + pool-adjacent-violators) fit on the dev split only, then applied to the untouched validation split:
 
-| Holdout metric | raw score | recalibrated | Δ |
+| Validation metric | raw score | recalibrated | Δ |
 |---|---:|---:|---:|
 | ECE | 0.1942 | 0.0108 | -0.1834 |
 | Brier | 0.2334 | 0.1951 | -0.0383 |
 
 The recalibrated probability is valid for downstream consumers of this same official-row pipeline score as *P(matches the official lemma)*; the raw score remains the ranking key. It is not valid for the corpus path's separate coverage score (issue #89 J26). Refit whenever the ladder changes.
 
-### Official-row pipeline operating points (calibrated p, holdout split)
+### Official-row pipeline operating points (calibrated p, validation split)
 
 | threshold | n ≥ t | precision | recall |
 |---:|---:|---:|---:|
@@ -101,4 +114,4 @@ The recalibrated probability is valid for downstream consumers of this same offi
 | ≥ 0.6 | 1845 | 71.9% | 66.6% |
 | ≥ 0.7 | 1503 | 73.1% | 55.1% |
 
-These operating points apply only to consumers of the official-row pipeline score. Corpus novel-word buckets remain disabled until that separate coverage score has its own holdout-validated calibrator. The committed pipeline calibrator is `data/score-calibration.json`.
+These operating points apply only to consumers of the official-row pipeline score. Corpus novel-word buckets remain disabled until that separate coverage score has its own calibrator checked on the validation split. The committed pipeline calibrator is `data/score-calibration.json`.

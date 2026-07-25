@@ -1511,7 +1511,8 @@ row blindly.
     P(reproduces an official lemma, normalized) from the committed
     corpus-coverage calibrator (`data/corpus-calibration.json`), BANDED by
     attesting languages (2-3 / 4-6 / 7+) with per-decile Wilson-95 lower
-    bounds, PAVA within each band, holdout-validated (pooled ECE ≈0.020).
+    bounds, PAVA within each band, checked on the validation split (pooled
+    ECE ≈0.020).
     The separate official-row pipeline calibrator is still deliberately
     rejected as incompatible. Band ceilings on current data: ≈0.16 /
     ≈0.30 / ≈0.40 — even the best-attested reconstruction is closer to a
@@ -1522,7 +1523,7 @@ row blindly.
     from the dictionary. These ARE now in this index. Their `analyses` carry a
     single `deriv:<pattern>` tag and their `entry_id` points at the attested
     BASE's page. `probability` is the per-pattern Wilson-95 lower bound of an
-    off-official-base holdout's exact-match rate (capped 0.90; see
+    off-official-base validation's exact-match rate (capped 0.90; see
     `derivation-report.md`) — a form-accuracy proxy that cannot measure whether
     the derivative is a real word, so treat it as a suggestion;
   - **raw-attested borrowed internationalisms** — cognate sets the evidence
@@ -1534,7 +1535,7 @@ row blindly.
     also feeds their ranking evidence (`borrowed: true`), and `entry_id` is
     the `0` "no entry page" sentinel — do not fetch `entry/0.html`.
     Their `probability` is the Wilson-95 lower bound of the recovery pass's
-    exact-match rate on the official-internationalism (genesis=I) holdout,
+    exact-match rate on the official-internationalism (genesis=I) validation,
     per (languages, branches) feature bucket, capped at 0.90 (unobserved
     buckets ship at the 0.3 review floor).
     Recovered `-acija`/`-ija` nouns whose verb is attested in any raw
