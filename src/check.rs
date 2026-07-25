@@ -71,9 +71,10 @@ pub struct Index {
 /// release-compiled-out `debug_assert!` (regression tests:
 /// `novel_id_base_never_overlaps_official_range`,
 /// `novel_ids_cannot_collide_with_official_ids`).
-fn novel_id_base(official_count: usize) -> usize {
-    const NOVEL_ID_FLOOR: usize = 1_000_000;
-    NOVEL_ID_FLOOR.max(official_count + 1)
+pub const NOVEL_ID_FLOOR: usize = 1_000_000;
+
+fn novel_id_base_with_floor(floor: usize, official_count: usize) -> usize {
+    floor.max(official_count + 1)
 }
 
 /// Build the verification index from the official dictionary (lemmas + full
@@ -84,6 +85,22 @@ pub fn build_index(
     entries: &[OfficialEntry],
     novel_rows: &[crate::novel::NovelWordRow],
     notes: BTreeMap<String, crate::falsefriends::Note>,
+) -> Index {
+    build_index_with_novel_id_floor(entries, novel_rows, notes, NOVEL_ID_FLOOR)
+}
+
+/// [`build_index`] with the novel-id floor injected. Exists so the end-to-end
+/// collision test can drive the `official_count + 1` arm: reaching it for real
+/// needs a >1M-row dictionary, so with the floor fixed that arm was reachable
+/// only by the pure property test and a revert to a hard-coded `1_000_000 + i`
+/// would pass every end-to-end assertion. Production callers use
+/// [`build_index`]; nothing else may vary the floor, since novel ids are part
+/// of the pinned forms fingerprint.
+pub(crate) fn build_index_with_novel_id_floor(
+    entries: &[OfficialEntry],
+    novel_rows: &[crate::novel::NovelWordRow],
+    notes: BTreeMap<String, crate::falsefriends::Note>,
+    novel_id_floor: usize,
 ) -> Index {
     let mut sink = RecordSink::default();
     forms::closed_class_records(&mut sink);
@@ -175,7 +192,7 @@ pub fn build_index(
     // in-memory rows directly; CLI paths load the committed file through
     // novel::load_or_warn. Rows carry the corpus-coverage calibrator's
     // probability (V11 item 5).
-    let novel_id_base = novel_id_base(entries.len());
+    let novel_id_base = novel_id_base_with_floor(novel_id_floor, entries.len());
     for (i, row) in novel_rows.iter().enumerate() {
         let pos: &'static str = match row.pos.as_str() {
             "noun" => "noun",
@@ -2110,11 +2127,12 @@ mod tests {
         // the official range so a collision is impossible by construction
         // at ANY dictionary size — the property the former debug_assert
         // only checked in debug builds.
-        assert_eq!(novel_id_base(0), 1_000_000);
-        assert_eq!(novel_id_base(17_000), 1_000_000);
-        assert_eq!(novel_id_base(999_999), 1_000_000);
-        assert_eq!(novel_id_base(1_000_000), 1_000_001);
-        assert_eq!(novel_id_base(2_000_000), 2_000_001);
+        let base = |n| novel_id_base_with_floor(NOVEL_ID_FLOOR, n);
+        assert_eq!(base(0), 1_000_000);
+        assert_eq!(base(17_000), 1_000_000);
+        assert_eq!(base(999_999), 1_000_000);
+        assert_eq!(base(1_000_000), 1_000_001);
+        assert_eq!(base(2_000_000), 2_000_001);
     }
 
     #[test]
@@ -2170,6 +2188,31 @@ mod tests {
             .all(|&id| id >= 1 && id <= entries.len()));
         assert!(novel_ids.iter().all(|&id| id > entries.len()));
         assert!(official_ids.is_disjoint(&novel_ids));
+
+        // The above only exercises the FLOOR arm: this sample is ~370 rows,
+        // so the base is 1_000_000 either way and a revert to a hard-coded
+        // `1_000_000 + i` would satisfy every assertion. Rebuild with the
+        // floor dropped below the official count to drive the
+        // `official_count + 1` arm end-to-end, and pin the ids exactly —
+        // "strictly above the official range" is what a hard-coded base
+        // would still pass, "contiguous immediately above it" is not.
+        let index = build_index_with_novel_id_floor(&entries, &novel, Default::default(), 1);
+        let mut grown: Vec<usize> = index
+            .by_key
+            .values()
+            .flatten()
+            .filter(|r| r.status == "generated")
+            .map(|r| r.entry_id)
+            .collect();
+        grown.sort_unstable();
+        grown.dedup();
+        let expected: Vec<usize> =
+            (entries.len() + 1..=entries.len() + novel.len()).collect();
+        assert_eq!(
+            grown, expected,
+            "novel ids must start at official_count + 1 once the dictionary \
+             passes the floor"
+        );
     }
 
     #[test]

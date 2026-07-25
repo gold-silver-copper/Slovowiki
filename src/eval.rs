@@ -2850,6 +2850,13 @@ pub fn run(official_path: &Path, out_dir: &Path) -> Result<()> {
 /// be retained for exact, normalized, top-k, or domain-invariant reasons, but
 /// the final shipped production rung (the ladder's last) may not lose to an
 /// earlier retained rung on the declared headline metric, exact top-1.
+///
+/// The two halves do not conflict: a rule kept for normalized gain at a
+/// bounded exact cost (`+depleophony` today) is admissible *mid-ladder* —
+/// only the last rung, the one that ships, is held to exact top-1. There is
+/// deliberately no exemption flag; a rule that would violate this as the
+/// final rung needs a later exact-improving rung above it, adopted for its
+/// own reasons, not a reordering (rung order is adoption order).
 /// Returns the strongest offending earlier rung as
 /// `(name, its exact rate, production's exact rate)`; the `1e-6` tolerance
 /// ignores floating-point ties.
@@ -3353,13 +3360,9 @@ fn write_methodology(out_dir: &Path, runs: &[RunMetrics]) -> Result<()> {
     writeln!(s, "### Acceptance policy\n")?;
     writeln!(
         s,
-        "Individual rules may be retained for **exact top-1** improvement, **normalized** improvement with a bounded exact regression, **top-k-only** behavior that provably cannot alter top-1, or as a **domain invariant** required independently of aggregate accuracy. The one executable constraint (`evaluate` fails otherwise): the final shipped production rung may not lose to any earlier retained rung on the declared headline metric, exact top-1.\n"
+        "Individual rules may be retained for **exact top-1** improvement, **normalized** improvement with a bounded exact regression, **top-k-only** behavior that provably cannot alter top-1, or as a **domain invariant** required independently of aggregate accuracy. Those four reasons apply to a rung *anywhere* in the ladder; the **last** rung is additionally constrained, because it is what ships. The one executable constraint (`evaluate` fails otherwise): the final shipped production rung may not lose to any earlier retained rung on the declared headline metric, exact top-1. A rule kept for normalized gain at a bounded exact cost — `+depleophony` is the existing example — is therefore admissible mid-ladder but may not be adopted *last*; there is no exemption flag, and reordering the ladder is not an escape hatch, since rung order is adoption order.\n"
     )?;
-    writeln!(s, "### Sealed test set (design, not yet populated)\n")?;
-    writeln!(
-        s,
-        "A credible final generalization estimate needs a split this repository has never tuned against. Design: group entries by a stable linguistic unit (Proto-Slavic root / derivational family / conservative consonant-root+gloss cluster) so cognates and derivatives never straddle the boundary; seal a sample of whole families; evaluate it only for release decisions or on a fixed calendar, never in everyday experiments; report entry-weighted and family-weighted metrics. This section is the specification — no sealed dataset is defined or consumed anywhere yet.\n"
-    )?;
+    writeln!(s, "### Per-rung dev/validation split\n")?;
     writeln!(
         s,
         "| Rung | exact dev | exact validation | gap | norm dev | norm validation | gap |"
@@ -3379,6 +3382,12 @@ fn write_methodology(out_dir: &Path, runs: &[RunMetrics]) -> Result<()> {
             sp.dev_norm - sp.held_norm,
         )?;
     }
+
+    writeln!(s, "\n### Sealed test set (design, not yet populated)\n")?;
+    writeln!(
+        s,
+        "A credible final generalization estimate needs a split this repository has never tuned against. Design: group entries by a stable linguistic unit (Proto-Slavic root / derivational family / conservative consonant-root+gloss cluster) so cognates and derivatives never straddle the boundary; seal a sample of whole families; evaluate it only for release decisions or on a fixed calendar, never in everyday experiments; report entry-weighted and family-weighted metrics. This section is the specification — no sealed dataset is defined or consumed anywhere yet, and none of the numbers in this report come from one.\n"
+    )?;
 
     // ---- 2. Paired significance of each ladder rung ----
     writeln!(s, "\n## Ladder-rung significance (paired sign test)\n")?;
@@ -3576,6 +3585,7 @@ fn write_methodology(out_dir: &Path, runs: &[RunMetrics]) -> Result<()> {
             dev.len(),
             production.name
         ),
+        raw_validation_ece: ece_raw,
         validation_ece: ece_cal,
         propose_pr: pr_at(crate::calibrate::PROPOSE_T),
         review_pr: pr_at(crate::calibrate::REVIEW_T),

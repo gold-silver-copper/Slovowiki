@@ -206,8 +206,8 @@ derived from an unmatched reconstruction are flagged as hypothetical.
 Beyond the three-way badge, `reports/methodology.md` now carries a full
 **reliability table** (score decile → empirical match rate), **ECE** and **Brier**
 scores, plus an **isotonic recalibration** fit on the dev split and validated on
-the untouched validation split: validation ECE drops from 0.195 (raw score, systematically
-overconfident) to <!-- metrics:pipeline-ece -->**0.0108**<!-- /metrics --> recalibrated. This map is valid only for the
+the untouched validation split: validation ECE drops from <!-- metrics:pipeline-ece-raw -->0.1942<!-- /metrics --> (raw score,
+systematically overconfident) to <!-- metrics:pipeline-ece -->**0.0108**<!-- /metrics --> recalibrated. This map is valid only for the
 official-row pipeline candidate-score domain; the corpus site's distinct
 coverage score must not use it. The raw score remains the ranking key.
 

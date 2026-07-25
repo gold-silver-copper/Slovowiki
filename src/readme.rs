@@ -56,6 +56,15 @@ fn regions() -> Result<Vec<(&'static str, String)>> {
                 "missing '{key}' — regenerate the summary with `cargo run --release -- evaluate`"
             )
         })?;
+        // Length-checked: a truncated or hand-edited `[lo, hi]` would panic
+        // with index-out-of-bounds inside the required drift test instead of
+        // saying which field to regenerate.
+        anyhow::ensure!(
+            arr.len() == 2,
+            "'{key}' has {} elements, expected [lo, hi] — regenerate the \
+             summary with `cargo run --release -- evaluate`",
+            arr.len()
+        );
         let lo = arr[0].as_f64().context("ci lo")?;
         let hi = arr[1].as_f64().context("ci hi")?;
         Ok(format!("{:.1}–{:.1}", 100.0 * lo, 100.0 * hi))
@@ -127,15 +136,19 @@ fn regions() -> Result<Vec<(&'static str, String)>> {
         f(&synonym["miss_breakdown"], "valid_synonym_pct")?.floor(),
     );
 
-    // The recalibrated pipeline ECE, from the committed calibrator itself
-    // (README used to hand-copy this one and had drifted to 0.0107).
+    // Both pipeline ECEs, from the committed calibrator itself. The
+    // recalibrated one used to be hand-copied and had drifted to 0.0107; the
+    // raw one sat un-generated right beside it (0.195 against a measured
+    // 0.1942), so generating only half the sentence left the drift alive.
     let score_cal = load(SCORE_CAL)?;
     let pipeline_ece = format!("**{:.4}**", f(&score_cal, "validation_ece")?);
+    let pipeline_ece_raw = format!("{:.4}", f(&score_cal, "raw_validation_ece")?);
 
     Ok(vec![
         ("results-table", table),
         ("corpus-headline", corpus_headline),
         ("synonym-headline", synonym_headline),
+        ("pipeline-ece-raw", pipeline_ece_raw),
         ("pipeline-ece", pipeline_ece),
     ])
 }

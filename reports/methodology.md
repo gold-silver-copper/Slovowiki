@@ -8,11 +8,9 @@ This split is a **validation set**, not a holdout: every rung's split numbers be
 
 ### Acceptance policy
 
-Individual rules may be retained for **exact top-1** improvement, **normalized** improvement with a bounded exact regression, **top-k-only** behavior that provably cannot alter top-1, or as a **domain invariant** required independently of aggregate accuracy. The one executable constraint (`evaluate` fails otherwise): the final shipped production rung may not lose to any earlier retained rung on the declared headline metric, exact top-1.
+Individual rules may be retained for **exact top-1** improvement, **normalized** improvement with a bounded exact regression, **top-k-only** behavior that provably cannot alter top-1, or as a **domain invariant** required independently of aggregate accuracy. Those four reasons apply to a rung *anywhere* in the ladder; the **last** rung is additionally constrained, because it is what ships. The one executable constraint (`evaluate` fails otherwise): the final shipped production rung may not lose to any earlier retained rung on the declared headline metric, exact top-1. A rule kept for normalized gain at a bounded exact cost — `+depleophony` is the existing example — is therefore admissible mid-ladder but may not be adopted *last*; there is no exemption flag, and reordering the ladder is not an escape hatch, since rung order is adoption order.
 
-### Sealed test set (design, not yet populated)
-
-A credible final generalization estimate needs a split this repository has never tuned against. Design: group entries by a stable linguistic unit (Proto-Slavic root / derivational family / conservative consonant-root+gloss cluster) so cognates and derivatives never straddle the boundary; seal a sample of whole families; evaluate it only for release decisions or on a fixed calendar, never in everyday experiments; report entry-weighted and family-weighted metrics. This section is the specification — no sealed dataset is defined or consumed anywhere yet.
+### Per-rung dev/validation split
 
 | Rung | exact dev | exact validation | gap | norm dev | norm validation | gap |
 |---|---:|---:|---:|---:|---:|---:|
@@ -38,6 +36,11 @@ A credible final generalization estimate needs a split this repository has never
 | +loan-hiatus | 41.81% | 41.07% | +0.74 | 49.38% | 48.19% | +1.19 |
 | +spirantization | 42.13% | 41.44% | +0.69 | 49.85% | 48.72% | +1.13 |
 | +stem-class-endings (production) | 42.18% | 41.56% | +0.61 | 49.90% | 48.85% | +1.05 |
+
+### Sealed test set (design, not yet populated)
+
+A credible final generalization estimate needs a split this repository has never tuned against. Design: group entries by a stable linguistic unit (Proto-Slavic root / derivational family / conservative consonant-root+gloss cluster) so cognates and derivatives never straddle the boundary; seal a sample of whole families; evaluate it only for release decisions or on a fixed calendar, never in everyday experiments; report entry-weighted and family-weighted metrics. This section is the specification — no sealed dataset is defined or consumed anywhere yet, and none of the numbers in this report come from one.
+
 
 ## Ladder-rung significance (paired sign test)
 
