@@ -49,6 +49,7 @@ pub(super) fn page(title: &str, body: &str, depth: usize, search_js: &str) -> St
          <footer class='site-footer'>Mašinno generovane rekonstrukcije — ne oficialny standard bez prověrky. Dokazy: interslavic-dictionary.com, Wiktionary (CC BY-SA). <a href='{REPO_URL}'>Izvorny kod</a>.</footer>\
          <script>{search_js}</script>\
          <script>{TOC_JS}</script>\
+         <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{\"token\": \"e03b6c9b26564ab9a089e95917e39c04\"}}'></script>\
          </body></html>",
         title = esc(title),
     )
