@@ -8,7 +8,7 @@ use crate::model::{Confidence, MatchStatus};
 use anyhow::{bail, Context, Result};
 
 pub(super) const REPO_URL: &str = "https://github.com/gold-silver-copper/Slovowiki";
-pub(super) const SITE_URL: &str = "https://grift.rs/Slovowiki/";
+pub(super) const SITE_URL: &str = "https://mogy.la/Slovowiki/";
 
 /// The razumlivost row-label / chip tooltip (issue #79): what the number is —
 /// and is not — plus the population source.
